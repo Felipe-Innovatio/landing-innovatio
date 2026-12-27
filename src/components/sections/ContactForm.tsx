@@ -9,7 +9,7 @@ import { useRecaptcha } from "@/hooks/useRecaptcha";
 
 const schema = z.object({
   name: z.string().min(2, "Ingresa al menos 2 caracteres"),
-  email: z.string().email("Email inválido"),
+  email: z.string().email("Correo inválido"),
   service: z.string().min(1, "Selecciona un servicio"),
   message: z.string().min(10, "El mensaje debe tener al menos 10 caracteres"),
   privacy: z.boolean().refine((val) => val === true, {
@@ -105,13 +105,13 @@ export default function ContactForm() {
 
         <div>
           <label className={labelClass} htmlFor="contact-email" style={{ color: "var(--foreground)" }}>
-            Email
+            Correo electrónico
           </label>
           <input
             id="contact-email"
             type="email"
             autoComplete="email"
-            placeholder="tu@email.com"
+            placeholder="nombre@empresa.cl"
             {...register("email")}
             className={`input ${errors.email ? "has-error" : ""}`}
           />

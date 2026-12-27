@@ -20,12 +20,12 @@ export default function TableOfContents({ contentHtml }: { contentHtml: string }
   const [activeId, setActiveId] = useState("");
 
   const headings = useMemo<Heading[]>(() => {
-    const h3Matches = contentHtml.match(/<h3[^>]*>(.*?)<\/h3>/g) || [];
-    return h3Matches.map((h) => {
+    const h2Matches = contentHtml.match(/<h2[^>]*>(.*?)<\/h2>/g) || [];
+    return h2Matches.map((h) => {
       const text = h.replace(/<[^>]+>/g, "");
       const idMatch = h.match(/id="([^"]+)"/);
       const id = idMatch ? idMatch[1] : slugify(text);
-      return { text, id, level: 3 };
+      return { text, id, level: 2 };
     });
   }, [contentHtml]);
 

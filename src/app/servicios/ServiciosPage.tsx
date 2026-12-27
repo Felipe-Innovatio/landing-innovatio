@@ -17,8 +17,8 @@ export default function ServiciosPage() {
         </ScrollReveal>
         <ScrollReveal delay={100}>
           <p className="mt-6 text-base md:text-lg leading-relaxed max-w-xl" style={{ color: "var(--muted)" }}>
-            Desde una landing hasta una plataforma completa. Entra a cada
-            servicio para ver qué incluye y cuánto cuesta.
+            Cada servicio tiene su página con lo que incluye, precios de
+            referencia y plazos. Estos son los cinco que tomamos hoy.
           </p>
         </ScrollReveal>
       </section>
@@ -64,10 +64,10 @@ export default function ServiciosPage() {
             style={{ background: "var(--accent)" }}
           >
             <h2 className="display font-bold" style={{ fontSize: "clamp(26px, 3.5vw, 44px)", color: "var(--on-accent)" }}>
-              ¿No encuentras lo que buscas?
+              ¿Tu caso no aparece acá?
             </h2>
             <p className="mt-3 text-base max-w-md" style={{ color: "rgba(255,255,255,0.85)" }}>
-              Escríbenos igual.
+              Escríbenos y lo vemos. Si no es algo que hagamos nosotros, te lo decimos.
             </p>
             <Link href="/contacto" className="pill-light mt-7">
               Hablemos

@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ServiceDetail from "@/components/sections/ServiceDetail";
 
 export const metadata: Metadata = {
-  title: "Ciberseguridad Empresarial | Innovatio-IT Chile",
+  title: "Ciberseguridad para empresas",
   description: "Pentesting, hardening de servidores, SIEM e ISO 27001. Informe técnico, informe ejecutivo y plan de corrección.",
   keywords: "ciberseguridad Chile, pentesting empresas, ISO 27001, auditoría seguridad",
 };
@@ -29,7 +29,7 @@ export default function CiberseguridadPage() {
         price="desde $450.000"
         priceNote=""
         timeLabel="Modalidad"
-        timeValue="Por alcance"
+        timeValue="Según alcance"
         ctaTitle="Solicita una revisión."
         ctaText="Conversamos sobre el estado de tus sistemas y definimos el alcance de la revisión."
         ctaButton="Solicitar auditoría"

@@ -52,7 +52,7 @@ export default function ArticleLayout({ slug }: { slug: string }) {
                 ¿Tienes un proyecto en mente?
               </h3>
               <p className="mt-2.5 text-[15px] max-w-md" style={{ color: "rgba(255,255,255,0.85)" }}>
-                Conversemos sin compromiso. Respondemos en menos de 24 horas.
+                Cuéntanos qué necesitas y te respondemos en menos de 24 horas con una propuesta escrita.
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
                 <Link href="/contacto" className="pill-light">

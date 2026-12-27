@@ -3,7 +3,7 @@ import ContactoPage from "./ContactoPage";
 
 export const metadata: Metadata = {
   title: "Contacto",
-  description: "Contacta a Innovatio-IT para desarrollo de software, ciberseguridad o inteligencia artificial. Respondemos en menos de 24 horas.",
+  description: "Escríbenos y te respondemos en menos de 24 horas con una propuesta escrita. WhatsApp, correo o formulario.",
   keywords: "contacto desarrollo software Chile, cotizar proyecto tecnologico",
 };
 

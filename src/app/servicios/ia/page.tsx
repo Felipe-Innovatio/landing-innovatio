@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ServiceDetail from "@/components/sections/ServiceDetail";
 
 export const metadata: Metadata = {
-  title: "Inteligencia Artificial para Empresas | Innovatio-IT Chile",
+  title: "Inteligencia artificial para empresas",
   description: "Integración de modelos de lenguaje, búsqueda sobre datos propios y automatización de procesos. Medimos el resultado antes de ampliar el alcance.",
   keywords: "inteligencia artificial Chile, IA empresas, LLMs, RAG, automatización, machine learning",
 };
@@ -18,19 +18,19 @@ export default function IaPage() {
         intro="Integramos modelos de lenguaje en procesos concretos: atención de consultas, clasificación de documentos, generación de borradores y búsqueda sobre datos propios. Medimos el resultado antes de ampliar el alcance."
         techs={["OpenAI", "Anthropic", "LangChain", "Pinecone", "Python", "TensorFlow"]}
         features={[
-          "Integración de LLMs",
-          "Sistemas RAG personalizados",
-          "Automatización con IA",
-          "ML a medida",
-          "Gobernanza de IA",
-          "Capacitación de equipo",
+          "Integración de modelos de lenguaje",
+          "Búsqueda sobre documentos propios (RAG)",
+          "Automatización de tareas",
+          "Modelos de ML a medida",
+          "Reglas y uso responsable de IA",
+          "Capacitación del equipo",
         ]}
         price="A cotizar"
         priceNote=""
         timeLabel="Modalidad"
-        timeValue="Por alcance"
+        timeValue="Según alcance"
         ctaTitle="Cuéntanos el proceso."
-        ctaText="Describimos juntos el proceso que quieres automatizar y estimamos el ahorro antes de cotizar."
+        ctaText="Vemos juntos el proceso que quieres resolver, definimos cómo medir el resultado y cotizamos."
         ctaButton="Solicitar propuesta"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{

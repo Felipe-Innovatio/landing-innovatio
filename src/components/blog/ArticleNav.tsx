@@ -2,9 +2,9 @@ import Link from "next/link";
 
 const navArticles = [
   { slug: "cuanto-cuesta-pagina-web-chile-2026", title: "Cuánto cuesta hacer una página web en Chile en 2026", category: "Desarrollo Web" },
-  { slug: "wordpress-vs-codigo-a-medida", title: "WordPress vs código a medida: cuál elegir para tu empresa", category: "Desarrollo Web" },
-  { slug: "ciberseguridad-pymes-chile", title: "Ciberseguridad para pymes en Chile: guía práctica 2026", category: "Ciberseguridad" },
-  { slug: "ia-empresas-chile-como-empezar", title: "IA para empresas chilenas: cómo empezar sin morir en el intento", category: "Inteligencia Artificial" },
+  { slug: "wordpress-vs-codigo-a-medida", title: "WordPress o código a medida: qué conviene a tu empresa", category: "Desarrollo Web" },
+  { slug: "ciberseguridad-pymes-chile", title: "Ciberseguridad para pymes en Chile: por dónde empezar", category: "Ciberseguridad" },
+  { slug: "ia-empresas-chile-como-empezar", title: "IA en tu empresa: cómo partir con un piloto que se pueda medir", category: "Inteligencia Artificial" },
 ];
 
 export default function ArticleNav({ currentSlug }: { currentSlug: string }) {

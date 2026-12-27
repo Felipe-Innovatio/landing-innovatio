@@ -29,10 +29,24 @@ const jsonLd = {
   url: siteUrl,
   logo: `${siteUrl}/og-image.png`,
   description,
-  email: "admin@innovatio-it.com",
+  email: "contacto@innovatio-it.com",
+  telephone: "+56-9-5637-9853",
+  priceRange: "$$$",
   foundingLocation: {
     "@type": "Place",
     name: "Santiago, Región Metropolitana, Chile",
+  },
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Santiago",
+    addressCountry: "CL",
+  },
+  contactPoint: {
+    "@type": "ContactPoint",
+    telephone: "+56-9-5637-9853",
+    contactType: "sales",
+    availableLanguage: ["Spanish", "English"],
+    areaServed: "CL",
   },
   areaServed: {
     "@type": "Country",
@@ -130,41 +144,6 @@ export default function RootLayout({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify({
-              "@context": "https://schema.org",
-              "@type": "Organization",
-              "name": "Innovatio-IT",
-              "url": siteUrl,
-              "logo": `${siteUrl}/og-image.png`,
-              "description": "Innovatio-IT es un equipo de ingenieros informáticos chilenos especializados en desarrollo de software, ciberseguridad e inteligencia artificial.",
-              "email": "contacto@innovatio-it.com",
-              "telephone": "+56-9-5637-9853",
-              "address": {
-                "@type": "PostalAddress",
-                "addressLocality": "Santiago",
-                "addressCountry": "CL"
-              },
-              "contactPoint": {
-                "@type": "ContactPoint",
-                "telephone": "+56-9-5637-9853",
-                "contactType": "sales",
-                "availableLanguage": ["Spanish", "English"],
-                "areaServed": "CL"
-              },
-              "priceRange": "$$$",
-              "knowsAbout": [
-                "Desarrollo de Software",
-                "Ciberseguridad",
-                "Inteligencia Artificial",
-                "Cloud e Infraestructura",
-                "Consultoría Tecnológica"
-              ]
-            }),
-          }}
         />
       </body>
     </html>
