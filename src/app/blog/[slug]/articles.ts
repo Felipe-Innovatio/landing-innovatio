@@ -17,23 +17,25 @@ export const articles: Record<string, { title: string; description: string; date
     ...meta("pagar-menos-correr-local-guia-2026"),
     content: `<h2 id="ventajas-hoy">Las ventajas de correr IA local hoy</h2>
 
-<p>Correr un modelo en una máquina propia salió de la fase de prueba. Hoy una tarjeta de 24 GB usada mueve modelos abiertos de 30 a 35 mil millones de parámetros a velocidad de chat, y eso cambia la conversación: ya no se trata de si se puede, sino de cuándo conviene pagar el hardware en vez de pagar por token. Estas son las ventajas concretas de tenerlo en casa o en la oficina.</p>
+<p>Correr un modelo en hardware propio cumplió una promesa que hace dos años sonaba exagerada. Nuestra máquina de pruebas (una RTX 3090 de 24 GB) mueve un MoE de 35 mil millones de parámetros a 115 tokens por segundo y un denso de 30 mil millones a 48. Con esas cifras ya se puede reemplazar una parte de la factura de API por hardware propio en varios procesos de una empresa chica, aunque no en todos. Vale la pena mirar las ventajas con números y también lo que cuestan.</p>
 
-<ul>
-  <li><strong>Los datos no salen de tu red.</strong> En Chile la Ley 21.719 de Protección de Datos Personales entra en plena vigencia el 1 de diciembre de 2026 y crea una agencia con facultades para multar. Mandar fichas de clientes, correos o historiales a una API en el exterior implica transferir datos a un tercero; con el modelo en tu máquina, el texto se procesa donde mismo está guardado. Para salud, estudios jurídicos, datos financieros o contratos con cláusulas de confidencialidad, eso suele pesar más que la velocidad.</li>
-  <li><strong>El costo por token es bajo y predecible.</strong> Medido en nuestra RTX 3090 (los detalles están en <a href="/blog/rtx-3090-ia-local-mediciones-reales">el artículo de la tarjeta</a>), un millón de tokens de salida cuesta entre $77 y $516 de electricidad, solo contando la GPU y a $238 el kWh (tarifa BT1 de Enel Distribución, noviembre de 2026). La misma clase de modelo abierto (Qwen3.8 27B) se cobra en OpenRouter entre US$1,25 y US$3,20 por millón de tokens de salida según el proveedor, con una mediana cercana a US$1,95, al 27 de diciembre de 2026: unos $1.267 a $3.244. El ahorro aparece con volumen; con poco uso, no.</li>
-  <li><strong>No hay cuotas, cambios de precio ni modelos que desaparecen.</strong> Una API puede subir tarifas, retirar la versión que usabas o cambiar límites. En 2026 el arriendo de una B200 subió de una mediana cercana a US$5,20 por hora en enero a US$8,75 en diciembre (VRAMfarm, 15 de diciembre de 2026). Un modelo descargado sigue respondiendo igual en marzo, y también sin internet.</li>
-  <li><strong>El modelo y los registros quedan bajo tu control.</strong> Los pesos abiertos se pueden cuantizar, ajustar con datos propios y versionar como cualquier otro artefacto. Las conversaciones y los documentos que se pegan en el prompt no pasan por el registro de un proveedor externo.</li>
-  <li><strong>Para tareas acotadas, la calidad ya alcanza.</strong> En esta máquina un modelo MoE de 35B con 3B activos genera a 115 tokens por segundo en una 3090, y un denso de 30B a 48. En una prueba propia con 20 problemas difíciles de AtCoder del set LiveCodeBench, Muse Glimmer 1.5 30B resolvió 13 y Qwen4 5 (24 de diciembre de 2026). Para lo más difícil los modelos frontera de la nube siguen arriba; para clasificar, resumir, extraer datos, atender un chat interno o correr un agente toda la noche, lo local compite.</li>
-</ul>
+<p>La Ley 21.719 de Protección de Datos Personales entró en plena vigencia el 1 de diciembre de 2026. Si una empresa maneja fichas clínicas, contratos, liquidaciones o datos de clientes y pega ese texto en una API extranjera, tiene que responder por una transferencia internacional; si el modelo corre en su propio servidor, el dato no sale de la red y el problema baja a discos, accesos y respaldos, cosas que ya sabe administrar.</p>
 
-<p>Lo que estas ventajas no borran: la tarjeta se compra, se enfría, gasta luz y hay que administrarla. La sección de costos más abajo pone números a esa parte.</p>
+<p>La cuenta de la luz es la que más gente mira primero. En nuestra RTX 3090 medimos cuánto cuesta generar un millón de tokens de salida: entre $77 y $516 según el modelo, contando solo la GPU y con la tarifa de $238 por kWh de Enel Distribución (noviembre de 2026). Un modelo abierto de la misma clase (Qwen3.8 27B) se cobra en OpenRouter entre US$1,25 y US$3,20 por millón de salida según el proveedor, mediana cerca de US$1,95 (27 de diciembre de 2026), o sea entre $1.267 y $3.244. La diferencia por token es amplia; la tarjeta no está en esa cuenta y por eso va aparte más abajo. Con dos horas de uso al día, el ahorro no alcanza a pagarla.</p>
 
-<p><strong>Serie «Pagar menos para correr local»:</strong> esta guía es el mapa. La medición a fondo de la RTX 3090 está en <a href="/blog/rtx-3090-ia-local-mediciones-reales">RTX 3090 para IA local: mediciones reales en una máquina de 24 GB</a>.</p>
+<p>Los precios de la nube se movieron en contra este año. Arrendar una B200 pasó de una mediana cercana a US$5,20 por hora en enero a US$8,75 en diciembre (VRAMfarm, 15 de diciembre de 2026), y las APIs también suben tarifas o retiran versiones. Un modelo bajado al disco sigue respondiendo igual en marzo, y sigue andando si se corta internet o si el proveedor cambia de criterio.</p>
 
-<h2 id="precios-diciembre-2026">Cuánto cuesta cada camino en diciembre de 2026</h2>
+<p>El control es más difícil de medir, pero pesa. Los pesos abiertos se pueden cuantizar a 4 bits, ajustar con datos propios y guardar en el mismo repositorio que el resto del proyecto; las conversaciones y los documentos que se pegan en el prompt quedan en la máquina, no en el panel de un tercero.</p>
 
-<p>El precio del hardware usado se movió en contra durante 2026. Una RTX 3090 costaba del orden de US$600 a US$800 en marzo (XDA Developers, 15 de marzo de 2026, citado por PromptQuorum) y hoy se vende por US$1.500 a US$1.725: la mediana de 225 ventas cerradas en eBay Estados Unidos entre el 13 y el 23 de noviembre fue US$1.650 (InsiderLLM, vía PromptQuorum, 23 de diciembre de 2026). GPUDojo la lista desde US$1.699 el 27 de diciembre de 2026. La escasez de memoria arrastró también a las tarjetas de datacentro: la MI50 de 32 GB se ofrece entre US$780 y US$930 (OpenClaw DC, 24 de diciembre de 2026), cuando en septiembre pedía entre US$600 y US$830.</p>
+<p>La calidad de los modelos abiertos fue lo que volvió práctico todo esto. En una prueba nuestra con 20 problemas difíciles de AtCoder del set LiveCodeBench, Muse Glimmer 1.5 30B resolvió 13 y Qwen4, 5 (24 de diciembre de 2026). En lo más difícil, los modelos frontera de la nube siguen arriba. Para clasificar correos, sacar datos de facturas, resumir actas o dejar un agente trabajando de noche, un modelo de 30 a 35 mil millones a 4 bits alcanza sin problemas.</p>
+
+<p>Tampoco es una historia gratis. La tarjeta se compra, calienta, consume y hay que actualizar el motor cada tanto; si nadie la usa, igual ocupa un lugar y gasta en reposo. Volvemos a ese costo más abajo, porque es el que decide si conviene o no.</p>
+
+<p>Esta guía es la primera de la serie «Pagar menos para correr local». La medición completa de la RTX 3090, con tokens por segundo, VRAM y consumo, está en <a href="/blog/rtx-3090-ia-local-mediciones-reales">RTX 3090 para IA local: mediciones reales en una máquina de 24 GB</a>.</p>
+
+<h2 id="precios-diciembre-2026">El mercado usado subió justo cuando la IA local se volvió útil</h2>
+
+<p>Una RTX 3090 costaba del orden de US$600 a US$800 en marzo (XDA Developers, 15 de marzo de 2026, citado por PromptQuorum). En noviembre, la mediana de 225 ventas cerradas en eBay Estados Unidos fue US$1.650 (InsiderLLM, vía PromptQuorum, 23 de diciembre de 2026), y GPUDojo la lista desde US$1.699 el 27 de diciembre. La escasez de memoria que acompaña al despliegue de IA empujó también a las tarjetas de datacenter: la MI50 de 32 GB se ofrece entre US$780 y US$930 (OpenClaw DC, 24 de diciembre de 2026), cuando en septiembre pedía entre US$600 y US$830.</p>
 
 <p>Los precios en dólares son de referencia en el mercado estadounidense de segunda mano, sin despacho ni internación. Para convertir a pesos se usó el dólar observado de $1.013,83 del 27 de diciembre de 2026.</p>
 
@@ -52,68 +54,66 @@ export const articles: Record<string, { title: string; description: string; date
     <tr>
       <td><strong>RTX 3090 usada</strong></td>
       <td>24 GB GDDR6X, 936 GB/s, 350 W de TDP</td>
-      <td>US$1.699 usada (GPUDojo, 27-dic-2026); rango US$1.500–1.725 (InsiderLLM, 23-nov-2026)</td>
-      <td>Medido en esta máquina: 115 tok/s con MoE de 35B, 48 tok/s con denso de 30B, 41 tok/s con denso de 27B. Límite a 300 W.</td>
-      <td>Es la ruta con menos fricción si necesitas CUDA y hasta 24 GB. Detalle en <a href="/blog/rtx-3090-ia-local-mediciones-reales">el artículo de la 3090</a>.</td>
+      <td>US$1.699 usada (GPUDojo, 27-dic-2026); mediana US$1.650 en 225 ventas de eBay US (InsiderLLM, 23-nov-2026)</td>
+      <td>En nuestra máquina: 115 tok/s con MoE de 35B, 48 tok/s con denso de 30B a 65k de contexto y 41 tok/s con denso de 27B a 262k. En trabajo continuo la limitamos a 300 W.</td>
+      <td>La opción más directa si necesitas CUDA y el modelo entra en 24 GB. Detalle en <a href="/blog/rtx-3090-ia-local-mediciones-reales">el artículo de la 3090</a>.</td>
     </tr>
     <tr>
       <td><strong>Tesla V100 32 GB</strong></td>
       <td>32 GB HBM2, 900 GB/s, 250 W</td>
-      <td>US$950 usada (GPUDojo, 27-dic-2026; eBay US$959,97 entregada)</td>
-      <td>Estimación del tracker: ~68 tok/s de generación y ~250 tok/s de prefill (no es medición propia). Arquitectura Volta de 2017; CUDA sí, kernels nuevos con menos soporte.</td>
-      <td>32 GB a buen precio, con más paciencia de configuración. La unidad propia está pendiente de conectar; no hay cifras medidas locales todavía.</td>
+      <td>US$950 usada (GPUDojo, 27-dic-2026; eBay US$959,97 con envío)</td>
+      <td>GPUDojo estima ~68 tok/s de generación y ~250 tok/s de prefill; es una estimación del tracker, no una medición nuestra. Volta de 2017: CUDA funciona, pero el software nuevo rinde menos en ella.</td>
+      <td>32 GB baratos, a cambio de más paciencia de configuración. La unidad propia está pendiente de conectar, así que todavía no tiene cifras locales.</td>
     </tr>
     <tr>
       <td><strong>AMD Instinct MI50 32 GB</strong></td>
       <td>32 GB HBM2, 1.024 GB/s, 300 W</td>
-      <td>US$780–930 en pedidos de eBay US (OpenClaw DC, 24-dic-2026)</td>
-      <td>Llama 2 7B Q4_0 en Vulkan: ~1.127 tok/s de prompt y ~118 tok/s de generación (llama.cpp #10879 y #15021, vía OpenClaw DC, 24-dic-2026). ROCm 10.2.0 (18-nov-2026) no la soporta; va por Vulkan o un fork comunitario gfx906. Es pasiva y sin salida de video.</td>
-      <td>Solo para quien disfruta el setup y quiere 32 GB de VRAM por poco dinero. No es una tarjeta para instalar y olvidar.</td>
+      <td>US$780–930 en pedidos de eBay US (OpenClaw DC, 24-dic-2026); en septiembre pedía US$600–830</td>
+      <td>Llama 2 7B Q4_0 en Vulkan: ~1.127 tok/s de prompt y ~118 tok/s de generación (llama.cpp #10879 y #15021, vía OpenClaw DC). ROCm 10.2.0 (18-nov-2026) no la soporta; corre por Vulkan o un fork comunitario gfx906. Es pasiva y no tiene salida de video.</td>
+      <td>Para quien quiere 32 GB por poco dinero y está dispuesto a pelear con el entorno. No es una tarjeta para instalar y olvidar.</td>
     </tr>
     <tr>
-      <td><strong>Mac (Mac mini M6 / M5 Pro, Mac Studio M5 Max / M5 Ultra)</strong></td>
+      <td><strong>Mac (mini M6 / M5 Pro, Studio M5 Max / M5 Ultra)</strong></td>
       <td>Memoria unificada: hasta 32 GB en el mini M6 (170 GB/s), 64 GB en el mini M5 Pro (307 GB/s), 128 GB en el Studio M5 Max (614 GB/s) y 512 GB en el Studio M5 Ultra (1,2 TB/s)</td>
-      <td>Apple Chile, 22-sep-2026: Mac mini M6 desde $1.049.990; mini M5 Pro desde $1.999.990; Studio M5 Max desde $2.999.990; Studio M5 Ultra desde $6.799.990. La configuración de 128 GB del Studio M5 Max costaba 5.889 € en España (Hardwai, 19-dic-2026).</td>
-      <td>Cabe un modelo de 70 a 120 mil millones en 4 bits; generación decente, procesamiento de prompts más lento que en una GPU dedicada, muy silenciosa y de bajo consumo. Sin CUDA.</td>
-      <td>Cuando necesitas memoria grande y silencio en la oficina, y la velocidad máxima no es el factor decisivo.</td>
+      <td>Apple Chile, 22-sep-2026: mini M6 desde $1.049.990; mini M5 Pro desde $1.999.990; Studio M5 Max desde $2.999.990; Studio M5 Ultra desde $6.799.990. El Studio M5 Max de 128 GB costaba 5.889 € en España (Hardwai, 19-dic-2026).</td>
+      <td>Cabe un modelo de 70 a 120 mil millones en 4 bits. Genera bien, procesa prompts más lento que una GPU dedicada, no hace ruido y consume poco. Sin CUDA.</td>
+      <td>Memoria grande y silencio en la oficina, cuando la velocidad máxima no es lo que decide.</td>
     </tr>
     <tr>
       <td><strong>NVIDIA DGX Spark</strong></td>
       <td>128 GB LPDDR5X unificada, 273 GB/s, 1 PFLOP FP4</td>
       <td>US$6.950 la versión de 128 GB y 4 TB desde el 2-oct-2026; la de 64 GB, US$4.999 (Betterclaw, oct-2026). En Chile la vende PNY vía Centrale.cl, sin precio público.</td>
-      <td>GB10 con DGX OS y CUDA; corre hasta 200B de parámetros según NVIDIA, pero la velocidad de tokens la limita el ancho de banda: en inferencia no supera a una RTX 5090 (Betterclaw).</td>
-      <td>Agentes encendidos todo el día con CUDA y modelos que no caben en 24 o 32 GB. No es una máquina de máxima velocidad.</td>
+      <td>GB10 con DGX OS y CUDA: corre hasta 200B de parámetros según NVIDIA, aunque el ancho de banda de 273 GB/s limita la velocidad de tokens (en inferencia no supera a una RTX 5090, según Betterclaw).</td>
+      <td>Agentes encendidos todo el día con CUDA y modelos que no caben en 24 o 32 GB.</td>
     </tr>
     <tr>
       <td><strong>Nube: B200</strong></td>
       <td>192 GB HBM3e, 8 TB/s, 4.500 TFLOPS FP8</td>
-      <td>US$5,50/h el más barato bajo demanda (Nebius), mediana US$8,74/h, AWS US$14,24/h (CloudGPUIndex, 27-dic-2026); spot desde US$1,74/h. Mediana de mercado ~US$7,55/h (VRAMfarm, 15-dic-2026).</td>
-      <td>Modelos frontera, entrenamiento y trabajos grandes sin inversión inicial. Un nodo de 8 tarjetas parte en US$32.120 al mes en Nebius (730 horas).</td>
-      <td>Picos de trabajo, modelos de frontera o entrenamiento. Caro para uso constante y para modelos que caben en una tarjeta.</td>
+      <td>US$5,50/h el más barato bajo demanda (Nebius), mediana US$8,74/h y AWS US$14,24/h (CloudGPUIndex, 27-dic-2026); spot desde US$1,74/h. Mediana de mercado ~US$7,55/h (VRAMfarm, 15-dic-2026).</td>
+      <td>Modelos frontera y entrenamiento sin inversión inicial. Un nodo de 8 tarjetas parte en US$32.120 al mes en Nebius (730 horas).</td>
+      <td>Picos de trabajo o modelos que no entran en ninguna máquina propia.</td>
     </tr>
   </tbody>
 </table>
 </div>
 
-<h2 id="como-elegir">Cómo elegir según tu caso</h2>
+<h2 id="como-elegir">Cómo se elige, en la práctica</h2>
 
-<ul>
-  <li><strong>Si los datos no pueden salir de la empresa:</strong> la decisión es local. Con 24 GB alcanza para un MoE de 35B a 4 bits o un denso de 27 a 30B, que cubre la mayoría de los casos internos; la 3090 es la ruta con menos fricción de software porque CUDA y llama.cpp funcionan sin parches. Si el modelo no cabe en 24 GB, el siguiente salto real es 128 GB de memoria unificada: Mac Studio o DGX Spark.</li>
-  <li><strong>Si el uso es esporádico:</strong> alquilar. Una 3090 se arrienda desde US$0,16 la hora, con una mediana de US$0,21 (PromptQuorum, 23-dic-2026). Contra ese precio, comprar una usada a US$1.650 recién se paga después de unas 11.500 horas de uso, cerca de cuatro años a 8 horas diarias, y eso ya descontando la electricidad.</li>
-  <li><strong>Si el volumen es alto y constante:</strong> local y con la potencia limitada. A 115 tokens por segundo, la tarjeta amortizada en tres años a 8 horas diarias suma unos $476 por millón de tokens de hardware, más unos $135 de electricidad; arrendar la misma tarjeta a la mediana cuesta cerca de $213 la hora.</li>
-  <li><strong>Si necesitas modelos de 70B o más y no te complica pagar por memoria:</strong> un Mac con 128 GB o una DGX Spark. Ambos cambian ancho de banda por memoria: 614 GB/s la Mac Studio M5 Max y 273 GB/s la DGX Spark, contra 936 GB/s de la 3090. Sirven para cargar modelos grandes, no para generarlos más rápido.</li>
-  <li><strong>Si necesitas lo mejor de cada mes o entrenar:</strong> nube. Una B200 por hora cuesta entre US$5,50 y US$14,24 según el proveedor (CloudGPUIndex, 27-dic-2026), sin inversión inicial y sin mantener nada.</li>
-</ul>
+<p>Si los datos no pueden salir de la empresa, la discusión termina rápido: necesitas una máquina propia. En 24 GB cabe un MoE de 35B a 4 bits o un denso de 27 a 30B, que es lo que pide la mayoría de los casos internos; la 3090 es la ruta con menos fricción porque CUDA y llama.cpp funcionan sin ajustes raros. Si el modelo no cabe ahí, el salto siguiente es memoria unificada de 128 GB (Mac Studio o DGX Spark), no una tarjeta más grande.</p>
 
-<h2 id="el-costo-que-no-es-la-tarjeta">El costo que no es la tarjeta</h2>
+<p>Si el uso es esporádico, la cuenta cambia. Alquilar una 3090 cuesta desde US$0,16 la hora, con una mediana de US$0,21 (PromptQuorum, 23-dic-2026). A ese precio, comprar una usada a US$1.650 recién se paga después de unas 11.500 horas, cerca de cuatro años a 8 horas diarias y ya descontada la electricidad. Con dos horas al día, el arriendo gana con claridad.</p>
 
-<p>Dos cifras de la cuenta eléctrica con la tarifa de $238 el kWh, solo la GPU: una tarjeta a 300 W las 24 horas consume 219 kWh al mes y cuesta $52.122; encendida pero ociosa, a 49 W medidos, cuesta $8.513 al mes. Si el equipo tiene un modelo denso de 30B trabajando de verdad, la tarjeta llega a unos 375 W de promedio y 419 W de pico, como se ve en el artículo de la RTX 3090.</p>
+<p>Si el volumen es alto y constante, lo local compite con la API: a 115 tokens por segundo, la tarjeta amortizada en tres años a 8 horas diarias suma unos $476 por millón de tokens de hardware y $135 de electricidad, $611 en total, contra $1.267 a $3.244 en OpenRouter. Contra el arriendo, la cuenta es la de más arriba. Y si necesitas modelos de 70B o más, Mac de 128 GB o DGX Spark; si necesitas lo mejor de cada mes o entrenar, B200 por hora, entre US$5,50 y US$14,24 según el proveedor (CloudGPUIndex, 27-dic-2026).</p>
 
-<p>Por eso limitar la potencia importa. En esta máquina la 3090 trabaja a 300 W: pierde entre 5% y 8% de velocidad y baja entre 5 y 8 °C respecto de los 420 W de fábrica, según la medición previa del script que se usa en el host. Ahora, el costo grande de tener un modelo local no es la luz: es la tarjeta comprada y ociosa. Si se va a usar dos horas al día, la API o el arriendo por hora suelen salir más baratos, aunque los datos puedan quedarse adentro.</p>
+<h2 id="el-costo-que-no-es-la-tarjeta">La luz y la tarjeta que no se usa</h2>
 
-<h2 id="que-hacemos-nosotros">Qué hacemos nosotros</h2>
+<p>Con la tarifa de $238 el kWh y solo la GPU, una tarjeta a 300 W trabajando las 24 horas consume 219 kWh al mes y cuesta $52.122; encendida sin hacer nada, a los 49 W que medimos en reposo, cuesta $8.513. Un modelo denso de 30B en pleno uso lleva la tarjeta a unos 375 W de promedio y 419 W de pico, como se ve en la medición de la 3090.</p>
 
-<p>En <a href="/servicios/ia">Innovatio-IT</a> armamos pilotos de IA local cuando el caso lo justifica: partimos midiendo cuántos tokens y cuántas horas necesita el proceso, y con eso se decide si conviene una tarjeta, una máquina de memoria grande o una API. Si quieres revisar tu caso, <a href="/contacto">escríbenos</a>.</p>
+<p>Por eso, en la máquina de pruebas la tenemos a 300 W para trabajo continuo: el costo es perder entre 5% y 8% de velocidad y bajar 5 a 8 °C, según la medición que tenemos registrada. La luz, eso sí, pesa menos que la tarjeta comprada y ociosa: si el uso es de dos horas al día, la API o el arriendo por hora salen más baratos aunque los datos puedan quedarse adentro.</p>
+
+<h2 id="que-hacemos-nosotros">Por qué escribimos esto</h2>
+
+<p>En <a href="/servicios/ia">Innovatio-IT</a> hacemos pilotos de IA local y los dimensionamos midiendo antes de recomendar: cuántos tokens y cuántas horas pide un proceso, qué datos toca y qué máquina lo aguanta. Esta guía sale de esas pruebas; no reemplaza el cálculo con tus números, pero sirve para descartar rápido. Tenemos una V100 de 32 GB esperando conectarla; cuando esté, su fila en la tabla tendrá cifras propias. Si quieres hacer esa cuenta con tu proceso, <a href="/contacto">escríbenos</a>.</p>
 
 <h2 id="fuentes">Fuentes</h2>
 <ul>
@@ -134,22 +134,15 @@ export const articles: Record<string, { title: string; description: string; date
     ...meta("rtx-3090-ia-local-mediciones-reales"),
     content: `<h2 id="ventajas-hoy">Las ventajas de correr IA local hoy</h2>
 
-<p>Antes de los números, el motivo. Tener un modelo propio tiene sentido hoy por cinco razones concretas: los datos no salen de la red (relevante con la Ley 21.719 vigente desde el 1 de diciembre de 2026), el costo por millón de tokens se paga en electricidad y no en una lista de precios ajena, no hay cuotas ni modelos que se retiran a mitad de proyecto, los pesos se pueden ajustar y versionar, y para tareas acotadas la calidad de los modelos abiertos ya compite. La comparación completa de alternativas está en <a href="/blog/pagar-menos-correr-local-guia-2026">Pagar menos para correr IA local: guía de hardware en 2026</a>; acá se mide qué da una RTX 3090 en esta máquina.</p>
+<p>La razón para tener un modelo en la propia máquina se sostiene hoy en cuatro cosas que se pueden comprobar: los datos no salen de la red (la Ley 21.719 está vigente desde el 1 de diciembre de 2026), la electricidad cuesta una fracción de lo que cobra una API por token, no hay cuotas ni versiones que desaparecen a mitad de proyecto, y los modelos abiertos de 30 a 35 mil millones ya resuelven tareas acotadas con calidad suficiente. La comparación completa entre 3090, V100, MI50, Mac, DGX Spark y nube está en <a href="/blog/pagar-menos-correr-local-guia-2026">la guía de la serie</a>. Acá nos quedamos con una pregunta más chica y medible: cuánto rinde una RTX 3090, qué entra en 24 GB y cuánta electricidad pide.</p>
 
-<p>Lo que sigue son mediciones propias, hechas el 27 de diciembre de 2026 en server-felipe: una RTX 3090 de 24 GB con driver 595.112.07, Ryzen 7 5700X, 92 GB de RAM, Ubuntu 26.04 y fuente de 850 W. Sirve para saber qué cabe en 24 GB, a qué velocidad y cuánta luz gasta.</p>
+<h2 id="la-maquina">Cómo la medimos</h2>
 
-<h2 id="la-maquina">La máquina y cómo se midió</h2>
+<p>La máquina de pruebas es una RTX 3090 de 24 GB con driver 595.112.07, Ryzen 7 5700X, 92 GB de RAM, Ubuntu 26.04 y fuente de 850 W. Las pruebas son del 27 de diciembre de 2026, con llama.cpp build 7a7142b compilado para CUDA 13.0 y <code>llama-server</code> levantado fuera de llama-swap, para que ningún otro proceso se metiera en la GPU.</p>
 
-<ul>
-  <li><strong>Motor:</strong> llama.cpp build 7a7142b, compilado para CUDA 13.0, servido con <code>llama-server</code> en un puerto local. Los tokens por segundo son los que reporta el propio servidor en la respuesta (campo <code>timings</code>).</li>
-  <li><strong>Generación:</strong> un pedido de 192 tokens nuevos con temperatura 0,3, después de un calentamiento de 8 tokens.</li>
-  <li><strong>Prefill:</strong> un texto de unos 2.250 tokens (8.000 caracteres de prosa en español) y una respuesta de 16 tokens.</li>
-  <li><strong>VRAM:</strong> lectura de <code>nvidia-smi</code> tras la carga y máximo durante la corrida.</li>
-  <li><strong>Consumo:</strong> <code>power.draw</code> de la GPU, leído por <code>nvidia-smi</code> cada 0,2 segundos. La máquina no tiene medidor de pared: lo que se informa es la potencia de la tarjeta, no la del enchufe.</li>
-  <li><strong>Límite de potencia:</strong> las pruebas se hicieron con el límite de fábrica de 420 W y en ráfagas cortas (192 tokens por pedido). En operación normal esta máquina corre a 300 W; el porqué está en la sección de consumo.</li>
-</ul>
+<p>Para cada modelo pedimos 192 tokens de salida con temperatura 0,3 después de un calentamiento de 8 tokens, y un prefill de unos 2.250 tokens de prosa en español con una respuesta de 16. Los tokens por segundo son los del campo <code>timings</code> del servidor. La VRAM y el consumo (<code>power.draw</code>) salen de <code>nvidia-smi</code>, este último muestreado cada 0,2 segundos. No hay medidor de pared: lo que aparece es la potencia de la tarjeta, no la del enchufe. Las pruebas se hicieron en ráfagas cortas y con el límite de fábrica de 420 W. En trabajo continuo la limitamos a 300 W; el motivo está más abajo.</p>
 
-<h2 id="resultados">Resultados: tres modelos en la misma tarjeta</h2>
+<h2 id="resultados">Qué dieron tres modelos distintos</h2>
 
 <div class="tabla-scroll">
 <table>
@@ -196,15 +189,15 @@ export const articles: Record<string, { title: string; description: string; date
 </table>
 </div>
 
-<p>Tiempos de carga: 1,0 s el 4B, 5,0 s el denso de 30B y 7,1 s el MoE de 35B. Temperatura máxima de la GPU durante las pruebas: 75 °C, 76 °C y 68 °C, respectivamente. En reposo, antes de cargar nada, la tarjeta marca entre 47 y 49 W y entre 52 y 60 °C.</p>
+<p>Los tiempos de carga fueron de 1,0 s para el 4B, 5,0 s para el denso de 30B y 7,1 s para el MoE. La temperatura máxima quedó en 75 °C, 76 °C y 68 °C; en reposo, antes de cargar nada, la tarjeta marca entre 47 y 49 W y entre 52 y 60 °C.</p>
 
-<p>Lo primero que salta es la diferencia entre el denso de 30B y el MoE de 35B. El MoE tiene más parámetros totales, ocupa más VRAM y aun así genera 2,4 veces más rápido (114,7 contra 48,1 tokens por segundo) y consume menos: 234 W de promedio contra 375 W. El motivo es que por cada token solo se ejecutan unos 3B de parámetros activos, no los 35B. El 4B, en cambio, corre a 190 tokens por segundo con un cuarto de la memoria y menos de 5 GB de VRAM.</p>
+<p>La diferencia que más sorprende es entre el denso de 30B y el MoE de 35B. El MoE tiene más parámetros totales, ocupa más VRAM y aun así genera 2,4 veces más rápido (114,7 contra 48,1 tokens por segundo) con menos consumo: 234 W de promedio contra 375 W. Por cada token solo se ejecutan unos 3B de parámetros activos, no los 35B. El 4B es otro animal: 190 tokens por segundo con 4,7 GiB y 222 W de promedio. El prefill corto va en la misma dirección: 6.593 tokens por segundo para el 4B, 1.961 para el MoE y 1.538 para el denso de 30B.</p>
 
-<p>El prefill corto (2.250 tokens) no es el punto fuerte de este formato de prueba, pero ordena: el 4B procesa el contexto a 6.593 tokens por segundo, el MoE a 1.961 y el denso de 30B a 1.538. Con contextos largos el mismo Qwen4 medido antes en esta máquina llegó a 3.130–3.833 tokens por segundo de prefill y a ~115 tokens por segundo de generación, como muestra la tabla siguiente.</p>
+<p>Con contextos largos, el mismo Qwen4 medido antes en esta máquina dio entre 3.130 y 3.833 tokens por segundo de prefill y alrededor de 115 de generación. Esos números dependen tanto del motor como del contexto, y ahí entra la tabla siguiente.</p>
 
 <h2 id="mismo-modelo-otros-motores">El mismo Qwen4 con otros motores y contextos</h2>
 
-<p>Estas son mediciones previas de la misma tarjeta, con Qwen4-35B-A3B y el mismo protocolo de 400 tokens de generación más un prefill de ~35.000 tokens. Sirven para ver cuánto cambia el resultado según el motor, el contexto y dónde se guarda la tabla de embeddings (PLE):</p>
+<p>La tabla anterior es un corte parejo, a contexto corto y con llama.cpp. La misma tarjeta cambia bastante según el motor, el largo del contexto y dónde viva la tabla de embeddings (PLE). Estas mediciones son del mismo Qwen4-35B-A3B, con generación de 400 tokens y un prefill de unos 35.000:</p>
 
 <div class="tabla-scroll">
 <table>
@@ -287,13 +280,13 @@ export const articles: Record<string, { title: string; description: string; date
 </table>
 </div>
 
-<p>Dos cosas explican casi todo el salto de la tabla. La primera es el motor: seppia usa decodificación especulativa (un modelo borrador pequeño propone varios tokens y el grande los acepta o rechaza), y con eso pasa de ~115 a ~342 tokens por segundo con el mismo modelo y la misma tarjeta. La segunda es la memoria: a 1M de contexto completo el MoE no entra con todo en 24 GB si se quieren mantener velocidades altas; con <code>--cpu-moe</code> los expertos viven en RAM y entra, pero cae a 38,6 tokens por segundo y 422 de prefill. Con seppia la tabla de embeddings queda fijada en RAM fuera de la VRAM y el contexto largo se paga con menos tok/s (287 a 1M), no con una caída.
+<p>El salto más grande viene del software: seppia usa decodificación especulativa (un modelo borrador propone tokens y el grande los acepta o rechaza) y pasa de ~115 a ~342 tokens por segundo con el mismo modelo y la misma tarjeta. A 1M de contexto sigue en 287 tok/s porque mantiene la tabla de embeddings en RAM, fuera de la VRAM. En el otro extremo, llama.cpp con <code>--cpu-moe</code> manda los expertos a RAM para que quepa 1M completo, pero la generación cae a 38,6 tokens por segundo y el prefill a 422. Los 24 GB son un límite duro: lo único que se puede elegir es qué parte del modelo queda fuera y cuánto se paga por eso.</p>
 
-<h2 id="consumo">Consumo y costo por millón de tokens</h2>
+<h2 id="consumo">Lo que gasta y lo que cuesta cada millón de tokens</h2>
 
-<p>El consumo de la tarjeta cambia bastante según el modelo. Un denso de 30B trabajando de verdad se acerca al límite de fábrica: 375 W de promedio y 419 W de pico en esta medición. El MoE de 35B se queda en 234 W de promedio y 339 W de pico, y el 4B en 222 W de promedio. La temperatura máxima quedó entre 68 °C y 76 °C en ráfagas cortas.</p>
+<p>El denso de 30B se acerca al techo de la tarjeta: 375 W de promedio y 419 W de pico. El MoE de 35B se queda en 234 W de promedio y 339 W de pico, y el 4B en 222 W.</p>
 
-<p>Con esos números se puede estimar cuánto cuesta generar un millón de tokens de salida. La tarifa usada es $238 por kWh (BT1 de Enel Distribución, noviembre de 2026, con IVA). La columna “solo GPU” es el consumo medido de la tarjeta; la última agrega 100 W estimados para el resto del equipo (CPU, placa, fuente), que en esta máquina no se midió porque no hay medidor de pared.</p>
+<p>Con la tarifa de $238 por kWh (BT1 de Enel Distribución, noviembre de 2026, con IVA), un millón de tokens de salida se paga así. La columna “solo GPU” usa el consumo medido; la última suma 100 W estimados para el resto del equipo (CPU, placa, fuente), una estimación que no pudimos verificar porque no hay medidor de pared.</p>
 
 <div class="tabla-scroll">
 <table>
@@ -332,23 +325,29 @@ export const articles: Record<string, { title: string; description: string; date
 </table>
 </div>
 
-<p>Para comparar: un modelo abierto de esa clase (Qwen3.8 27B) se cobra en OpenRouter entre US$1,25 y US$3,20 por millón de tokens de salida según el proveedor, con una mediana cercana a US$1,95, al 27 de diciembre de 2026; al dólar observado de $1.013,83 son unos $1.267 a $3.244. La luz es una fracción de eso. Lo que falta en la comparación es la tarjeta: una RTX 3090 usada se lista desde US$1.699 (GPUDojo, 27-dic-2026), unos $1,72 millones. Amortizada en tres años a 8 horas diarias, a 114,7 tokens por segundo, el hardware suma unos $476 por millón de tokens y la electricidad del MoE unos $135 más: alrededor de $611 por millón, todavía por debajo de la API para ese modelo.</p>
+<p>Frente a una API, la diferencia es amplia. Un modelo abierto de esa clase (Qwen3.8 27B) se cobra en OpenRouter entre US$1,25 y US$3,20 por millón de tokens de salida según el proveedor, mediana cerca de US$1,95 (27 de diciembre de 2026); al dólar observado de $1.013,83 son $1.267 a $3.244. La luz del MoE cuesta $135; la del denso de 30B, $516. Lo que falta en esa comparación es la tarjeta: una RTX 3090 usada se lista desde US$1.699 (GPUDojo, 27-dic-2026), unos $1,72 millones. Amortizada en tres años a 8 horas diarias y a 114,7 tokens por segundo, el hardware suma unos $476 por millón de tokens, y con la electricidad del MoE llega a unos $611: todavía por debajo de la API para ese modelo.</p>
 
-<p>El detalle importa cuando se usa poco. Una 3090 de arriendo cuesta una mediana de US$0,21 la hora (PromptQuorum, 23-dic-2026); a esa tarifa, comprar la tarjeta recién conviene después de unas 11.500 horas de uso, cerca de cuatro años a 8 horas diarias, ya descontada la electricidad. Y si el equipo se queda encendido sin trabajar, el gasto sigue: a 300 W las 24 horas la GPU cuesta $52.122 al mes (solo GPU, a $238/kWh), y ociosa a 49 W cuesta $8.513 al mes.</p>
+<p>La comparación cambia cuando se usa poco. Arrendar una 3090 cuesta una mediana de US$0,21 la hora (PromptQuorum, 23-dic-2026); a esa tarifa, comprar la tarjeta recién conviene después de unas 11.500 horas de uso, cerca de cuatro años a 8 horas diarias, ya descontada la electricidad. Y si el equipo queda encendido sin trabajar, el gasto sigue: a 300 W las 24 horas la GPU cuesta $52.122 al mes (solo GPU, a $238/kWh), y ociosa a los 49 W, $8.513.</p>
 
-<h2 id="tres-avisos">Tres avisos sobre esta tarjeta</h2>
+<h2 id="lo-que-aprendimos">Lo que aprendimos sobre esta tarjeta</h2>
 
-<ul>
-  <li><strong>El límite de potencia no es un detalle.</strong> Con los 420 W de fábrica, el denso de 30B llegó a 419 W de pico en esta prueba y la temperatura a 76 °C. Esta misma máquina se apagó en duro una vez bajo carga sostenida cuando la GPU marcó 417 W. Por eso en operación normal la 3090 corre a 300 W: según la medición previa del script que se usa en el host, eso cuesta entre 5% y 8% de tokens por segundo y baja entre 5 y 8 °C. Las cifras de este artículo se tomaron en ráfagas cortas con el límite de fábrica; en operación continua conviene el límite de 300 W.</li>
-  <li><strong>La VRAM es un acantilado.</strong> Un modelo que cabe funciona a toda velocidad; uno que se pasa, aunque sea por poco, derrama capas a la RAM y se cae a una fracción de la velocidad. En 24 GB entran: un 4B a 4 bits con menos de 5 GB, un denso de 30B a 4 bits con 16,2 GB, y un MoE de 35B a 4 bits con unos 21 GB usando KV cuantizado. Un denso de 27B a 262k de contexto queda al borde: 23.189 MiB de pico.</li>
-  <li><strong>La fuente y el calor pesan.</strong> NVIDIA pide una fuente de 750 W para la 3090 (ficha de la tarjeta recogida por <a href="https://hwland.cl/blog/rtx-3090-usada-conviene-2026-o-rtx-5070-nueva-chile" target="_blank" rel="noopener noreferrer">HardwareLand, 27-dic-2026</a>). Con 420 W de límite y carga sostenida, esta máquina lo pagó caro una vez. Si la tarjeta es usada, conviene revisar ventiladores, temperaturas y que el modelo coincida con lo que dice la ficha.</li>
-</ul>
+<h3>El límite de potencia</h3>
+
+<p>Con los 420 W de fábrica, el denso de 30B llegó a 419 W de pico y 76 °C en esta prueba. Esta misma máquina se apagó en duro una vez bajo carga sostenida cuando la GPU marcó 417 W. Por eso, en trabajo continuo, la dejamos a 300 W: cuesta entre 5% y 8% de tokens por segundo y baja entre 5 y 8 °C, según la medición registrada en la máquina. Las cifras de este artículo son de ráfagas cortas a 420 W; en continuo serían un poco más lentas.</p>
+
+<h3>En 24 GB entra lo que entra</h3>
+
+<p>Un modelo que cabe funciona a toda velocidad; uno que se pasa aunque sea por poco deja capas en la RAM y se cae a una fracción. En esta tarjeta entran un 4B a 4 bits (menos de 5 GB), un denso de 30B a 4 bits (16,2 GB) y un MoE de 35B a 4 bits con unos 21 GB si el KV está cuantizado. Un denso de 27B a 262k de contexto queda al borde: 23.189 MiB de pico.</p>
+
+<h3>La fuente y el calor</h3>
+
+<p>NVIDIA pide una fuente de 750 W para la 3090 (HardwareLand, 27-dic-2026). Para una tarjeta que puede pedir 420 W, la fuente y la ventilación de la caja cuentan igual que la GPU. Si la compras usada, revisa ventiladores, temperaturas y que el modelo y la memoria coincidan con la ficha.</p>
 
 <h2 id="cuando-conviene">Cuándo conviene comprarla</h2>
 
-<p>Si el uso es constante, los datos no pueden salir de la empresa o vas a correr agentes buena parte del día, la 3090 sigue siendo la forma más económica de tener 24 GB con CUDA funcionando sin parches. A 115 tokens por segundo con un MoE de 35B o 48 con un denso de 30B hay velocidad de sobra para un chat interno, un RAG o un agente que trabaja de noche. Si el uso es de dos horas al día, o si el modelo que necesitas no entra en 24 GB a 4 bits, el arriendo por hora o una máquina de 128 GB de memoria unificada tienen más sentido; la comparación está en <a href="/blog/pagar-menos-correr-local-guia-2026">la guía de la serie</a>.</p>
+<p>Si la usas buena parte del día, si los datos no pueden salir o si vas a correr un agente que trabaja de noche, la 3090 sigue siendo la manera más barata de tener 24 GB con CUDA funcionando sin parches. Con 115 tokens por segundo en un MoE de 35B o 48 en un denso de 30B sobra para un chat interno, un RAG o un agente.</p>
 
-<p>En <a href="/servicios/ia">Innovatio-IT</a> medimos el caso antes de recomendar hardware: cuántos tokens, cuántas horas y qué datos. Si quieres hacer esa cuenta con tu proceso, <a href="/contacto">escríbenos</a>.</p>
+<p>Si son dos horas al día, o si el modelo que necesitas no cabe en 24 GB a 4 bits, el arriendo por hora o una máquina de 128 GB de memoria unificada tienen más sentido; los números están en <a href="/blog/pagar-menos-correr-local-guia-2026">la guía de la serie</a>. En <a href="/servicios/ia">Innovatio-IT</a> hacemos esa cuenta antes de recomendar hardware: cuántos tokens, cuántas horas y qué datos. Si quieres hacerla con tu proceso, <a href="/contacto">escríbenos</a>.</p>
 
 <h2 id="fuentes">Fuentes</h2>
 <ul>
