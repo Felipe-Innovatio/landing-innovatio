@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Consultoría técnica",
   description: "Auditoría técnica, recomendación de stack y plan de migración. Desde $150.000 CLP por sesión.",
   keywords: "consultoría tecnológica Chile, auditoría técnica, arquitectura software, estrategia técnica",
+  alternates: { canonical: "/servicios/consultoria" },
 };
 
 export default function ConsultoriaPage() {

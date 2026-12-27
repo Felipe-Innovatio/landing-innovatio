@@ -24,7 +24,7 @@ export const services: ServiceItem[] = [
     title: "Inteligencia artificial",
     description:
       "Automatización de tareas repetitivas con modelos de lenguaje, integrada a los sistemas existentes.",
-    price: "a cotizar",
+    price: "desde $300.000",
     href: "/servicios/ia",
   },
   {

@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Ciberseguridad para empresas",
   description: "Pentesting, hardening de servidores, SIEM e ISO 27001. Informe técnico, informe ejecutivo y plan de corrección.",
   keywords: "ciberseguridad Chile, pentesting empresas, ISO 27001, auditoría seguridad",
+  alternates: { canonical: "/servicios/ciberseguridad" },
 };
 
 export default function CiberseguridadPage() {

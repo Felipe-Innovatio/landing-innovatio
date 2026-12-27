@@ -18,7 +18,7 @@ const hanken = Hanken_Grotesk({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://innovatio-it.com";
+const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.innovatio-it.com";
 const description =
   "Innovatio-IT es un equipo de ingeniería en Santiago de Chile. Desarrollo de software, infraestructura, ciberseguridad e inteligencia artificial para empresas.";
 

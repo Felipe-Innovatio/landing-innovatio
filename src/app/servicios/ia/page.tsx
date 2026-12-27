@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Inteligencia artificial para empresas",
   description: "Integración de modelos de lenguaje, búsqueda sobre datos propios y automatización de procesos. Medimos el resultado antes de ampliar el alcance.",
   keywords: "inteligencia artificial Chile, IA empresas, LLMs, RAG, automatización, machine learning",
+  alternates: { canonical: "/servicios/ia" },
 };
 
 export default function IaPage() {

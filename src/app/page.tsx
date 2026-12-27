@@ -1,6 +1,11 @@
+import type { Metadata } from "next";
 import dynamic from "next/dynamic";
 import Hero from "@/components/sections/Hero";
 import { faqs } from "@/content/faq";
+
+export const metadata: Metadata = {
+  alternates: { canonical: "/" },
+};
 
 const Commitments = dynamic(() => import("@/components/sections/Commitments"), { ssr: true });
 const Services = dynamic(() => import("@/components/sections/Services"), { ssr: true });
@@ -11,8 +16,6 @@ const Pricing = dynamic(() => import("@/components/sections/Pricing"), { ssr: tr
 const Faq = dynamic(() => import("@/components/sections/Faq"), { ssr: true });
 const CtaBanner = dynamic(() => import("@/components/sections/CtaBanner"), { ssr: true });
 const Contact = dynamic(() => import("@/components/sections/Contact"), { ssr: true });
-// Pendiente de activar cuando haya testimonios reales:
-// const Testimonials = dynamic(() => import("@/components/sections/Testimonials"), { ssr: true });
 
 const faqJsonLd = {
   "@context": "https://schema.org",
@@ -39,8 +42,6 @@ export default function Home() {
         <About />
         <Process />
         <Pricing />
-        {/* Pendiente de activar cuando haya testimonios reales:
-        <Testimonials /> */}
         <Faq />
         <CtaBanner />
         <Contact />

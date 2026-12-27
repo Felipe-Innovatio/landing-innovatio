@@ -1,11 +1,7 @@
 import Link from "next/link";
+import { blogArticles } from "@/content/blog-meta";
 
-const navArticles = [
-  { slug: "cuanto-cuesta-pagina-web-chile-2026", title: "Cuánto cuesta hacer una página web en Chile en 2026", category: "Desarrollo Web" },
-  { slug: "wordpress-vs-codigo-a-medida", title: "WordPress o código a medida: qué conviene a tu empresa", category: "Desarrollo Web" },
-  { slug: "ciberseguridad-pymes-chile", title: "Ciberseguridad para pymes en Chile: por dónde empezar", category: "Ciberseguridad" },
-  { slug: "ia-empresas-chile-como-empezar", title: "IA en tu empresa: cómo partir con un piloto que se pueda medir", category: "Inteligencia Artificial" },
-];
+const navArticles = blogArticles;
 
 export default function ArticleNav({ currentSlug }: { currentSlug: string }) {
   const idx = navArticles.findIndex((a) => a.slug === currentSlug);
