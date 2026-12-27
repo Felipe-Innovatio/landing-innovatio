@@ -363,7 +363,9 @@ export default function Pricing() {
                   href="/contacto"
                   className={tier.highlight ? "pill w-full" : "pill-ghost w-full"}
                 >
-                  {tier.price === "A cotizar" ? "Cotizar" : "Empezar"}
+                  {tier.price === "A cotizar"
+                    ? `Cotizar ${tier.name}`
+                    : `Empezar con ${tier.name}`}
                 </Link>
               </div>
             </ScrollReveal>

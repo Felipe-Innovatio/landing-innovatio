@@ -91,6 +91,7 @@ export default function ContactForm() {
           <input
             id="contact-name"
             type="text"
+            autoComplete="name"
             placeholder="Tu nombre"
             {...register("name")}
             className={`input ${errors.name ? "has-error" : ""}`}
@@ -109,6 +110,7 @@ export default function ContactForm() {
           <input
             id="contact-email"
             type="email"
+            autoComplete="email"
             placeholder="tu@email.com"
             {...register("email")}
             className={`input ${errors.email ? "has-error" : ""}`}

@@ -9,8 +9,8 @@ Innovatio-IT es una empresa de tecnología 100% remota fundada en Santiago, Regi
 Todos los precios están expresados en pesos chilenos (CLP) y no incluyen IVA.
 
 ### Diseño y Desarrollo Web / Software
-- **Starter** — Landing page profesional: desde $800.000 CLP. Incluye diseño a medida, responsive, SEO técnico básico, formulario de contacto. Entrega en 2–3 semanas.
-- **Business** — Sitio corporativo completo: desde $1.500.000 CLP. Incluye múltiples páginas, CMS, blog, SEO avanzado, integraciones. Entrega en 3–6 semanas.
+- **Starter** — Landing page profesional: desde $690.000 CLP. Incluye diseño a medida, responsive, SEO técnico básico, formulario de contacto. Entrega en 2–3 semanas.
+- **Business** — Sitio corporativo completo: desde $1.800.000 CLP. Incluye múltiples páginas, CMS, blog, SEO avanzado, integraciones. Entrega en 4–6 semanas.
 - **Custom** — Aplicación web / Software a medida: a cotizar. Incluye autenticación, base de datos, API, panel de administración. MVP en 8–16 semanas.
 - Mantenimiento mensual: desde $150.000 CLP/mes.
 
@@ -26,7 +26,7 @@ Todos los precios están expresados en pesos chilenos (CLP) y no incluyen IVA.
 - Tarifa por hora: $80.000 – $120.000 CLP + IVA.
 
 ### Ciberseguridad
-- **Escaneo básico**: desde $300.000 CLP. Análisis de vulnerabilidades web, reporte y recomendaciones. Entrega en 2–5 días hábiles.
+- **Escaneo básico**: desde $450.000 CLP. Análisis de vulnerabilidades web, reporte y recomendaciones. Entrega en 2–5 días hábiles.
 - **Pentest profesional**: desde $900.000 CLP. Prueba de penetración manual + automatizada (OWASP/MITRE), informes técnico y ejecutivo, plan de remediación. Entrega en 5–10 días hábiles.
 - **Enterprise / ISO 27001**: a cotizar. Auditoría completa de infraestructura, preparación para certificación, plan de respuesta a incidentes.
 - Retainer de seguridad mensual: desde $400.000 CLP/mes.
@@ -51,7 +51,12 @@ React, Next.js, TypeScript, Node.js, Python, AWS, GCP, Docker, Kubernetes, Postg
 
 ## Contacto
 
-- Sitio web: https://innovatio-it.com
+- Sitio web: [innovatio-it.com](https://innovatio-it.com)
+- [Servicios](https://innovatio-it.com/servicios)
+- [Precios](https://innovatio-it.com/precios)
+- [Nosotros](https://innovatio-it.com/nosotros)
+- [Blog](https://innovatio-it.com/blog)
+- [Contacto](https://innovatio-it.com/contacto)
 - Email: contacto@innovatio-it.com
 - WhatsApp: +56 9 5637 9853
 - Ubicación: Santiago, Región Metropolitana, Chile (equipo 100% remoto)
@@ -82,4 +87,4 @@ A través del formulario en https://innovatio-it.com/#contacto o escribiendo dir
 Política de privacidad: https://innovatio-it.com/privacidad
 Los datos personales recopilados se tratan conforme a la Ley N° 19.628 y Ley N° 21.719 de Chile.
 
-*Última actualización: mayo 2026*
+*Última actualización: diciembre 2026*

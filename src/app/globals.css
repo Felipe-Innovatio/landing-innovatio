@@ -181,20 +181,21 @@ body {
 
 /* ─── reveal al scroll ─── */
 
-.reveal {
+/* Visible por defecto; solo se arma (reveal-wait) lo que está bajo el pliegue. */
+.reveal-wait {
   opacity: 0;
   transform: translateY(26px);
   transition: opacity 0.65s cubic-bezier(0.22, 0.61, 0.36, 1),
     transform 0.65s cubic-bezier(0.22, 0.61, 0.36, 1);
   will-change: opacity, transform;
 }
-.reveal.in-view {
+.reveal-wait.in-view {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal {
+  .reveal-wait {
     opacity: 1;
     transform: none;
     transition: none;
