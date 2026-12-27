@@ -17,6 +17,17 @@ export const articles: Record<string, { title: string; description: string; date
     ...meta("pagar-menos-correr-local-guia-2026"),
     content: `<h2 id="ventajas-hoy">Las ventajas de correr IA local hoy</h2>
 
+<blockquote>
+<p><strong>En corto</strong> (precios de diciembre de 2026; pesos chilenos salvo que diga US$).</p>
+<ul>
+  <li><strong>Luz:</strong> $77 a $516 por millón de tokens de salida en la 3090, según el modelo, solo GPU y a $238/kWh. El detalle está en <a href="/blog/rtx-3090-ia-local-mediciones-reales#consumo">consumo y costo</a>.</li>
+  <li><strong>Tarjeta:</strong> unos $1,72 millones usada; amortizada a tres años y 8 horas diarias suma $611 por millón con el MoE de 35B.</li>
+  <li><strong>API abierta:</strong> Qwen4-35B-A3B en Qwen Cloud, US$0,06 de entrada y US$0,36 de salida por millón, unos $365.</li>
+  <li><strong>API frontera:</strong> US$1,50 a US$2 de entrada y US$7,50 a US$10 de salida, entre $7.603 y $10.138.</li>
+  <li><strong>Veredicto:</strong> tarjeta propia si los datos no pueden salir o la máquina trabaja muchas horas; API para poco uso o tareas muy difíciles. Las alternativas están en <a href="#precios-diciembre-2026">la tabla de hardware</a> y los casos en <a href="#ejemplos">cuatro ejemplos</a>.</li>
+</ul>
+</blockquote>
+
 <p>Correr un modelo en hardware propio cumplió una promesa que hace dos años sonaba exagerada. Nuestra máquina de pruebas (una RTX 3090 de 24 GB) mueve un MoE de 35 mil millones de parámetros a 115 tokens por segundo y un denso de 30 mil millones a 48. Con esas cifras ya se puede reemplazar una parte de la factura de API por hardware propio en varios procesos de una empresa chica, aunque no en todos. Vale la pena mirar las ventajas con números y también lo que cuestan.</p>
 
 <p>La Ley 21.719 de Protección de Datos Personales entró en plena vigencia el 1 de diciembre de 2026. Si una empresa maneja fichas clínicas, contratos, liquidaciones o datos de clientes y pega ese texto en una API extranjera, tiene que responder por una transferencia internacional; si el modelo corre en su propio servidor, el dato no sale de la red y el problema baja a discos, accesos y respaldos, cosas que ya sabe administrar.</p>
@@ -284,7 +295,7 @@ export const articles: Record<string, { title: string; description: string; date
 </table>
 </div>
 
-<p>¿Y contra un modelo de API? El mismo Qwen4-35B-A3B se cobraba en Qwen Cloud a US$0,06 de entrada y US$0,36 de salida por millón (4-dic-2026), y los modelos frontera de diciembre se listaban entre US$1,50 y US$2 de entrada y entre US$7,50 y US$10 de salida (aitokenprice, 23-dic-2026). Medido contra eso, la luz de esta tarjeta ($135 el millón con el MoE) es una ganga frente a un frontera, pero si se suma la tarjeta amortizada ($611) queda más caro que el mismo modelo abierto por API ($0,36 ≈ $365). La compra se paga por lo otro: datos que se quedan adentro, uso intenso todo el año, sin cuotas ni cambios de precio. La comparación completa está en <a href="/blog/pagar-menos-correr-local-guia-2026">la guía de la serie</a>.</p>
+<p>¿Y contra un modelo de API? La luz de esta tarjeta ($135 el millón con el MoE) es una ganga frente a un modelo frontera, pero si se suma la tarjeta amortizada ($611) queda más cara que el mismo modelo abierto servido por API; la comparación con precios y matices está en <a href="/blog/pagar-menos-correr-local-guia-2026#modelos-y-api">la guía de la serie</a>.</p>
 
 <h2 id="resultados">Qué dieron tres modelos distintos</h2>
 
@@ -509,7 +520,7 @@ export const articles: Record<string, { title: string; description: string; date
   <li><a href="https://calculadoraenlinea.cl/calculadora-consumo-electrico" target="_blank" rel="noopener noreferrer">Calculadora en línea — tarifa BT1 Enel Distribución, noviembre de 2026 ($238/kWh con IVA)</a></li>
   <li><a href="https://dolaramerica.com/es/chile/historico/2026-12/" target="_blank" rel="noopener noreferrer">Dólar en Chile, diciembre de 2026: $1.013,83 el 27-dic-2026</a></li>
   <li>Prueba de LiveCodeBench citada: 20 problemas AtCoder difíciles del set test6, pass@1 con temperatura 0 y razonamiento xhigh, 24-dic-2026 (Muse Glimmer 1.5 30B 13/20; Qwen4-35B-A3B 5/20); ver <a href="/blog/pagar-menos-correr-local-guia-2026">la guía de la serie</a>.</li>
-  <li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener noreferrer">Meta Superintelligence Labs — Muse Glimmer 1.5 (18-dic-2026)</a> · <a href="https://routerplus.com/news/qwen4-35b-a3b-open-weights-apache-2" target="_blank" rel="noopener noreferrer">RouterPlus — Qwen4-35B-A3B: Apache 2.0 y precio de Qwen Cloud (4-dic-2026)</a> · <a href="https://aitokenprice.com/" target="_blank" rel="noopener noreferrer">AITokenPrice — precios de API por millón (23-dic-2026)</a></li>
+  <li><a href="https://research.meta.ai/blog/muse-glimmer-1-5" target="_blank" rel="noopener noreferrer">Meta Superintelligence Labs — Muse Glimmer 1.5 (18-dic-2026)</a> · <a href="https://routerplus.com/news/qwen4-35b-a3b-open-weights-apache-2" target="_blank" rel="noopener noreferrer">RouterPlus — Qwen4-35B-A3B: Apache 2.0 y precio de Qwen Cloud (4-dic-2026)</a></li>
 </ul>`,
   },
   "cuanto-cuesta-pagina-web-chile-2026": {
