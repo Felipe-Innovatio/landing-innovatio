@@ -34,11 +34,11 @@ export default function ArticleLayout({ slug }: { slug: string }) {
 
       <section className="max-w-6xl mx-auto px-6 pb-20 md:pb-28">
         <div className="grid lg:grid-cols-12 gap-12">
-          <aside className="hidden lg:block lg:col-span-3">
+          <aside className="hidden lg:block lg:col-span-3 min-w-0">
             <TableOfContents contentHtml={article.content} />
           </aside>
 
-          <article className="lg:col-span-9 max-w-3xl">
+          <article className="lg:col-span-9 max-w-3xl min-w-0">
             <ArticleContent slug={slug} />
 
             <div className="mt-12 pt-7" style={{ borderTop: "1px solid var(--line)" }}>

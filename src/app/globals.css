@@ -368,6 +368,20 @@ body {
   border-bottom: none;
 }
 
+.blog-content .tabla-scroll {
+  margin: 1.75rem 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+}
+.blog-content .tabla-scroll table {
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  min-width: 640px;
+}
+
 .blog-content blockquote {
   border-left: 3px solid var(--accent);
   padding: 0.5rem 0 0.5rem 1.25rem;

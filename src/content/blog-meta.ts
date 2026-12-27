@@ -10,6 +10,26 @@ export interface BlogArticleMeta {
 
 export const blogArticles: BlogArticleMeta[] = [
   {
+    slug: "pagar-menos-correr-local-guia-2026",
+    title: "Pagar menos para correr IA local: guía de hardware en 2026",
+    description:
+      "Ventajas de correr IA local hoy, precios de diciembre de 2026 y cuándo conviene una RTX 3090 usada, V100, MI50, Mac, DGX Spark o nube B200.",
+    date: "2026-12-27",
+    dateLabel: "27 dic 2026",
+    category: "Inteligencia Artificial",
+    readTime: "10 min",
+  },
+  {
+    slug: "rtx-3090-ia-local-mediciones-reales",
+    title: "RTX 3090 para IA local: mediciones reales en una máquina de 24 GB",
+    description:
+      "Tok/s, VRAM y consumo medidos en una RTX 3090 con modelos de 4B a 35B MoE: qué entra en 24 GB y cuánto cuesta cada millón de tokens.",
+    date: "2026-12-27",
+    dateLabel: "27 dic 2026",
+    category: "Inteligencia Artificial",
+    readTime: "8 min",
+  },
+  {
     slug: "cuanto-cuesta-pagina-web-chile-2026",
     title: "Cuánto cuesta hacer una página web en Chile en 2026",
     description:
