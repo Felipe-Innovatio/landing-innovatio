@@ -59,7 +59,7 @@ export default function ContactoPage() {
           mainEntity: {
             "@type": "Organization",
             name: "Innovatio-IT",
-            url: "https://innovatio-it.com",
+            url: "https://www.innovatio-it.com",
             email: "contacto@innovatio-it.com",
             telephone: "+56-9-5637-9853",
             address: { "@type": "PostalAddress", addressLocality: "Santiago", addressCountry: "CL" },

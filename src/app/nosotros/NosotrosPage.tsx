@@ -1,7 +1,5 @@
 import Link from "next/link";
 import ScrollReveal from "@/components/ui/ScrollReveal";
-// Pendiente de activar cuando el equipo quiera mostrarse públicamente:
-// import TeamSection from "@/components/sections/TeamSection";
 
 const values = [
   {
@@ -57,9 +55,6 @@ export default function NosotrosPage() {
           ))}
         </div>
       </section>
-
-      {/* Pendiente de activar cuando el equipo quiera mostrarse públicamente:
-      <TeamSection /> */}
 
       <section className="max-w-6xl mx-auto px-6 pb-20 md:pb-28">
         <ScrollReveal>

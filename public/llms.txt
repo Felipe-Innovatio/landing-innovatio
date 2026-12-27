@@ -51,12 +51,12 @@ React, Next.js, TypeScript, Node.js, Python, AWS, GCP, Docker, Kubernetes, Postg
 
 ## Contacto
 
-- Sitio web: [innovatio-it.com](https://innovatio-it.com)
-- [Servicios](https://innovatio-it.com/servicios)
-- [Precios](https://innovatio-it.com/precios)
-- [Nosotros](https://innovatio-it.com/nosotros)
-- [Blog](https://innovatio-it.com/blog)
-- [Contacto](https://innovatio-it.com/contacto)
+- Sitio web: [innovatio-it.com](https://www.innovatio-it.com)
+- [Servicios](https://www.innovatio-it.com/servicios)
+- [Precios](https://www.innovatio-it.com/precios)
+- [Nosotros](https://www.innovatio-it.com/nosotros)
+- [Blog](https://www.innovatio-it.com/blog)
+- [Contacto](https://www.innovatio-it.com/contacto)
 - Email: contacto@innovatio-it.com
 - WhatsApp: +56 9 5637 9853
 - Ubicación: Santiago, Región Metropolitana, Chile (equipo remoto)
@@ -80,11 +80,11 @@ Una landing page puede estar lista en 2–3 semanas. Un sitio corporativo en 4�
 En Chile hay agencias que hacen webs desde $100.000–$400.000 CLP usando plantillas WordPress en pocos días. Innovatio-IT desarrolla con código propio, entrega el repositorio al cliente y publica sus precios de referencia en el sitio.
 
 **¿Cómo puedo contratar sus servicios?**
-A través del formulario en https://innovatio-it.com/#contacto o escribiendo directamente a contacto@innovatio-it.com.
+A través del formulario en https://www.innovatio-it.com/#contacto o escribiendo directamente a contacto@innovatio-it.com.
 
 ## Información legal
 
-Política de privacidad: https://innovatio-it.com/privacidad
+Política de privacidad: https://www.innovatio-it.com/privacidad
 Los datos personales recopilados se tratan conforme a la Ley N° 19.628 y Ley N° 21.719 de Chile.
 
 *Última actualización: diciembre 2026*

@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { articles } from "@/app/blog/[slug]/articles";
+import { formatBlogDate } from "@/content/blog-meta";
 import ArticleContent from "@/app/blog/[slug]/ArticleContent";
 import TableOfContents from "./TableOfContents";
 import ShareBar from "./ShareBar";
@@ -27,7 +28,7 @@ export default function ArticleLayout({ slug }: { slug: string }) {
           {article.title}
         </h1>
         <p className="mt-5 text-[14px]" style={{ color: "var(--muted)" }}>
-          {article.date} · {article.readTime} de lectura
+          {formatBlogDate(article.date)} · {article.readTime} de lectura
         </p>
       </section>
 

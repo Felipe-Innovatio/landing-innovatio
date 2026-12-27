@@ -5,6 +5,7 @@ export const metadata: Metadata = {
   title: "Desarrollo web y aplicaciones a medida",
   description: "Desarrollamos sitios web, aplicaciones y plataformas a medida con React, Next.js y Node.js. Desde $690.000 CLP. Entrega en 2-6 semanas.",
   keywords: "desarrollo web Chile, crear página web Santiago, aplicación web a medida, React Next.js desarrolladores",
+  alternates: { canonical: "/servicios/desarrollo" },
 };
 
 export default function DesarrolloPage() {

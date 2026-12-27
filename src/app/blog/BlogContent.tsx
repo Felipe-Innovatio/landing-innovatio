@@ -3,45 +3,9 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import ScrollReveal from "@/components/ui/ScrollReveal";
+import { blogArticles } from "@/content/blog-meta";
 
-const allArticles = [
-  {
-    slug: "cuanto-cuesta-pagina-web-chile-2026",
-    title: "Cuánto cuesta hacer una página web en Chile en 2026",
-    excerpt:
-      "Qué incluye cada tramo de precio, qué gastos aparecen después de la entrega y qué preguntar antes de contratar.",
-    date: "3 jun 2026",
-    category: "Desarrollo Web",
-    readTime: "4 min",
-  },
-  {
-    slug: "wordpress-vs-codigo-a-medida",
-    title: "WordPress o código a medida: qué conviene a tu empresa",
-    excerpt:
-      "Ventajas y costos reales de cada opción: tiempos, seguridad, quién queda dueño del código y en qué casos conviene cada camino.",
-    date: "28 may 2026",
-    category: "Desarrollo Web",
-    readTime: "4 min",
-  },
-  {
-    slug: "ciberseguridad-pymes-chile",
-    title: "Ciberseguridad para pymes en Chile: por dónde empezar",
-    excerpt:
-      "Cinco medidas concretas para correo, accesos, respaldos y servidores, y cuándo conviene una revisión externa.",
-    date: "20 may 2026",
-    category: "Ciberseguridad",
-    readTime: "3 min",
-  },
-  {
-    slug: "ia-empresas-chile-como-empezar",
-    title: "IA en tu empresa: cómo partir con un piloto que se pueda medir",
-    excerpt:
-      "Cómo elegir un proceso, armar un piloto de dos semanas y medir si ahorra tiempo antes de escalar.",
-    date: "15 may 2026",
-    category: "Inteligencia Artificial",
-    readTime: "3 min",
-  },
-];
+const allArticles = blogArticles;
 
 const categories = ["Todas", ...Array.from(new Set(allArticles.map((a) => a.category)))];
 
@@ -57,7 +21,7 @@ export default function BlogContent() {
     if (search.trim()) {
       const q = search.toLowerCase();
       result = result.filter(
-        (a) => a.title.toLowerCase().includes(q) || a.excerpt.toLowerCase().includes(q)
+        (a) => a.title.toLowerCase().includes(q) || a.description.toLowerCase().includes(q)
       );
     }
     return result;
@@ -144,10 +108,10 @@ export default function BlogContent() {
                     {article.title}
                   </h2>
                   <p className="text-[14.5px] leading-relaxed flex-1" style={{ color: "var(--muted)" }}>
-                    {article.excerpt}
+                    {article.description}
                   </p>
                   <p className="text-[13px] mt-5" style={{ color: "var(--muted)" }}>
-                    {article.date}
+                    {article.dateLabel}
                   </p>
                 </Link>
               </ScrollReveal>

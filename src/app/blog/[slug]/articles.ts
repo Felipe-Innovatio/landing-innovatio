@@ -1,11 +1,20 @@
+import { blogArticles } from "@/content/blog-meta";
+
+function meta(slug: string) {
+  const a = blogArticles.find((x) => x.slug === slug);
+  if (!a) throw new Error(`Artículo sin metadatos: ${slug}`);
+  return {
+    title: a.title,
+    description: a.description,
+    date: a.date,
+    readTime: a.readTime,
+    category: a.category,
+  };
+}
+
 export const articles: Record<string, { title: string; description: string; date: string; readTime: string; category: string; content: string }> = {
   "cuanto-cuesta-pagina-web-chile-2026": {
-    title: "Cuánto cuesta hacer una página web en Chile en 2026",
-    description:
-      "Qué incluye cada tramo de precio, qué gastos aparecen después de la entrega y qué preguntar antes de contratar. Con precios de referencia reales.",
-    date: "2026-06-03",
-    readTime: "4 min",
-    category: "Desarrollo Web",
+    ...meta("cuanto-cuesta-pagina-web-chile-2026"),
     content: `<p>En Chile una página web se puede cotizar desde $100.000 hasta varios millones de pesos, y ambos precios pueden ser honestos. La diferencia está en qué se compra: una plantilla configurada en dos días no es lo mismo que un sitio desarrollado para un proceso específico.</p>
 
 <p>Acá está lo que suele incluir cada tramo, los gastos que aparecen después de la entrega y las preguntas que conviene hacer antes de firmar.</p>
@@ -111,12 +120,7 @@ export const articles: Record<string, { title: string; description: string; date
 </ul>`,
   },
   "wordpress-vs-codigo-a-medida": {
-    title: "WordPress o código a medida: qué conviene a tu empresa",
-    description:
-      "Ventajas y costos reales de cada opción: tiempos, seguridad, quién queda dueño del código y en qué casos conviene cada camino.",
-    date: "2026-05-28",
-    readTime: "4 min",
-    category: "Desarrollo Web",
+    ...meta("wordpress-vs-codigo-a-medida"),
     content: `<p>WordPress y el código a medida no resuelven el mismo problema. WordPress es una buena forma de publicar contenido sin depender de un programador para cada cambio. El código a medida tiene sentido cuando el sitio tiene que hacer algo que ninguna plantilla hace bien.</p>
 
 <p>No hay una opción mejor en abstracto. Lo que sigue es una comparación honesta para que elijas según tu caso.</p>
@@ -220,12 +224,7 @@ export const articles: Record<string, { title: string; description: string; date
 </ul>`,
   },
   "ciberseguridad-pymes-chile": {
-    title: "Ciberseguridad para pymes en Chile: por dónde empezar",
-    description:
-      "Cinco medidas concretas para correo, accesos, respaldos y servidores, y señales de que ya conviene una revisión externa.",
-    date: "2026-05-20",
-    readTime: "3 min",
-    category: "Ciberseguridad",
+    ...meta("ciberseguridad-pymes-chile"),
     content: `<p>Una pyme no necesita un departamento de seguridad para reducir buena parte del riesgo. Necesita tener cinco cosas básicas al día y saber qué hacer cuando algo falla. La mayoría de los incidentes en empresas chicas parte por un correo de phishing, una contraseña reutilizada o un sistema sin actualizar.</p>
 
 <h2 id="por-que-pasa">Por qué le pasa a las pymes</h2>
@@ -270,12 +269,7 @@ export const articles: Record<string, { title: string; description: string; date
 </ul>`,
   },
   "ia-empresas-chile-como-empezar": {
-    title: "IA en tu empresa: cómo partir con un piloto que se pueda medir",
-    description:
-      "Cómo elegir un proceso, armar un piloto de dos semanas y medir si ahorra tiempo antes de escalar. Sin proyectos eternos ni presupuestos a ciegas.",
-    date: "2026-05-15",
-    readTime: "3 min",
-    category: "Inteligencia Artificial",
+    ...meta("ia-empresas-chile-como-empezar"),
     content: `<p>La forma más común de perder plata con inteligencia artificial es partir comprando herramientas. La segunda es contratar un proyecto grande sin haber probado nada. Un piloto pequeño y medible evita las dos.</p>
 
 <h2 id="parte-por-el-proceso">Parte por el proceso, no por la herramienta</h2>
