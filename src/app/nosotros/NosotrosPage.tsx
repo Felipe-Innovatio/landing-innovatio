@@ -5,12 +5,12 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const values = [
   {
-    title: "Quién cotiza es quién construye",
+    title: "Quien cotiza es quien construye",
     desc: "La persona que cotiza el proyecto es la misma que lo construye y la que responde después. No hay intermediarios entre el cliente y el equipo técnico.",
   },
   {
-    title: "Uso de IA con revisión",
-    desc: "Usamos modelos de lenguaje para escribir código y documentar más rápido. Cada entrega pasa por la revisión de otra persona antes de llegar a producción.",
+    title: "Usamos IA y la revisamos",
+    desc: "Escribimos código y documentación con apoyo de modelos de lenguaje. Cada entrega la revisa otra persona del equipo antes de llegar a producción.",
   },
   {
     title: "El código es del cliente",
@@ -68,10 +68,10 @@ export default function NosotrosPage() {
             style={{ background: "var(--accent)" }}
           >
             <h2 className="display font-bold" style={{ fontSize: "clamp(28px, 4vw, 52px)", color: "var(--on-accent)" }}>
-              Trabajemos juntos
+              Conversemos
             </h2>
             <p className="mt-3 text-base max-w-md" style={{ color: "rgba(255,255,255,0.85)" }}>
-              Agenda una llamada de veinte minutos.
+              Agenda una llamada de veinte minutos. Si el proyecto encaja, enviamos la propuesta por escrito en menos de 24 horas.
             </p>
             <Link href="/contacto" className="pill-light mt-7">
               Contactar

@@ -2,8 +2,8 @@ import { Metadata } from "next";
 import ServiceDetail from "@/components/sections/ServiceDetail";
 
 export const metadata: Metadata = {
-  title: "Hosting e Infraestructura Cloud | Innovatio-IT Chile",
-  description: "Infraestructura cloud gestionada con AWS, GCP, Docker y Kubernetes. Desde $150.000 CLP/mes. Escalado automático, backups y monitoreo 24/7.",
+  title: "Hosting e infraestructura en la nube",
+  description: "Infraestructura cloud gestionada con AWS, GCP, Docker y Kubernetes. Desde $150.000 CLP/mes. Escalado automático, respaldos y monitoreo 24/7.",
   keywords: "hosting cloud Chile, infraestructura AWS, Kubernetes Docker, servidores gestionados",
 };
 
@@ -20,14 +20,14 @@ export default function HostingPage() {
         features={[
           "Infraestructura como código",
           "Escalado automático",
-          "Backups y monitoreo 24/7",
-          "SSL + CDN",
+          "Respaldos y monitoreo 24/7",
+          "SSL y CDN",
           "Optimización de costos",
           "Alertas en tiempo real",
         ]}
         price="desde $150.000/mes"
         priceNote="+ IVA"
-        timeLabel="Setup inicial"
+        timeLabel="Implementación"
         timeValue="1 a 2 semanas"
         ctaTitle="Revisemos tu infraestructura."
         ctaText="Cuéntanos qué tienes hoy y te proponemos una arquitectura con costos mensuales estimados."

@@ -30,7 +30,7 @@ const services: ServicePricing[] = [
         description: "Landing page profesional",
         features: [
           "Diseño a medida",
-          "Responsive (móvil + desktop)",
+          "Adaptado a móvil y escritorio",
           "SEO técnico básico",
           "Formulario de contacto",
           "Entrega en 2 a 3 semanas",
@@ -42,9 +42,9 @@ const services: ServicePricing[] = [
         description: "Sitio corporativo completo",
         features: [
           "Múltiples páginas y secciones",
-          "CMS para gestión de contenido",
+          "Gestor de contenidos (CMS)",
           "Blog y SEO avanzado",
-          "Integraciones (Analytics, CRM)",
+          "Integraciones (analítica, CRM)",
           "Entrega en 4 a 6 semanas",
           "1 mes de soporte incluido",
         ],
@@ -75,11 +75,11 @@ const services: ServicePricing[] = [
         period: "/mes",
         description: "Gestión básica cloud",
         features: [
-          "Deploy y configuración inicial",
-          "Dominio + SSL incluidos",
+          "Despliegue y configuración inicial",
+          "Dominio y certificado SSL incluidos",
           "Monitoreo de disponibilidad",
-          "Backups semanales",
-          "Soporte por email",
+          "Respaldos semanales",
+          "Soporte por correo",
         ],
       },
       {
@@ -88,9 +88,9 @@ const services: ServicePricing[] = [
         period: "/mes",
         description: "Infraestructura gestionada",
         features: [
-          "AWS / GCP administrado",
+          "AWS o Google Cloud administrado",
           "CI/CD automatizado",
-          "Backups diarios",
+          "Respaldos diarios",
           "Alertas en tiempo real",
           "Escalado automático",
           "Soporte prioritario",
@@ -104,10 +104,10 @@ const services: ServicePricing[] = [
         description: "Alta disponibilidad",
         features: [
           "Arquitectura multi-región",
-          "Disaster recovery",
-          "SLA 99.9% uptime garantizado",
+          "Recuperación ante desastres",
+          "Disponibilidad objetivo 99,9%",
           "Seguridad avanzada",
-          "Reportes mensuales",
+          "Informes mensuales",
           "Soporte 24/7",
         ],
       },
@@ -125,8 +125,8 @@ const services: ServicePricing[] = [
           "2 horas con ingeniero senior",
           "Análisis de situación actual",
           "Recomendaciones por escrito",
-          "Roadmap preliminar",
-          "Sin compromiso de continuidad",
+          "Plan preliminar",
+          "Sin contrato de continuidad",
         ],
       },
       {
@@ -137,7 +137,7 @@ const services: ServicePricing[] = [
           "Auditoría técnica completa",
           "Definición de arquitectura",
           "Selección de stack tecnológico",
-          "Code review",
+          "Revisión de código",
           "Informe ejecutivo",
           "Presentación al equipo",
         ],
@@ -153,7 +153,7 @@ const services: ServicePricing[] = [
           "Revisión de decisiones técnicas",
           "Acceso directo a ingenieros",
           "Respuesta prioritaria",
-          "Soporte estratégico continuo",
+          "Seguimiento técnico continuo",
           "Informes de avance mensuales",
         ],
       },
@@ -169,7 +169,7 @@ const services: ServicePricing[] = [
         description: "Escaneo de vulnerabilidades",
         features: [
           "Análisis automatizado OWASP",
-          "Reporte de vulnerabilidades",
+          "Informe de vulnerabilidades",
           "Clasificación por nivel de riesgo",
           "Recomendaciones de mitigación",
           "Entrega en 2 a 5 días hábiles",
@@ -180,11 +180,11 @@ const services: ServicePricing[] = [
         price: "desde $900.000",
         description: "Prueba de penetración",
         features: [
-          "Pentesting manual + automatizado",
+          "Pentesting manual y automatizado",
           "Metodología OWASP / MITRE",
           "Informe técnico detallado",
-          "Informe ejecutivo para directivos",
-          "Plan de remediación",
+          "Informe ejecutivo",
+          "Plan de corrección",
           "Entrega en 5 a 10 días hábiles",
         ],
         highlight: true,
@@ -211,11 +211,11 @@ const services: ServicePricing[] = [
       {
         name: "Estrategia",
         price: "desde $300.000",
-        description: "Consultoría estratégica IA",
+        description: "Diagnóstico de procesos",
         features: [
           "Diagnóstico de procesos",
-          "Roadmap de implementación IA",
-          "Identificación de quick wins",
+          "Plan de implementación",
+          "Tareas de rápido impacto",
           "Evaluación de herramientas",
           "Taller con el equipo",
         ],
@@ -223,14 +223,14 @@ const services: ServicePricing[] = [
       {
         name: "Implementación",
         price: "desde $1.500.000",
-        description: "Automatización / Agente IA",
+        description: "Automatización o asistente con IA",
         features: [
-          "Agente o chatbot con IA",
+          "Asistente o chatbot con IA",
           "Integración con tus sistemas",
-          "RAG sobre tus datos propios",
+          "Búsqueda sobre tus documentos (RAG)",
           "Panel de administración",
           "Infraestructura incluida",
-          "Soporte post-lanzamiento",
+          "Soporte posterior al lanzamiento",
         ],
         highlight: true,
       },
@@ -239,10 +239,10 @@ const services: ServicePricing[] = [
         price: "A cotizar",
         description: "Sistema IA a medida",
         features: [
-          "Pipeline o modelo personalizado",
+          "Flujo o modelo personalizado",
           "Integración ERP / CRM / APIs",
-          "Fine-tuning si aplica",
-          "Costos operativos optimizados",
+          "Ajuste fino del modelo si aplica",
+          "Control de costos operativos",
           "Mantenimiento continuo",
           "Capacitación al equipo",
         ],
@@ -363,7 +363,9 @@ export default function Pricing() {
                   href="/contacto"
                   className={tier.highlight ? "pill w-full" : "pill-ghost w-full"}
                 >
-                  {tier.price === "A cotizar" ? "Cotizar" : "Empezar"}
+                  {tier.price === "A cotizar"
+                    ? `Cotizar ${tier.name}`
+                    : `Elegir ${tier.name}`}
                 </Link>
               </div>
             </ScrollReveal>

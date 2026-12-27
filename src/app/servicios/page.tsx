@@ -3,7 +3,7 @@ import ServiciosPage from "./ServiciosPage";
 
 export const metadata: Metadata = {
   title: "Servicios",
-  description: "Desarrollo web, ciberseguridad, hosting en la nube, consultoría tecnológica e inteligencia artificial. Soluciones a medida para empresas chilenas.",
+  description: "Desarrollo web, ciberseguridad, hosting en la nube, consultoría técnica e inteligencia artificial para empresas en Chile. Precios de referencia y plazos por servicio.",
   keywords: "desarrollo web Chile, ciberseguridad empresas, hosting cloud, consultoría tecnológica, inteligencia artificial Chile",
 };
 
@@ -23,7 +23,7 @@ export default function Page() {
               description: "Desarrollo de sitios web, aplicaciones y plataformas a medida.",
               provider: { "@type": "Organization", name: "Innovatio-IT" },
               areaServed: { "@type": "Country", name: "Chile" },
-              offers: { "@type": "Offer", price: "800000", priceCurrency: "CLP" },
+              offers: { "@type": "Offer", price: "690000", priceCurrency: "CLP" },
             },
             {
               "@type": "Service",
@@ -38,7 +38,7 @@ export default function Page() {
               "@type": "Service",
               position: 3,
               name: "Consultoría Tecnológica",
-              description: "Auditoría técnica, recomendación de stack y roadmap de migración.",
+              description: "Auditoría técnica, recomendación de stack y plan de migración.",
               provider: { "@type": "Organization", name: "Innovatio-IT" },
               areaServed: { "@type": "Country", name: "Chile" },
             },

@@ -1,150 +1,133 @@
 export const articles: Record<string, { title: string; description: string; date: string; readTime: string; category: string; content: string }> = {
   "cuanto-cuesta-pagina-web-chile-2026": {
     title: "Cuánto cuesta hacer una página web en Chile en 2026",
-    description: "Desde $100.000 hasta $15.000.000+. Te explicamos por qué hay tanta diferencia, qué incluye cada precio y cómo elegir la opción correcta para tu negocio.",
+    description:
+      "Qué incluye cada tramo de precio, qué gastos aparecen después de la entrega y qué preguntar antes de contratar. Con precios de referencia reales.",
     date: "2026-06-03",
-    readTime: "12 min",
+    readTime: "4 min",
     category: "Desarrollo Web",
-    content: `<p>En Chile, el costo de una página web puede variar desde <strong>$100.000</strong> hasta más de <strong>$15.000.000</strong>. La diferencia no es capricho: depende de quién la hace, con qué tecnología y qué tan preparada está para crecer contigo.</p>
+    content: `<p>En Chile una página web se puede cotizar desde $100.000 hasta varios millones de pesos, y ambos precios pueden ser honestos. La diferencia está en qué se compra: una plantilla configurada en dos días no es lo mismo que un sitio desarrollado para un proceso específico.</p>
 
-<p>Si estás buscando cotizaciones, probablemente ya te diste cuenta de que los precios saltan de un extremo a otro sin explicación clara. Un freelancer te dice $200.000, una agencia te pide $4.000.000 y un equipo de ingenieros parte en $690.000. ¿A quién le creemos? La respuesta corta es: <strong>depende de qué necesitas ahora y qué vas a necesitar en un año</strong>.</p>
+<p>Acá está lo que suele incluir cada tramo, los gastos que aparecen después de la entrega y las preguntas que conviene hacer antes de firmar.</p>
 
-<h3 id="los-tres-mundos-del-desarrollo-web">Los tres mundos del desarrollo web</h3>
+<h2 id="tramos-de-precio">Los tramos de precio</h2>
 
-<p>Antes de tirar números al aire, conviene entender que en Chile coexisten tres modelos de desarrollo web que parecen ofrecer lo mismo pero entregan resultados radicalmente distintos.</p>
+<p><strong>Hasta $500.000: plantilla o constructor en línea.</strong> Sitios hechos con WordPress, Wix u otro servicio similar, sobre un tema comprado y con configuración básica. Sirven para tener presencia y recibir consultas cuando todavía no hay un proceso detrás. Por lo general no incluyen diseño propio, textos, integraciones con otros sistemas ni soporte después de la entrega.</p>
 
-<p><strong>Plantillas y freelancers sin formación técnica ($100.000 – $500.000):</strong> Son sitios hechos con WordPress o Wix en un par de días. Funcionan si solo necesitas una tarjeta de presentación digital, pero se caen cuando creces. El SEO técnico es malo, la seguridad es inexistente y escalar cuesta más que rehacerlo. Muchos de estos desarrolladores desaparecen después de la entrega, dejándote sin soporte cuando algo falla.</p>
+<p><strong>Entre $1.000.000 y $3.000.000: sitio a medida pequeño.</strong> Landing pages, sitios corporativos de cinco a diez páginas o tiendas sencillas con pasarela de pago. Incluyen diseño, desarrollo, formularios, dominio, hosting y un período de soporte. Nuestros precios de referencia están en este tramo: $690.000 una landing page y $1.800.000 un sitio corporativo de hasta ocho páginas.</p>
 
-<p><strong>Agencias tradicionales ($1.500.000 – $5.000.000):</strong> Entregan sitios decentes, pero suelen usar stacks obsoletos, cobran por cada cambio pequeño y los tiempos de entrega se miden en meses, no en semanas. El problema no es el precio en sí, sino que gran parte de lo que pagas se va en overhead administrativo y no en el producto final.</p>
+<p><strong>Desde $3.000.000: aplicaciones y plataformas.</strong> Portales de clientes, reservas, paneles de administración o integraciones con ERP y CRM. El alcance se define por etapas, porque cotizar todo el proyecto antes de conocer los datos y los sistemas rara vez resulta bien.</p>
 
-<p><strong>Equipos de ingeniería con código real ($800.000 – $15.000.000+):</strong> Arquitectura pensada para tu caso, tecnologías modernas como React, Next.js o Node.js, SEO técnico integrado desde el primer día y una base que puede escalar sin drama. El código es tuyo, el sitio es rápido y el crecimiento no requiere reiniciar desde cero.</p>
+<p>Como contexto: más del 40% de los sitios que mide W3Techs usan WordPress. No es un problema en sí; explica por qué la mayoría de las ofertas económicas se construye sobre esa plataforma.</p>
 
-<h3 id="tabla-comparativa-que-compras-realmente">Tabla comparativa: ¿Qué compras realmente?</h3>
+<h2 id="que-compras-en-cada-tramo">Qué compras en cada tramo</h2>
 
 <table>
   <thead>
     <tr>
       <th>Aspecto</th>
-      <th>Plantilla ($100k–500k)</th>
-      <th>Agencia ($1.5M–5M)</th>
-      <th>Ingenieros ($800k–15M+)</th>
+      <th>Plantilla</th>
+      <th>Sitio a medida</th>
+      <th>Aplicación</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td>Tiempo de entrega</td>
-      <td>2–7 días</td>
-      <td>2–4 meses</td>
-      <td>2–8 semanas</td>
+      <td>2 a 7 días</td>
+      <td>2 a 6 semanas</td>
+      <td>6 semanas o más</td>
     </tr>
     <tr>
-      <td>Tecnología</td>
-      <td>WordPress / Wix</td>
-      <td>Variable</td>
-      <td>React, Next.js, Node.js</td>
+      <td>Diseño</td>
+      <td>Tema existente</td>
+      <td>A medida</td>
+      <td>A medida</td>
     </tr>
     <tr>
-      <td>SEO técnico</td>
-      <td>Básico o nulo</td>
-      <td>Intermedio</td>
-      <td>Integrado desde el día 1</td>
+      <td>Contenido</td>
+      <td>Lo cargas tú o se paga aparte</td>
+      <td>Acordado en la propuesta</td>
+      <td>Acordado por etapas</td>
     </tr>
     <tr>
-      <td>Escalabilidad</td>
-      <td>Limitada</td>
-      <td>Media</td>
-      <td>Alta</td>
-    </tr>
-    <tr>
-      <td>Seguridad</td>
-      <td>Mínima</td>
-      <td>Básica</td>
-      <td>Hardening incluido</td>
-    </tr>
-    <tr>
-      <td>Soporte post-entrega</td>
-      <td>Generalmente no</td>
-      <td>Pago</td>
-      <td>1 mes incluido</td>
+      <td>Integraciones</td>
+      <td>Plugins, si existen</td>
+      <td>Pagos, formularios, analítica</td>
+      <td>APIs, ERP/CRM, autenticación</td>
     </tr>
     <tr>
       <td>Propiedad del código</td>
-      <td>No (plataforma)</td>
-      <td>A veces</td>
-      <td>Siempre</td>
+      <td>De la plataforma</td>
+      <td>Del cliente</td>
+      <td>Del cliente</td>
+    </tr>
+    <tr>
+      <td>Soporte posterior</td>
+      <td>No suele incluir</td>
+      <td>Acordado</td>
+      <td>Acordado</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="costos-ocultos-que-nadie-te-menciona">Costos ocultos que nadie te menciona</h3>
+<h2 id="costos-que-aparecen-despues">Costos que aparecen después de la entrega</h2>
 
-<p>El precio del desarrollo es solo la punta del iceberg. Después de entregado el sitio, aparecen gastos recurrentes que muchos emprendedores no contemplan:</p>
+<p>El desarrollo es solo una parte del gasto. Antes de firmar conviene que la propuesta diga quién paga y cuánto cuesta cada uno de estos:</p>
 
 <ul>
-<li><strong>Hosting:</strong> $50.000 – $200.000 mensuales dependiendo del tráfico y la ubicación del servidor.</li>
-<li><strong>Mantenimiento:</strong> $100.000 – $500.000 mensuales para actualizaciones de seguridad, backups y correcciones.</li>
-<li><strong>Cambios y mejoras:</strong> $50.000 – $300.000 por cada modificación si no tienes un plan de soporte.</li>
-<li><strong>SSL y seguridad básica:</strong> $10.000 – $50.000 mensuales si no viene incluido en tu hosting.</li>
-<li><strong>Plugins premium WordPress:</strong> $20.000 – $100.000 anuales solo por licencias de plugins esenciales.</li>
-<li><strong>Rehacer el sitio en 2 años:</strong> $500.000 – $5.000.000 cuando descubras que tu base actual no escala.</li>
+  <li><strong>Dominio y hosting:</strong> el dominio .cl cuesta del orden de $12.000 al año; el hosting o servidor va de $50.000 a $200.000 mensuales según tráfico y arquitectura.</li>
+  <li><strong>Mantenimiento:</strong> actualizaciones, respaldos y correcciones. Suele cobrarse como plan mensual.</li>
+  <li><strong>Cambios y mejoras:</strong> si no hay plan de soporte, cada cambio se cobra por hora.</li>
+  <li><strong>Licencias y servicios:</strong> plugins premium, correo transaccional, herramientas de analítica o de pruebas de usuario.</li>
+  <li><strong>Rehacer antes de tiempo:</strong> migrar de una plantilla a un sitio a medida en dos años suele costar más que haber partido con lo necesario.</li>
 </ul>
 
-<p>Esos "ahorros" iniciales de $200.000 pueden convertirse en $2.000.000 de gastos imprevistos durante el primer año.</p>
+<p>No siempre conviene pagar más al principio. Si el sitio solo tiene que contar qué haces y recibir consultas, una landing bien hecha alcanza. Si vas a vender, reservar o integrar sistemas, conviene dimensionar para eso desde el primer desarrollo.</p>
 
-<h3 id="cuando-conviene-cada-opcion">Cuándo conviene cada opción</h3>
-
-<p>No existe una única respuesta correcta. La elección depende de tu etapa:</p>
-
-<p><strong>Elige una plantilla si:</strong> recién empezas, no tienes presupuesto y tu sitio es solo una tarjeta de presentación. Entiende que en 6–12 meses probablemente necesitarás rehacerlo.</p>
-
-<p><strong>Elige una agencia tradicional si:</strong> necesitas un sitio corporativo estándar, no te importa la velocidad extrema y prefieres pagar por tranquilidad (aunque sea más lento).</p>
-
-<p><strong>Elige un equipo de ingeniería si:</strong> tu sitio es tu negocio —vendes, reservas, capturas leads— o si planeas crecer rápido. El costo inicial es mayor, pero el costo total de propiedad a 2 años suele ser menor.</p>
-
-<h3 id="preguntas-para-hacer-antes-de-contratar">Preguntas para hacer antes de contratar</h3>
+<h2 id="que-preguntar-antes-de-contratar">Qué preguntar antes de contratar</h2>
 
 <ol>
-<li>"¿El código será mío o dependo de una plataforma?"</li>
-<li>"¿Qué pasa si quiero agregar una funcionalidad en 6 meses?"</li>
-<li>"¿El SEO está incluido o es un extra?"</li>
-<li>"¿Cómo manejan la seguridad y los backups?"</li>
-<li>"¿Puedo ver referencias de proyectos similares?"</li>
-<li>"¿Qué pasa si necesito cambiar algo después de la entrega?"</li>
+  <li>¿El código y el repositorio quedan a mi nombre?</li>
+  <li>¿Qué pasa si necesito agregar una sección o una integración en seis meses?</li>
+  <li>¿El SEO técnico está incluido o es un trabajo aparte?</li>
+  <li>¿Quién configura y paga el hosting? ¿Los respaldos están incluidos?</li>
+  <li>¿Qué incluye el soporte después de la entrega y por cuánto tiempo?</li>
+  <li>¿Puedo ver sitios que hayan hecho y hablar con alguno de sus clientes?</li>
 </ol>
 
-<p>Si el desarrollador te mira con cara de "¿por qué preguntas eso?", es una señal de alerta.</p>
+<h2 id="como-decidir">Cómo decidir</h2>
 
-<h3 id="la-pregunta-que-deberias-hacerte">La pregunta que deberías hacerte</h3>
+<p>Arma el presupuesto pensando en 24 meses, no en la boleta inicial. Un sitio de $300.000 puede terminar costando más que uno de $900.000 cuando hay que sumar cambios por hora, plugins y una migración al año siguiente. En otros casos, la plantilla es exactamente lo que corresponde.</p>
 
-<p>No es "¿cuánto cuesta una página web?". Es "¿cuánto me cuesta que mi tecnología me frene?". Una mala decisión al inicio se paga con intereses compuestos: rediseños costosos, hackeos, caídas en Black Friday y clientes que se van porque tu sitio tarda 8 segundos en cargar.</p>
+<p>En <a href="/servicios/desarrollo">Innovatio-IT</a> una landing page parte en $690.000 y un sitio corporativo en $1.800.000, con IVA aparte y el alcance por escrito. Si estás pidiendo cotizaciones y quieres una segunda lectura de lo que te ofrecen, <a href="/contacto">escríbenos</a>.</p>
 
-<p>En <a href="/servicios/desarrollo">Innovatio-IT</a> partimos desde <strong>$800.000</strong> porque es el precio mínimo para hacer las cosas bien: código limpio, SEO técnico, responsive real y una arquitectura que no se cae cuando creces. Si estás en la etapa de evaluar opciones, <a href="/contacto">escríbenos</a> y te ayudamos a decidir sin compromiso.</p>
-
-<h3 id="fuentes">Fuentes y referencias</h3>
+<h2 id="fuentes">Fuentes</h2>
 <ul>
-<li><a href="https://w3techs.com/technologies/overview/content_management" target="_blank" rel="noopener noreferrer">W3Techs — Content Management Systems (2025)</a></li>
-<li><a href="https://www.portent.com/blog/analytics/research-site-speed.htm" target="_blank" rel="noopener noreferrer">Portent — Page Speed & Conversion Rate Analysis</a></li>
-<li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener noreferrer">Google Search Central — Core Web Vitals</a></li>
-<li>Rangos de precio basados en cotizaciones de mercado chileno 2024–2026.</li>
+  <li><a href="https://w3techs.com/technologies/overview/content_management" target="_blank" rel="noopener noreferrer">W3Techs — Content Management Systems</a></li>
+  <li><a href="https://www.portent.com/blog/analytics/research-site-speed.htm" target="_blank" rel="noopener noreferrer">Portent — Site Speed &amp; Conversion Rate</a></li>
+  <li><a href="https://developers.google.com/search/docs/appearance/core-web-vitals" target="_blank" rel="noopener noreferrer">Google Search Central — Core Web Vitals</a></li>
+  <li>Rangos de precio propios y de referencia del mercado chileno, revisados en diciembre de 2026.</li>
 </ul>`,
   },
   "wordpress-vs-codigo-a-medida": {
-    title: "WordPress vs Código a medida: Cuál elegir para tu empresa",
-    description: "Comparamos rendimiento, seguridad, escalabilidad y costo total de propiedad. La respuesta depende de tu etapa de crecimiento.",
+    title: "WordPress o código a medida: qué conviene a tu empresa",
+    description:
+      "Ventajas y costos reales de cada opción: tiempos, seguridad, quién queda dueño del código y en qué casos conviene cada camino.",
     date: "2026-05-28",
-    readTime: "10 min",
+    readTime: "4 min",
     category: "Desarrollo Web",
-    content: `<p>WordPress es el rey de los CMS: potencia el 43% de la web mundial. Pero no es la respuesta correcta para todos. Si tu negocio depende de la velocidad, la seguridad o la personalización profunda, el código a medida gana por goleada.</p>
+    content: `<p>WordPress y el código a medida no resuelven el mismo problema. WordPress es una buena forma de publicar contenido sin depender de un programador para cada cambio. El código a medida tiene sentido cuando el sitio tiene que hacer algo que ninguna plantilla hace bien.</p>
 
-<p>La pregunta no es cuál es "mejor" en abstracto. La pregunta es cuál es mejor <strong>para tu empresa en su etapa actual</strong>. Un emprendimiento que recién valida su modelo de negocio tiene necesidades distintas a una empresa de e-commerce que procesa miles de transacciones al mes.</p>
+<p>No hay una opción mejor en abstracto. Lo que sigue es una comparación honesta para que elijas según tu caso.</p>
 
-<h3 id="contexto-que-estas-comprando-realmente">Contexto: ¿Qué estás comprando realmente?</h3>
+<h2 id="que-es-cada-uno">Qué es cada uno</h2>
 
-<p>WordPress es un sistema de gestión de contenido que funciona con plantillas y plugins. Es rápido de implementar, barato de arrancar y no necesitas saber programar para publicar un post. Pero esa conveniencia tiene un costo oculto: cada plugin que instalas suma código que no controlas, cada plantilla limita lo que puedes personalizar y cada actualización puede romper algo.</p>
+<p><strong>WordPress</strong> es un gestor de contenido con temas y plugins. Se instala rápido, tiene una comunidad enorme y permite que una persona sin formación técnica publique y edite páginas. W3Techs lo mide en más del 40% de los sitios web: eso trae ventajas (documentación, soporte, gente disponible) y también desventajas (es un blanco frecuente de escaneos automáticos y hay que mantener plugins al día).</p>
 
-<p>El código a medida, por otro lado, es software diseñado específicamente para tu negocio. Nada más, nada menos. No hay plugins de terceros, no hay plantillas que limiten tu diseño y no hay actualizaciones sorpresa que dejen tu sitio en blanco. Pero sí requiere un equipo que sepa lo que hace.</p>
+<p><strong>El código a medida</strong> es una aplicación escrita para tu caso, con las dependencias necesarias y nada más. No hay plugins de terceros salvo los que se elijan. El repositorio queda en tu cuenta y puedes cambiar de proveedor sin rehacer el proyecto.</p>
 
-<h3 id="comparativa-detallada">Comparativa detallada</h3>
+<h2 id="comparacion-punto-por-punto">Comparación punto por punto</h2>
 
 <table>
   <thead>
@@ -156,315 +139,210 @@ export const articles: Record<string, { title: string; description: string; date
   </thead>
   <tbody>
     <tr>
-      <td>Tiempo de carga</td>
-      <td>3–8 segundos (con plugins)</td>
-      <td>&lt; 1 segundo (optimizado)</td>
-    </tr>
-    <tr>
-      <td>Seguridad</td>
-      <td>Objetivo #1 de ataques automatizados</td>
-      <td>Área de ataque mínima y controlada</td>
-    </tr>
-    <tr>
-      <td>Escalabilidad</td>
-      <td>Vertical (más servidor)</td>
-      <td>Horizontal (más instancias, menos costo)</td>
-    </tr>
-    <tr>
-      <td>Personalización</td>
-      <td>Limitada por plantilla y plugins</td>
-      <td>Total: cada pixel es tuyo</td>
+      <td>Puesta en marcha</td>
+      <td>Días o pocas semanas</td>
+      <td>2 a 6 semanas, según alcance</td>
     </tr>
     <tr>
       <td>Costo inicial</td>
-      <td>$100.000 – $2.000.000</td>
-      <td>$800.000 – $15.000.000+</td>
+      <td>Menor</td>
+      <td>Mayor</td>
     </tr>
     <tr>
-      <td>Costo a 2 años</td>
-      <td>$1.500.000 – $5.000.000+</td>
-      <td>$1.200.000 – $3.000.000</td>
+      <td>Edición de contenido</td>
+      <td>Muy simple, con editores visuales</td>
+      <td>Va por panel o CMS si lo incluye el proyecto</td>
+    </tr>
+    <tr>
+      <td>Rendimiento</td>
+      <td>Variable: depende del tema, los plugins y el hosting</td>
+      <td>Se optimiza desde la base; sin plugins innecesarios</td>
+    </tr>
+    <tr>
+      <td>Seguridad</td>
+      <td>Depende de mantener plugins y tema actualizados</td>
+      <td>Menos piezas de terceros que revisar</td>
+    </tr>
+    <tr>
+      <td>Reglas de negocio propias</td>
+      <td>Requiere plugins a medida</td>
+      <td>Se construyen directamente</td>
     </tr>
     <tr>
       <td>Propiedad del código</td>
-      <td>No (dependes de terceros)</td>
-      <td>Sí (100% tuyo)</td>
+      <td>El tema y los plugins no son tuyos</td>
+      <td>El repositorio queda a nombre del cliente</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="rendimiento-cada-segundo-cuenta">Rendimiento: cada segundo cuenta</h3>
+<h2 id="cuando-conviene-wordpress">Cuándo conviene WordPress</h2>
 
-<p>Un sitio en WordPress con 20 plugins tarda entre 3 y 8 segundos en cargar. Un sitio hecho con Next.js y optimizado correctamente carga en menos de 1 segundo. En ecommerce, cada segundo de demora reduce las conversiones un 7%. Eso significa que si vendes $10.000.000 al mes, un sitio lento te puede estar costando $700.000 mensuales en ventas perdidas.</p>
+<p>Si tu sitio es principalmente contenido (páginas de servicios, blog, noticias, portfolio), tu equipo va a publicar seguido sin apoyo técnico y necesitas estar en línea pronto. Con un tema cuidado y un hosting decente rinde bien.</p>
 
-<p>Google también penaliza la lentitud. Desde 2021, el Core Web Vitals afecta directamente el ranking de búsqueda. Los sitios en WordPress con plugins mal optimizados tienen puntuaciones de 30–50 en PageSpeed Insights, mientras que un Next.js bien construido puntúa 90–100 sin trucos.</p>
+<h2 id="cuando-conviene-codigo-a-medida">Cuándo conviene código a medida</h2>
 
-<h3 id="seguridad-la-puerta-que-no-cerraste">Seguridad: la puerta que no cerraste</h3>
+<p>Cuando el sitio incluye un proceso: reservas, pagos, un cotizador, un portal de clientes o integración con CRM y ERP. Cuando la velocidad de carga o el SEO técnico son parte del negocio. O cuando quieres el código en tu repositorio para poder cambiar de proveedor sin volver a empezar.</p>
 
-<p>WordPress es el objetivo número uno de ataques automatizados. No porque sea malo, sino porque es el más popular. Un plugin desactualizado puede abrir la puerta a tu servidor entero, permitiendo que un atacante acceda a bases de datos, información de clientes y hasta cuentas bancarias.</p>
+<h2 id="rendimiento">Rendimiento: por qué importa el peso de los plugins</h2>
 
-<p>Con código propio, el área de ataque es mínima y controlada. No hay plugins de terceros que nadie revise. No hay plantillas con backdoors escondidos. Y si encuentras una vulnerabilidad, la puedes parchear en horas, no en semanas esperando que el autor del plugin saque una actualización.</p>
+<p>Un sitio con veinte plugins de dudosa calidad puede tardar varios segundos en mostrar la primera pantalla. Un estudio de Portent encontró que cada segundo extra de carga reduce las conversiones alrededor de un 7%. Google también incluye Core Web Vitals en su forma de ordenar resultados desde 2021.</p>
 
-<h3 id="escalabilidad-crecer-o-rehacer">Escalabilidad: ¿crecer o rehacer?</h3>
+<p>Un sitio hecho a medida no es rápido por ser a medida: es rápido si quien lo construye mide y optimiza. WordPress puede ser rápido con buen hosting, caché y pocos plugins.</p>
 
-<p>WordPress escala verticalmente: cuando tienes más tráfico, necesitas un servidor más grande. Eso funciona hasta cierto punto, pero se vuelve caro rápido. Un sitio con 100.000 visitas mensuales puede necesitar un servidor dedicado de $200.000 mensuales.</p>
+<h2 id="seguridad">Seguridad</h2>
 
-<p>El código moderno escala horizontalmente: agregas más instancias pequeñas según la demanda. El costo crece de forma proporcional al tráfico real, no a un servidor fijo. La diferencia se nota cuando pasas de 1.000 a 100.000 visitas al mes.</p>
+<p>La seguridad de WordPress depende casi por completo del mantenimiento: plugins actualizados, tema confiable, usuarios con contraseñas fuertes y 2FA. Si nadie se hace cargo de eso, el riesgo crece. Con código propio hay menos componentes de terceros, pero no hay inmunidad: los errores de la aplicación y de la infraestructura existen igual.</p>
 
-<h3 id="proceso-paso-a-paso-para-decidir">Proceso paso a paso para decidir</h3>
+<h2 id="costos-a-dos-anos">Costos a dos años</h2>
 
-<ol>
-<li><strong>Define el objetivo principal de tu sitio.</strong> ¿Es un blog informativo, una tienda online, un SaaS o un portfolio?</li>
-<li><strong>Calcula tu tráfico esperado a 12 meses.</strong> Si esperas menos de 5.000 visitas mensuales, WordPress puede funcionar.</li>
-<li><strong>Lista las integraciones que necesitas.</strong> Pasarelas de pago, CRMs, sistemas de reserva. Si necesitas algo no estándar, el código a medida es casi obligatorio.</li>
-<li><strong>Evalúa tu presupuesto total a 2 años.</strong> No solo el desarrollo inicial, sino mantenimiento, hosting y mejoras.</li>
-<li><strong>Decide si el código debe ser tuyo.</strong> Si planeas vender tu empresa algún día, tener el código propio aumenta el valor de la compañía.</li>
-</ol>
+<p>Un WordPress económico casi nunca cuesta solo lo que salió la instalación: se suman hosting, plugins premium, mantenimiento y trabajo por cambios. Un desarrollo a medida parte más caro y suele tener un manteniendo mensual acordado, sin licencias por cada extensión.</p>
 
-<h3 id="errores-comunes-al-elegir">Errores comunes al elegir</h3>
+<p>La comparación válida es esa, a dos años: cuánto cuesta operar, cambiar y recuperar el sitio. Ahí la diferencia suele achicarse, y en proyectos con procesos de negocio el costo de una plantilla que no da abasto se vuelve evidente antes de ese plazo.</p>
+
+<h2 id="errores-comunes">Tres errores comunes</h2>
 
 <ul>
-<li><strong>Ahorrar en el desarrollo para gastar en publicidad:</strong> un sitio lento y feo desperdicia cualquier peso que inviertas en ads.</li>
-<li><strong>Elegir WordPress "para probar" y nunca migrar:</strong> muchas empresas quedan atrapadas en WordPress durante años porque la migración se vuelve costosa.</li>
-<li><strong>No preguntar quién tiene el código:</strong> si contratas a una agencia que usa su propio CMS privado, no puedes cambiar de proveedor sin rehacer todo.</li>
-<li><strong>Ignorar el mobile:</strong> más del 60% del tráfico web mundial viene de celulares. Un sitio que se ve bien en desktop pero mal en mobile está perdiendo clientes.</li>
+  <li><strong>No preguntar quién queda con el dominio, el código y los accesos.</strong> Si dependes de un CMS privado del proveedor, cambiar de proveedor significa rehacer.</li>
+  <li><strong>Elegir "para probar" y no planificar la migración.</strong> Si sabes que en 12 meses vas a necesitar integraciones, define desde ya cómo se van a hacer.</li>
+  <li><strong>Descuidar el mantenimiento.</strong> Un sitio desactualizado, sin respaldos probados, es un problema esperando fecha.</li>
 </ul>
 
-<h3 id="la-regla-simple">La regla simple</h3>
+<h2 id="nuestro-caso">Nuestro caso</h2>
 
-<p>Si solo publicas contenido y no te importa la velocidad, usa WordPress. Es barato, rápido de implementar y hay miles de tutoriales. Si tu sitio es tu negocio —ventas, reservas, dashboards, integraciones— invierte en código a medida desde el día uno.</p>
+<p>En <a href="/servicios/desarrollo">Innovatio-IT</a> desarrollamos con React, Next.js y Node.js, y también trabajamos con WordPress cuando el proyecto lo justifica. Si quieres una lectura rápida de tu caso, <a href="/contacto">escríbenos</a>.</p>
 
-<p>En <a href="/servicios/desarrollo">Innovatio-IT</a> desarrollamos con React, Next.js y Node.js. No vendemos plantillas ni cobramos por cada cambio. Si estás en la encrucijada de decidir, <a href="/contacto">conversemos sin compromiso</a> y te damos una opinión honesta sobre qué camino conviene para tu caso.</p>
-
-<h3 id="fuentes">Fuentes y referencias</h3>
+<h2 id="fuentes">Fuentes</h2>
 <ul>
-<li><a href="https://w3techs.com/technologies/overview/content_management" target="_blank" rel="noopener noreferrer">W3Techs — WordPress Usage Statistics (2025)</a></li>
-<li><a href="https://www.portent.com/blog/analytics/research-site-speed.htm" target="_blank" rel="noopener noreferrer">Portent — Site Speed & Conversion Rate (2022)</a></li>
-<li><a href="https://developers.google.com/search/blog/2020/11/timing-for-page-experience" target="_blank" rel="noopener noreferrer">Google Search Central — Page Experience Update (nov 2020)</a></li>
-<li><a href="https://gs.statcounter.com/platform-market-share/desktop-mobile-tablet" target="_blank" rel="noopener noreferrer">StatCounter — Mobile vs Desktop Traffic Worldwide (2025)</a></li>
+  <li><a href="https://w3techs.com/technologies/overview/content_management" target="_blank" rel="noopener noreferrer">W3Techs — Content Management Systems</a></li>
+  <li><a href="https://www.portent.com/blog/analytics/research-site-speed.htm" target="_blank" rel="noopener noreferrer">Portent — Site Speed &amp; Conversion Rate</a></li>
+  <li><a href="https://developers.google.com/search/blog/2020/11/timing-for-page-experience" target="_blank" rel="noopener noreferrer">Google Search Central — Timing for Page Experience (nov 2020)</a></li>
 </ul>`,
   },
   "ciberseguridad-pymes-chile": {
-    title: "Ciberseguridad para PYMES en Chile: Guía práctica 2026",
-    description: "El 43% de las PYMES chilenas han sufrido algún incidente de seguridad. Aprende a proteger tu empresa sin gastar una fortuna.",
+    title: "Ciberseguridad para pymes en Chile: por dónde empezar",
+    description:
+      "Cinco medidas concretas para correo, accesos, respaldos y servidores, y señales de que ya conviene una revisión externa.",
     date: "2026-05-20",
-    readTime: "14 min",
+    readTime: "3 min",
     category: "Ciberseguridad",
-    content: `<p>Las PYMES chilenas son el blanco favorito de los cibercriminales. No porque sean las más lucrativas, sino porque son las más fáciles. Un ataque de ransomware puede paralizar una empresa de 20 personas durante semanas y costar millones en rescates, tiempo perdido y reputación dañada.</p>
+    content: `<p>Una pyme no necesita un departamento de seguridad para reducir buena parte del riesgo. Necesita tener cinco cosas básicas al día y saber qué hacer cuando algo falla. La mayoría de los incidentes en empresas chicas parte por un correo de phishing, una contraseña reutilizada o un sistema sin actualizar.</p>
 
-<p>El problema es que muchos empresarios creen que la ciberseguridad es solo para bancos y multinacionales. "Somos chicos, a nadie le importamos", piensan. Error fatal. Los atacantes automatizados no discriminan por tamaño: escanean miles de IPs por minuto buscando puertas abiertas, contraseñas débiles y software desactualizado. Si tienes un servidor conectado a internet, ya eres un objetivo.</p>
+<h2 id="por-que-pasa">Por qué le pasa a las pymes</h2>
 
-<h3 id="la-realidad-de-las-pymes-chilenas">La realidad de las PYMES chilenas</h3>
+<p>Gran parte de los ataques es automática: programas que recorren internet buscando accesos abiertos, contraseñas filtradas o versiones antiguas de software. No eligen a la empresa por su tamaño; eligen la puerta que está abierta. La National Cyber Security Alliance estimó que cerca del 60% de las pymes que sufren un ataque grave cierra en los seis meses siguientes (dato de 2016, EE. UU., pero da una idea del impacto).</p>
 
-<p>Según el <em>2025 Global Threat Report</em>, el <strong>43% de todos los ciberataques van dirigidos a pequeñas empresas</strong>. La investigación de la <em>National Cyber Security Alliance</em> encontró que el <strong>60% de las pequeñas empresas cierra antes de los 6 meses</strong> tras sufrir un ataque grave. Y no son solo cifras de Estados Unidos: en Australia, un estudio del <em>Australian Small Business and Family Enterprise Ombudsman</em> reveló que más de la mitad de las PYMES afectadas no sobrevive al semestre.</p>
-
-<p>Los cibercriminales saben que las PYMES no tienen departamentos de seguridad. Saben que el dueño de la empresa también maneja el servidor. Y saben que una empresa pequeña pagará un rescate de $2.000.000 sin pensarlo, porque no tiene backups ni plan de contingencia.</p>
-
-<h3 id="tabla-comparativa-riesgo-vs-costo-de-prevencion">Tabla comparativa: Riesgo vs costo de prevención</h3>
-
-<table>
-  <thead>
-    <tr>
-      <th>Amenaza</th>
-      <th>Costo del ataque</th>
-      <th>Costo de prevención</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr>
-      <td>Ransomware</td>
-      <td>$2M – $50M + paralización</td>
-      <td>$200.000 – $500.000/año</td>
-    </tr>
-    <tr>
-      <td>Phishing masivo</td>
-      <td>Pérdida de datos + multas</td>
-      <td>$50.000 – $150.000/año</td>
-    </tr>
-    <tr>
-      <td>Robo de datos clientes</td>
-      <td>Multas + demandas + reputación</td>
-      <td>$100.000 – $300.000/año</td>
-    </tr>
-    <tr>
-      <td>Downtime por ataque DDoS</td>
-      <td>$500.000 – $2M/día</td>
-      <td>$80.000 – $200.000/año</td>
-    </tr>
-    <tr>
-      <td>Fraude interno</td>
-      <td>Variable (puede ser millonario)</td>
-      <td>$100.000 – $400.000/año</td>
-    </tr>
-  </tbody>
-</table>
-
-<h3 id="los-5-errores-mas-comunes-y-como-corregirlos">Los 5 errores más comunes (y cómo corregirlos)</h3>
+<h2 id="cinco-medidas-para-partir">Cinco medidas para partir esta semana</h2>
 
 <ol>
-<li><strong>Contraseñas débiles reutilizadas:</strong> El 65% de los empleados usa la misma contraseña en trabajo y en redes sociales. Solución: implementa un gestor de contraseñas corporativo como 1Password o Bitwarden. Cuesta $30.000 mensuales y elimina el 80% de los riesgos de acceso no autorizado.</li>
-<li><strong>Sin actualizaciones automáticas:</strong> Un servidor con un parche de seguridad pendiente de 6 meses es una puerta abierta. Solución: configura actualizaciones automáticas de seguridad y un sistema de monitoreo que te alerte cuando algo queda desactualizado.</li>
-<li><strong>Sin backups probados:</strong> Tener backup no sirve si nunca lo restauraste. Solución: haz un test de restauración mensual. Si falla, arregla el proceso antes de que lo necesites de verdad.</li>
-<li><strong>Phishing sin capacitación:</strong> El 91% de los ataques empieza con un correo malicioso. Solución: capacita a tu equipo cada 3 meses. Un ejercicio de phishing simulado cuesta $50.000 y puede salvar tu empresa.</li>
-<li><strong>WiFi de invitados en la misma red:</strong> Cualquier persona conectada puede escanear tus dispositivos internos. Solución: separa la red corporativa de la red de invitados con un VLAN. Es configuración básica que cualquier técnico puede hacer en una tarde.</li>
+  <li><strong>Activar verificación en dos pasos (2FA).</strong> En correo, servidores, pasarelas de pago y redes sociales. Microsoft reportó en 2019 que el 2FA bloquea el 99,9% de los ataques automatizados a cuentas. Es lo que más reduce el riesgo con menos trabajo.</li>
+  <li><strong>Usar un gestor de contraseñas.</strong> Una contraseña larga por persona para el gestor y contraseñas distintas para cada servicio. Dejar de tener cuentas compartidas "de la oficina" con la misma clave.</li>
+  <li><strong>Respaldos con prueba de restauración.</strong> Tres copias: una en el servidor, una en la nube y una fuera de línea. Una vez al mes, restaurar una y confirmar que sirve.</li>
+  <li><strong>Actualizar el software.</strong> Sistema operativo, CMS, plugins y librerías. Un parche pendiente por meses es una puerta abierta.</li>
+  <li><strong>Separar la red de invitados.</strong> Cualquier equipo conectado a la misma red puede ver a los demás. La red del negocio y la de visitas van aparte.</li>
 </ol>
 
-<h3 id="proceso-paso-a-paso-para-proteger-tu-empresa">Proceso paso a paso para proteger tu empresa</h3>
+<h2 id="correo-y-personas">Correo y personas</h2>
 
-<ol>
-<li><strong>Inventario de activos digitales.</strong> Haz una lista de todos los servidores, dominios, cuentas de correo y servicios en la nube que usa tu empresa. Lo que no conoces, no puedes proteger.</li>
-<li><strong>Auditoría de contraseñas.</strong> Revisa si alguna cuenta corporativa aparece en filtraciones públicas usando Have I Been Pwned. Cambia inmediatamente todo lo comprometido.</li>
-<li><strong>Activar autenticación de dos factores (2FA).</strong> En todo: correo, servidores, plataformas de pago, redes sociales. El 2FA bloquea el 99.9% de los ataques automatizados.</li>
-<li><strong>Configurar backups automáticos con encriptación.</strong> Mínimo 3 copias: local, nube y offsite. Verifica que puedas restaurar sin depender de terceros.</li>
-<li><strong>Actualizar todo el software.</strong> Sistemas operativos, CMS, plugins, librerías. Lo viejo es vulnerable por definición.</li>
-<li><strong>Implementar monitoreo básico.</strong> Alertas de accesos extraños, intentos de login fallidos y cambios en archivos críticos.</li>
-</ol>
+<p>El correo sigue siendo la entrada habitual. Ayuda activar los filtros de phishing del proveedor, enseñar al equipo a revisar el remitente antes de pagar una factura o abrir un adjunto, y tener una regla simple: si dudas, reenvía el correo a otra persona del equipo antes de responder. Un ejercicio de phishing una o dos veces al año suele ser más útil que una charla.</p>
 
-<h3 id="cuando-necesitas-contratar-ayuda-externa">Cuándo necesitas contratar ayuda externa</h3>
-
-<p>Puedes hacer mucho por tu cuenta, pero hay un punto donde necesitas un especialista. Considera contratar ayuda profesional cuando:</p>
+<h2 id="si-ya-tuviste-un-incidente">Si ya tuviste un incidente</h2>
 
 <ul>
-<li>Tienes más de 10 empleados y nadie tiene seguridad informática como función principal.</li>
-<li>Procesas datos sensibles de clientes (RUT, tarjetas de crédito, historiales médicos).</li>
-<li>Tu empresa opera en sectores regulados (finanzas, salud, logística crítica).</li>
-<li>Ya sufriste un incidente y no sabes qué pasó ni cómo evitar que se repita.</li>
-<li>Necesitas cumplir con normativas como ISO 27001 o la Ley de Protección de Datos Personales.</li>
+  <li>Desconecta el equipo afectado de la red sin apagarlo, para no perder evidencia.</li>
+  <li>Cambia las contraseñas desde otro equipo y revisa qué accesos quedaron abiertos.</li>
+  <li>Revisa los movimientos de los últimos días en correo, banco y sistemas internos.</li>
+  <li>Anota lo que pasó antes de borrar o reinstalar.</li>
 </ul>
 
-<p>En <a href="/servicios/ciberseguridad">Innovatio-IT</a> hacemos auditorías de seguridad accesibles para PYMES chilenas. No vendemos miedo: te entregamos un plan concreto con prioridades claras y presupuestos realistas. La prevención siempre sale más barata que el remedio. <a href="/contacto">Solicita una auditoría</a> y descubre en qué estado está la seguridad de tu empresa.</p>
+<h2 id="cuando-conviene-una-revision-externa">Cuándo conviene una revisión externa</h2>
 
-<h3 id="fuentes">Fuentes y referencias</h3>
+<p>Si tienes más de 10 personas y nadie tiene la seguridad como tarea principal; si manejas datos personales de clientes, pagos o información médica; si trabajas con clientes que exigen cumplir normas (ISO 27001, Ley 21.719); o si ya tuviste un incidente y no quedó claro qué pasó. Una auditoría revisa dependencias, accesos y configuraciones, y entrega un informe con prioridades.</p>
+
+<p>En <a href="/servicios/ciberseguridad">Innovatio-IT</a> hacemos ese tipo de revisión desde $450.000, con informe técnico, informe ejecutivo y plan de corrección. Si quieres saber en qué estado están tus sistemas, <a href="/contacto">escríbenos</a>.</p>
+
+<h2 id="fuentes">Fuentes</h2>
 <ul>
-<li><a href="https://www.techjockey.com/blog/cyberattacks-target-small-businesses" target="_blank" rel="noopener noreferrer">Cybersecurity Ventures — 2025 Global Threat Report</a></li>
-<li><a href="https://www.denverpost.com/2016/10/23/small-companies-cyber-attack-out-of-business/" target="_blank" rel="noopener noreferrer">Denver Post / National Cyber Security Alliance — Small Business Closure After Cyberattack (2016)</a></li>
-<li><a href="https://www.lastpass.com/-/media/9FE0BF5DC473413B8AB4DF3BD8688295.pdf" target="_blank" rel="noopener noreferrer">LastPass — Psychology of Passwords Report (2020)</a></li>
-<li><a href="https://www.proofpoint.com/us/resources/threat-reports/state-of-phish" target="_blank" rel="noopener noreferrer">Proofpoint — State of the Phish Report (2026)</a></li>
-<li><a href="https://www.zdnet.com/article/microsoft-using-multi-factor-authentication-blocks-99-9-of-account-hacks/" target="_blank" rel="noopener noreferrer">Microsoft / ZDNet — MFA Blocks 99.9% of Automated Attacks (2019)</a></li>
+  <li><a href="https://www.zdnet.com/article/microsoft-using-multi-factor-authentication-blocks-99-9-of-account-hacks/" target="_blank" rel="noopener noreferrer">Microsoft / ZDNet — MFA blocks 99.9% of automated attacks (2019)</a></li>
+  <li><a href="https://www.proofpoint.com/us/resources/threat-reports/state-of-phish" target="_blank" rel="noopener noreferrer">Proofpoint — State of the Phish</a></li>
+  <li><a href="https://www.denverpost.com/2016/10/23/small-companies-cyber-attack-out-of-business/" target="_blank" rel="noopener noreferrer">Denver Post / National Cyber Security Alliance — Small business closure after cyberattack (2016)</a></li>
+  <li><a href="https://www.lastpass.com/-/media/9FE0BF5DC473413B8AB4DF3BD8688295.pdf" target="_blank" rel="noopener noreferrer">LastPass — Psychology of Passwords</a></li>
 </ul>`,
   },
   "ia-empresas-chile-como-empezar": {
-    title: "Inteligencia Artificial para empresas chilenas: Cómo empezar sin morir en el intento",
-    description: "De ChatGPT a sistemas RAG personalizados. Una guía práctica para integrar IA en tu empresa paso a paso, con casos reales y errores evitables.",
+    title: "IA en tu empresa: cómo partir con un piloto que se pueda medir",
+    description:
+      "Cómo elegir un proceso, armar un piloto de dos semanas y medir si ahorra tiempo antes de escalar. Sin proyectos eternos ni presupuestos a ciegas.",
     date: "2026-05-15",
-    readTime: "15 min",
+    readTime: "3 min",
     category: "Inteligencia Artificial",
-    content: `<p>Toda empresa quiere "usar IA" en 2026. Pocas saben por dónde empezar. La mayoría cae en la trampa de comprar herramientas caras que nadie usa o de intentar automatizar todo de una vez, dejando a su equipo confundido y frustrado.</p>
+    content: `<p>La forma más común de perder plata con inteligencia artificial es partir comprando herramientas. La segunda es contratar un proyecto grande sin haber probado nada. Un piloto pequeño y medible evita las dos.</p>
 
-<p>La buena noticia es que la IA dejó de ser un lujo de Silicon Valley. Hoy un emprendimiento chileno puede implementar un chatbot inteligente por menos de $300.000 mensuales. El problema no es el costo: es la estrategia. Empresas que implementan IA sin un plan claro terminan con 5 suscripciones distintas, datos fragmentados y empleados que no saben qué herramienta usar para qué tarea.</p>
+<h2 id="parte-por-el-proceso">Parte por el proceso, no por la herramienta</h2>
 
-<h3 id="el-estado-de-la-ia-en-chile-2026">El estado de la IA en Chile 2026</h3>
+<p>Elige una tarea repetitiva que hoy consuma tiempo del equipo: responder las mismas preguntas por correo, clasificar solicitudes, extraer datos de facturas, resumir reuniones. Que sea frecuente, que tenga un resultado claro y que hoy ocupe a alguien varias horas a la semana. Si el proceso es raro o cambia cada semana, no es buen primer candidato.</p>
 
-<p>Chile está en una posición interesante. Tenemos una base tecnológica sólida, alta penetración de internet y un ecosistema startup en crecimiento. Pero también tenemos una cultura empresarial conservadora que ve la IA como amenaza antes que como herramienta. Eso está cambiando rápido: las empresas que adoptaron IA en 2024 ya están viendo reducciones de 20–40% en tareas administrativas y mejoras significativas en atención al cliente.</p>
-
-<p>El desafío no es técnico: es cultural. La IA no reemplaza a tu equipo, pero sí reemplaza a las empresas que no la usan frente a competidores que sí.</p>
-
-<h3 id="tabla-comparativa-por-donde-empezar">Tabla comparativa: ¿Por dónde empezar?</h3>
+<h2 id="cuatro-formas-de-partir">Cuatro formas de partir, según lo que necesitas</h2>
 
 <table>
   <thead>
     <tr>
       <th>Opción</th>
-      <th>Costo mensual</th>
-      <th>Tiempo de implementación</th>
-      <th>Ideal para</th>
+      <th>Qué es</th>
+      <th>Cuándo sirve</th>
     </tr>
   </thead>
   <tbody>
     <tr>
-      <td>ChatGPT / Claude equipo</td>
-      <td>$100.000 – $300.000</td>
-      <td>1 día</td>
-      <td>Redacción, análisis, brainstorming</td>
+      <td>Asistente de uso general</td>
+      <td>Licencia mensual por persona (ChatGPT, Claude u otro)</td>
+      <td>Redactar, resumir, revisar textos</td>
     </tr>
     <tr>
-      <td>No-code con Make / Zapier + IA</td>
-      <td>$150.000 – $500.000</td>
-      <td>1–2 semanas</td>
-      <td>Automatización de flujos repetitivos</td>
+      <td>Automatización sin código</td>
+      <td>Flujos entre servicios con Make o Zapier más un modelo</td>
+      <td>Procesos que ya viven en planillas o correo</td>
     </tr>
     <tr>
-      <td>Chatbot RAG con documentos</td>
-      <td>$300.000 – $800.000</td>
-      <td>2–4 semanas</td>
-      <td>Atención al cliente interna/externa</td>
+      <td>Búsqueda asistida sobre documentos</td>
+      <td>Chat que responde usando manuales y archivos propios, con cita a la fuente</td>
+      <td>Soporte interno, procedimientos, normativa</td>
     </tr>
     <tr>
-      <td>ML a medida para predicción</td>
-      <td>$800.000 – $3.000.000</td>
-      <td>1–3 meses</td>
-      <td>Forecasting, clasificación, detección</td>
-    </tr>
-    <tr>
-      <td>Sistema IA completo integrado</td>
-      <td>$1.500.000 – $5.000.000+</td>
-      <td>2–6 meses</td>
-      <td>Empresas en etapa de escala</td>
+      <td>Desarrollo a medida</td>
+      <td>Flujo y modelo integrados a tus sistemas</td>
+      <td>Cuando el volumen o los datos justifican la inversión</td>
     </tr>
   </tbody>
 </table>
 
-<h3 id="paso-1-identifica-el-dolor-real">Paso 1: Identifica el dolor real</h3>
+<p>En nuestra lista de precios, una estrategia de IA parte en $300.000 y una implementación en $1.500.000. Un piloto acotado debería costar menos que eso y ocupar semanas, no meses.</p>
 
-<p>La IA no es magia. Es una herramienta para resolver problemas específicos. ¿Tus vendedores pasan 3 horas al día respondiendo las mismas preguntas? ¿Tus analistas transcriben datos manualmente? ¿Tu equipo de soporte se ahoga en tickets repetitivos? Esos son los candidatos perfectos.</p>
+<h2 id="como-armar-un-piloto">Cómo armar un piloto de dos semanas</h2>
 
-<p>El error más común es buscar "usar IA" en vez de buscar "resolver este problema". Empieza con una pregunta simple: <strong>¿Qué tarea repetitiva le quita más tiempo a tu equipo?</strong> Si la respuesta es "responder preguntas frecuentes", un chatbot RAG es la solución. Si es "clasificar documentos", un modelo de ML pequeño. Si es "escribir correos", ChatGPT Enterprise.</p>
+<ol>
+  <li><strong>Define una tarea y un resultado concreto.</strong> Por ejemplo: responder el 80% de las consultas repetitivas por WhatsApp con un borrador que una persona revisa y envía.</li>
+  <li><strong>Usa los datos y herramientas que ya tienes.</strong> Si el conocimiento está en tres manuales y un correo, parte con eso.</li>
+  <li><strong>Fija la métrica antes de empezar.</strong> Tiempo por caso, cantidad de casos resueltos sin retrabajo, tasa de error comparada con el proceso actual.</li>
+  <li><strong>Que lo use el equipo desde el primer día.</strong> Un piloto que solo prueba el proveedor no dice nada.</li>
+  <li><strong>Decide al final: escalar, ajustar o cerrar.</strong> Si no ahorra tiempo o nadie lo usa, se cierra sin culpa.</li>
+</ol>
 
-<h3 id="paso-2-empieza-con-un-piloto-de-2-semanas">Paso 2: Empieza con un piloto de 2 semanas</h3>
+<h2 id="que-medir">Qué medir</h2>
 
-<p>No contrates una consultora de 6 meses. Arma un piloto pequeño, medible y reversible. La regla es: si el piloto falla, pierdes $200.000 y ganas aprendizaje. Si contratas un proyecto grande sin validar, pierdes $5.000.000 y nadie sabe por qué.</p>
+<p>Tiempo ahorrado a la semana, tasa de error, cantidad de revisiones humanas que siguen siendo necesarias, costo por consulta o por tarea, y si el equipo lo sigue usando en la semana tres. Con esos cinco números se puede decidir si vale la pena ampliar el alcance.</p>
 
-<p>Algunos pilotos efectivos que hemos implementado en empresas chilenas:</p>
+<h2 id="errores-que-conviene-evitar">Errores que conviene evitar</h2>
 
 <ul>
-<li><strong>Chatbot interno con documentos de la empresa:</strong> subes manuales, procedimientos y FAQs. El equipo pregunta en lenguaje natural y recibe respuestas con fuentes.</li>
-<li><strong>Automatización de una tarea repetitiva:</strong> por ejemplo, extraer datos de facturas PDF y cargarlos en una planilla. Con Make + GPT-4 Vision se hace en 3 días.</li>
-<li><strong>Clasificación automática de tickets de soporte:</strong> el modelo etiqueta por urgencia y categoría, reduciendo el tiempo de respuesta en un 60%.</li>
+  <li>Poner "usar IA" como objetivo. Mejor: "resolver este proceso en la mitad del tiempo".</li>
+  <li>Subir datos de clientes a servicios externos sin revisar qué hace el proveedor con ellos.</li>
+  <li>Dejar decisiones importantes en manos del modelo sin revisión humana: créditos, despidos, diagnósticos.</li>
+  <li>Comprar varias herramientas para el mismo uso. Es mejor dominar una.</li>
 </ul>
 
-<h3 id="paso-3-mide-antes-de-escalar">Paso 3: Mide antes de escalar</h3>
+<h2 id="nuestro-enfoque">Nuestro enfoque</h2>
 
-<p>Si el piloto ahorra 5 horas semanales, escálalo. Si nadie lo usa, aborta y aprende. La ventaja de la IA moderna es que los costos de experimentación son bajos. Pero solo si experimentas de forma disciplinada.</p>
-
-<p>Define métricas claras antes de empezar: tiempo ahorrado, tasa de error, satisfacción del usuario, costo por interacción. Si no puedes medirlo, no puedes mejorarlo. Y si no puedes mejorarlo, no escales.</p>
-
-<h3 id="paso-4-capacita-a-tu-equipo-no-lo-reemplaces">Paso 4: Capacita a tu equipo (no lo reemplaces)</h3>
-
-<p>La resistencia al cambio es el principal motivo por el que fallan los proyectos de IA. Tu equipo no odia la tecnología: odia sentirse reemplazable. Involúcralos desde el diseño del piloto. Pregúntales qué tareas les quitan tiempo. Muéstrales cómo la IA les permite enfocarse en lo estratégico.</p>
-
-<p>En nuestra experiencia, los equipos que reciben capacitación de 2 horas sobre cómo usar las herramientas adoptan la IA 3 veces más rápido que los equipos a los que simplemente se les "entrega" la herramienta.</p>
-
-<h3 id="casos-de-uso-reales-por-industria">Casos de uso reales por industria</h3>
-
-<ul>
-<li><strong>Retail / E-commerce:</strong> descripción automática de productos, atención al cliente 24/7, forecasting de inventario y recomendaciones personalizadas.</li>
-<li><strong>Servicios profesionales:</strong> redacción de propuestas, resumen de reuniones, análisis de contratos y automatización de facturación.</li>
-<li><strong>Salud:</strong> triaje automatizado de consultas, recordatorios de citas, transcripción de historias clínicas (siempre con validación humana).</li>
-<li><strong>Logística:</strong> optimización de rutas, predicción de tiempos de entrega, clasificación de incidencias y chat de seguimiento para clientes.</li>
-<li><strong>Educación:</strong> tutorías personalizadas, generación de evaluaciones, corrección automática de tareas y análisis de desempeño estudiantil.</li>
-</ul>
-
-<h3 id="lo-que-no-hacer">Lo que NO hacer</h3>
-
-<ul>
-<li><strong>No reemplaces a tu equipo sin un plan de transición.</strong> La IA funciona mejor como asistente que como sustituto. Un humano revisando la IA es más eficiente que la IA sola o el humano solo.</li>
-<li><strong>No uses IA para decisiones críticas sin supervisión humana.</strong> Nunca dejes que un algoritmo apruebe un crédito, un diagnóstico médico o un despido sin revisión profesional.</li>
-<li><strong>No compartas datos sensibles con APIs de terceros sin revisar contratos.</strong> Antes de subir tu base de clientes a ChatGPT, lee la política de privacidad. Algunos proveedores entrenan modelos con tus datos.</li>
-<li><strong>No compres 5 herramientas diferentes.</strong> Es mejor dominar una que confundirse con cinco. Empieza simple y expande gradualmente.</li>
-<li><strong>No esperes perfección desde el día uno.</strong> Un chatbot que responde correctamente el 70% de las veces y escala al 90% en 3 meses es mejor que no tener chatbot.</li>
-</ul>
-
-<h3 id="conclusion-empieza-hoy-pero-empieza-bien">Conclusión: empieza hoy, pero empieza bien</h3>
-
-<p>La IA no es una moda pasajera. Es una herramienta de productividad comparable a la llegada de Excel o de internet. Las empresas que la adoptan ahora van a tener una ventaja competitiva real en 2027. Las que esperen "a que se estabilice" van a jugar con desventaja.</p>
-
-<p>En <a href="/servicios/ia">Innovatio-IT</a> diseñamos sistemas RAG, automatizaciones con IA e integraciones de LLMs pensados para empresas chilenas reales. Sin buzzwords, sin vendor lock-in, sin proyectos de 6 meses que nadie usa. Si tienes un proceso repetitivo que te quita tiempo, <a href="/contacto">cuéntanos</a> y te proponemos un piloto concreto en menos de 48 horas.</p>
-
-<h3 id="fuentes">Fuentes y referencias</h3>
-<ul>
-<li><a href="https://cyberstreams.com/blog/b/pwcs-20-40-percent-productivity-hack" target="_blank" rel="noopener noreferrer">PwC / CyberStreams — ChatGPT Productivity Gains: 20-40% (2024)</a></li>
-<li><a href="https://www.mckinsey.com/capabilities/tech-and-ai/our-insights/superagency-in-the-workplace-empowering-people-to-unlock-ais-full-potential-at-work" target="_blank" rel="noopener noreferrer">McKinsey — Superagency in the Workplace (2025)</a></li>
-<li><a href="https://www.uctoday.com/productivity-automation/ai-productivity-reports-2026/" target="_blank" rel="noopener noreferrer">UC Today — AI Productivity Reports 2026</a></li>
-</ul>`,
+<p>En <a href="/servicios/ia">Innovatio-IT</a> trabajamos con procesos concretos y medimos el resultado antes de ampliar el alcance. Si tienes una tarea repetitiva que quieres evaluar, <a href="/contacto">cuéntanos</a> y te decimos si conviene un piloto o no.</p>`,
   },
 };

@@ -12,7 +12,7 @@ export const faqs: FaqItem[] = [
   {
     question: "¿Cómo usan la inteligencia artificial en sus proyectos?",
     answer:
-      "En el desarrollo, para escribir código y documentar. En los productos del cliente, cuando el proceso lo justifica. Cada entrega pasa por revisión de una persona.",
+      "En el desarrollo, para escribir código, documentar y revisar. En lo que entregamos al cliente, solo cuando el proceso lo justifica. Cada entrega pasa por revisión de una persona antes de llegar a producción.",
   },
   {
     question: "¿Trabajan con clientes fuera de Chile?",

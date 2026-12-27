@@ -1,13 +1,14 @@
 /** @type {import('next-sitemap').IConfig} */
 module.exports = {
   siteUrl: 'https://innovatio-it.com',
-  generateRobotsTxt: true,
+  // robots.txt lo genera src/app/robots.ts; next-sitemap no lo pisa.
+  generateRobotsTxt: false,
   changefreq: 'monthly',
   priority: 0.7,
   sitemapSize: 5000,
   exclude: ['/robots.txt'],
   
-  additionalPaths: async (config) => [
+  additionalPaths: async () => [
     { loc: '/', changefreq: 'weekly', priority: 1.0 },
     { loc: '/servicios', priority: 0.9 },
     { loc: '/servicios/desarrollo', priority: 0.8 },

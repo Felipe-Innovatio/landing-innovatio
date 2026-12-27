@@ -17,8 +17,8 @@ export default function ContactoPage() {
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <p className="mt-6 text-base md:text-lg leading-relaxed max-w-md" style={{ color: "var(--muted)" }}>
-                Cuéntanos qué necesitas y te respondemos en menos de 24 horas
-                con una propuesta concreta. Sin compromiso y sin spam.
+                Cuéntanos qué necesitas. Te respondemos en menos de 24 horas
+                con una propuesta escrita. Usamos tus datos solo para responderte.
               </p>
               <div className="mt-8 flex flex-col gap-3">
                 <a
@@ -38,7 +38,7 @@ export default function ContactoPage() {
                   contacto@innovatio-it.com
                 </a>
                 <p className="text-[14px] mt-2" style={{ color: "var(--muted)" }}>
-                  Santiago, Chile · trabajo 100% remoto
+                  Santiago, Chile · trabajamos de forma remota
                 </p>
               </div>
             </ScrollReveal>

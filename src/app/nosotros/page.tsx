@@ -3,7 +3,7 @@ import NosotrosPage from "./NosotrosPage";
 
 export const metadata: Metadata = {
   title: "Nosotros",
-  description: "Somos ingenieros informáticos chilenos especializados en desarrollo de software, ciberseguridad e inteligencia artificial. Código real, sin plantillas.",
+  description: "Equipo de ingeniería en Santiago. Desarrollo de software, ciberseguridad, infraestructura e inteligencia artificial, por proyecto o por horas.",
   keywords: "equipo ingenieros informáticos Chile, desarrollo software Santiago",
 };
 

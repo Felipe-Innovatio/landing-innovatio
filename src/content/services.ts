@@ -10,7 +10,7 @@ export const services: ServiceItem[] = [
     title: "Desarrollo web y apps",
     description:
       "Sitios, portales y aplicaciones a medida, con el código en un repositorio del cliente.",
-    price: "desde $800.000",
+    price: "desde $690.000",
     href: "/servicios/desarrollo",
   },
   {

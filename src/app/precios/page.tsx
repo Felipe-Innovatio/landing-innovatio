@@ -3,7 +3,7 @@ import PreciosPage from "./PreciosPage";
 
 export const metadata: Metadata = {
   title: "Precios",
-  description: "Precios transparentes de desarrollo web, ciberseguridad e inteligencia artificial. Desde $690.000 CLP. Cotiza tu proyecto sin compromiso.",
+  description: "Precios de referencia de desarrollo web, ciberseguridad, hosting e IA. Valores en pesos chilenos, sin IVA, con el alcance por escrito.",
   keywords: "precio desarrollo web Chile, cotizar página web, costo aplicación web Chile",
 };
 

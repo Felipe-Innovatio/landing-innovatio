@@ -31,7 +31,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-3">
-            <p className="text-[13px] font-semibold mb-4" style={{ color: "rgba(244,241,234,0.45)" }}>
+            <p className="text-[13px] font-semibold mb-4" style={{ color: "rgba(244,241,234,0.62)" }}>
               Mapa
             </p>
             <nav className="flex flex-col gap-2.5">
@@ -49,7 +49,7 @@ export default function Footer() {
           </div>
 
           <div className="md:col-span-4">
-            <p className="text-[13px] font-semibold mb-4" style={{ color: "rgba(244,241,234,0.45)" }}>
+            <p className="text-[13px] font-semibold mb-4" style={{ color: "rgba(244,241,234,0.62)" }}>
               Servicios
             </p>
             <nav className="flex flex-col gap-2.5">

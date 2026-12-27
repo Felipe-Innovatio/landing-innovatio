@@ -9,37 +9,37 @@ const allArticles = [
     slug: "cuanto-cuesta-pagina-web-chile-2026",
     title: "Cuánto cuesta hacer una página web en Chile en 2026",
     excerpt:
-      "Desde $100.000 hasta $15.000.000+. Te explicamos por qué hay tanta diferencia y cómo elegir la opción correcta para tu negocio.",
+      "Qué incluye cada tramo de precio, qué gastos aparecen después de la entrega y qué preguntar antes de contratar.",
     date: "3 jun 2026",
     category: "Desarrollo Web",
-    readTime: "12 min",
+    readTime: "4 min",
   },
   {
     slug: "wordpress-vs-codigo-a-medida",
-    title: "WordPress vs código a medida: cuál elegir para tu empresa",
+    title: "WordPress o código a medida: qué conviene a tu empresa",
     excerpt:
-      "Comparamos rendimiento, seguridad, escalabilidad y costo total. La respuesta depende de tu etapa de crecimiento.",
+      "Ventajas y costos reales de cada opción: tiempos, seguridad, quién queda dueño del código y en qué casos conviene cada camino.",
     date: "28 may 2026",
     category: "Desarrollo Web",
-    readTime: "10 min",
+    readTime: "4 min",
   },
   {
     slug: "ciberseguridad-pymes-chile",
-    title: "Ciberseguridad para pymes en Chile: guía práctica 2026",
+    title: "Ciberseguridad para pymes en Chile: por dónde empezar",
     excerpt:
-      "El 43% de las pymes chilenas ha sufrido algún incidente de seguridad. Aprende a proteger tu empresa sin gastar una fortuna.",
+      "Cinco medidas concretas para correo, accesos, respaldos y servidores, y cuándo conviene una revisión externa.",
     date: "20 may 2026",
     category: "Ciberseguridad",
-    readTime: "14 min",
+    readTime: "3 min",
   },
   {
     slug: "ia-empresas-chile-como-empezar",
-    title: "IA para empresas chilenas: cómo empezar sin morir en el intento",
+    title: "IA en tu empresa: cómo partir con un piloto que se pueda medir",
     excerpt:
-      "De ChatGPT a sistemas RAG personalizados. Una guía práctica para integrar IA en tu empresa paso a paso.",
+      "Cómo elegir un proceso, armar un piloto de dos semanas y medir si ahorra tiempo antes de escalar.",
     date: "15 may 2026",
     category: "Inteligencia Artificial",
-    readTime: "15 min",
+    readTime: "3 min",
   },
 ];
 
@@ -76,8 +76,9 @@ export default function BlogContent() {
         </ScrollReveal>
         <ScrollReveal delay={100}>
           <p className="mt-5 text-base md:text-lg leading-relaxed max-w-xl" style={{ color: "var(--muted)" }}>
-            Guías prácticas y comparativas para tomar mejores decisiones
-            tecnológicas, escritas por quienes construyen.
+            Notas sobre desarrollo, seguridad, infraestructura e IA para
+            empresas en Chile. Precios de referencia y criterios para decidir
+            antes de contratar.
           </p>
         </ScrollReveal>
       </section>

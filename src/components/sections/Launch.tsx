@@ -70,7 +70,7 @@ export default function Launch() {
                 <p className="mt-3 flex items-baseline gap-3">
                   <span
                     className="text-[15px] line-through"
-                    style={{ color: "rgba(242,242,240,0.45)" }}
+                    style={{ color: "rgba(242,242,240,0.62)" }}
                   >
                     {o.list}
                   </span>

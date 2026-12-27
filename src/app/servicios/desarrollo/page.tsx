@@ -2,7 +2,7 @@ import { Metadata } from "next";
 import ServiceDetail from "@/components/sections/ServiceDetail";
 
 export const metadata: Metadata = {
-  title: "Desarrollo Web y Aplicaciones | Innovatio-IT Chile",
+  title: "Desarrollo web y aplicaciones a medida",
   description: "Desarrollamos sitios web, aplicaciones y plataformas a medida con React, Next.js y Node.js. Desde $690.000 CLP. Entrega en 2-6 semanas.",
   keywords: "desarrollo web Chile, crear página web Santiago, aplicación web a medida, React Next.js desarrolladores",
 };
@@ -18,14 +18,14 @@ export default function DesarrolloPage() {
         intro="Desarrollamos sitios web, aplicaciones y plataformas a medida. Trabajamos con código propio y entregamos el repositorio, la documentación y los accesos al cliente."
         techs={["React", "Next.js", "Node.js", "React Native", "TypeScript", "TailwindCSS", "GraphQL"]}
         features={[
-          "Arquitectura escalable",
-          "Diseño responsive",
+          "Arquitectura según el proyecto",
+          "Diseño adaptado a móvil y escritorio",
           "SEO técnico integrado",
           "APIs REST y GraphQL",
-          "Despliegue continuo CI/CD",
+          "Despliegue continuo (CI/CD)",
           "Tests automáticos",
         ]}
-        price="desde $800.000"
+        price="desde $690.000"
         priceNote="+ IVA"
         timeLabel="Plazo de entrega"
         timeValue="2 a 6 semanas"
@@ -43,7 +43,7 @@ export default function DesarrolloPage() {
           description: "Desarrollo de sitios web, aplicaciones y plataformas a medida.",
           offers: {
             "@type": "Offer",
-            price: "800000",
+            price: "690000",
             priceCurrency: "CLP",
             availability: "https://schema.org/InStock",
           },
