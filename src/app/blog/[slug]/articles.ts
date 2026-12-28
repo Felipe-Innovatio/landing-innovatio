@@ -537,10 +537,11 @@ export const articles: Record<string, { title: string; description: string; date
 
 <p><strong>Desde $3.000.000: aplicaciones y plataformas.</strong> Portales de clientes, reservas, paneles de administración o integraciones con ERP y CRM. El alcance se define por etapas, porque cotizar todo el proyecto antes de conocer los datos y los sistemas rara vez resulta bien.</p>
 
-<p>Como contexto: más del 40% de los sitios que mide W3Techs usan WordPress. No es un problema en sí; explica por qué la mayoría de las ofertas económicas se construye sobre esa plataforma.</p>
+<p>Más del 40% de los sitios que mide W3Techs usa WordPress. No es un problema en sí: explica por qué la mayoría de las ofertas económicas se construye sobre esa plataforma.</p>
 
 <h2 id="que-compras-en-cada-tramo">Qué compras en cada tramo</h2>
 
+<div class="tabla-scroll">
 <table>
   <thead>
     <tr>
@@ -589,6 +590,7 @@ export const articles: Record<string, { title: string; description: string; date
     </tr>
   </tbody>
 </table>
+</div>
 
 <h2 id="costos-que-aparecen-despues">Costos que aparecen después de la entrega</h2>
 
@@ -633,7 +635,7 @@ export const articles: Record<string, { title: string; description: string; date
     ...meta("wordpress-vs-codigo-a-medida"),
     content: `<p>WordPress y el código a medida no resuelven el mismo problema. WordPress es una buena forma de publicar contenido sin depender de un programador para cada cambio. El código a medida tiene sentido cuando el sitio tiene que hacer algo que ninguna plantilla hace bien.</p>
 
-<p>No hay una opción mejor en abstracto. Lo que sigue es una comparación honesta para que elijas según tu caso.</p>
+<p>No hay una opción mejor en abstracto: depende de cuánto vaya a cambiar el sitio y de quién lo mantenga después.</p>
 
 <h2 id="que-es-cada-uno">Qué es cada uno</h2>
 
@@ -643,6 +645,7 @@ export const articles: Record<string, { title: string; description: string; date
 
 <h2 id="comparacion-punto-por-punto">Comparación punto por punto</h2>
 
+<div class="tabla-scroll">
 <table>
   <thead>
     <tr>
@@ -689,6 +692,7 @@ export const articles: Record<string, { title: string; description: string; date
     </tr>
   </tbody>
 </table>
+</div>
 
 <h2 id="cuando-conviene-wordpress">Cuándo conviene WordPress</h2>
 
@@ -735,7 +739,7 @@ export const articles: Record<string, { title: string; description: string; date
   },
   "ciberseguridad-pymes-chile": {
     ...meta("ciberseguridad-pymes-chile"),
-    content: `<p>Una pyme no necesita un departamento de seguridad para reducir buena parte del riesgo. Necesita tener cinco cosas básicas al día y saber qué hacer cuando algo falla. La mayoría de los incidentes en empresas chicas parte por un correo de phishing, una contraseña reutilizada o un sistema sin actualizar.</p>
+    content: `<p>Para reducir buena parte del riesgo, una pyme no tiene que armar un departamento de seguridad: alcanza con cinco medidas básicas al día y saber qué hacer cuando algo falla. La mayoría de los incidentes en empresas chicas parte por un correo de phishing, una contraseña reutilizada o un sistema sin actualizar.</p>
 
 <h2 id="por-que-pasa">Por qué le pasa a las pymes</h2>
 
@@ -788,6 +792,7 @@ export const articles: Record<string, { title: string; description: string; date
 
 <h2 id="cuatro-formas-de-partir">Cuatro formas de partir, según lo que necesitas</h2>
 
+<div class="tabla-scroll">
 <table>
   <thead>
     <tr>
@@ -819,6 +824,7 @@ export const articles: Record<string, { title: string; description: string; date
     </tr>
   </tbody>
 </table>
+</div>
 
 <p>En nuestra lista de precios, una estrategia de IA parte en $300.000 y una implementación en $1.500.000. Un piloto acotado debería costar menos que eso y ocupar semanas, no meses.</p>
 

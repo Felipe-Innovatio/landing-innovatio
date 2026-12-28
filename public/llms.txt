@@ -82,6 +82,11 @@ En Chile hay agencias que hacen webs desde $100.000–$400.000 CLP usando planti
 **¿Cómo puedo contratar sus servicios?**
 A través del formulario en https://www.innovatio-it.com/#contacto o escribiendo directamente a contacto@innovatio-it.com.
 
+## Artículos recientes
+
+- [Pagar menos para correr IA local: guía de hardware en 2026](https://www.innovatio-it.com/blog/pagar-menos-correr-local-guia-2026)
+- [RTX 3090 para IA local: mediciones reales en una máquina de 24 GB](https://www.innovatio-it.com/blog/rtx-3090-ia-local-mediciones-reales)
+
 ## Información legal
 
 Política de privacidad: https://www.innovatio-it.com/privacidad

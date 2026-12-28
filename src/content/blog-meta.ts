@@ -13,7 +13,7 @@ export const blogArticles: BlogArticleMeta[] = [
     slug: "pagar-menos-correr-local-guia-2026",
     title: "Pagar menos para correr IA local: guía de hardware en 2026",
     description:
-      "Qué modelos abiertos corren en una tarjeta de 24 GB, cómo se comparan con las APIs en precio y calidad, cuándo conviene tener el modelo en casa y precios de diciembre de 2026.",
+      "Qué modelos abiertos corren en una tarjeta de 24 GB, cómo se comparan con las APIs y cuándo conviene tener el modelo en casa. Precios de diciembre de 2026.",
     date: "2026-12-27",
     dateLabel: "27 dic 2026",
     category: "Inteligencia Artificial",

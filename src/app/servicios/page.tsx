@@ -3,7 +3,7 @@ import ServiciosPage from "./ServiciosPage";
 
 export const metadata: Metadata = {
   title: "Servicios",
-  description: "Desarrollo web, ciberseguridad, hosting en la nube, consultoría técnica e inteligencia artificial para empresas en Chile. Precios de referencia y plazos por servicio.",
+  description: "Desarrollo web, ciberseguridad, hosting en la nube, consultoría técnica e inteligencia artificial para empresas en Chile. Precios y plazos por servicio.",
   keywords: "desarrollo web Chile, ciberseguridad empresas, hosting cloud, consultoría tecnológica, inteligencia artificial Chile",
   alternates: { canonical: "/servicios" },
 };

@@ -32,7 +32,7 @@ export default function Footer() {
 
           <div className="md:col-span-3">
             <p className="text-[13px] font-semibold mb-4" style={{ color: "rgba(244,241,234,0.62)" }}>
-              Mapa
+              Navegación
             </p>
             <nav className="flex flex-col gap-2.5">
               {navLinks.map((link) => (
