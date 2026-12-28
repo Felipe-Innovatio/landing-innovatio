@@ -14,7 +14,7 @@ export default function PreciosPage() {
           </h1>
         </ScrollReveal>
       </section>
-      <Pricing />
+      <Pricing title="Tarifas por servicio" />
     </main>
   );
 }

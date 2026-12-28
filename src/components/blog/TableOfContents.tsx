@@ -58,7 +58,7 @@ export default function TableOfContents({ contentHtml }: { contentHtml: string }
       <p className="text-[13px] font-semibold mb-4" style={{ color: "var(--muted)" }}>
         En este artículo
       </p>
-      <ul className="flex flex-col gap-2 pl-4" style={{ borderLeft: "2px solid var(--line)" }}>
+      <ul className="flex flex-col gap-3 pl-4" style={{ borderLeft: "2px solid var(--line)" }}>
         {headings.map((h) => (
           <li key={h.id}>
             <a

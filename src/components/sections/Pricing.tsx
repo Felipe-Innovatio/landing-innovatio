@@ -53,7 +53,7 @@ const services: ServicePricing[] = [
       {
         name: "Custom",
         price: "A cotizar",
-        description: "App web / Software a medida",
+        description: "App web / software a medida",
         features: [
           "Aplicación web completa",
           "Autenticación y roles de usuario",
@@ -251,7 +251,7 @@ const services: ServicePricing[] = [
   },
 ];
 
-export default function Pricing() {
+export default function Pricing({ title = "Precios" }: { title?: string }) {
   const [active, setActive] = useState("desarrollo");
   const current = services.find((s) => s.id === active) ?? services[0];
 
@@ -264,7 +264,7 @@ export default function Pricing() {
               className="display font-bold"
               style={{ fontSize: "clamp(32px, 4.5vw, 56px)", color: "var(--foreground)" }}
             >
-              Precios
+              {title}
             </h2>
             <p className="text-[15px] max-w-sm" style={{ color: "var(--muted)" }}>
               Valores de referencia en pesos chilenos, sin IVA. El precio final
