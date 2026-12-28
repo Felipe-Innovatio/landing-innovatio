@@ -37,23 +37,23 @@ export default function Launch() {
                 className="text-[12px] font-semibold uppercase tracking-[0.14em] mb-4"
                 style={{ color: "var(--accent-on-ink)" }}
               >
-                Apertura · tres cupos
+                Enero 2027 · tres cupos
               </p>
               <h2
                 className="display font-bold"
                 style={{ fontSize: "clamp(32px, 4.5vw, 56px)" }}
               >
-                Tres proyectos a precio de apertura.
+                Tres proyectos a precio de enero.
               </h2>
             </div>
             <div className="md:col-span-5 md:justify-self-end md:text-right">
               <Link href="/contacto" className="pill-light">
                 Reservar un cupo
               </Link>
-              <p className="mt-3 text-[13.5px]" style={{ color: "rgba(242,242,240,0.6)" }}>
-                Pesos chilenos, sin IVA.
+              <p className="mt-3 text-[13.5px]" style={{ color: "rgba(242,242,240,0.75)" }}>
+                Pesos chilenos, sin IVA. 50% al inicio y 50% al entregar.
                 <br />
-                50% al inicio y 50% al entregar.
+                Válida hasta el 31 de enero de 2027 o hasta agotar los tres cupos.
               </p>
             </div>
           </div>
@@ -70,7 +70,7 @@ export default function Launch() {
                 <p className="mt-3 flex items-baseline gap-3">
                   <span
                     className="text-[15px] line-through"
-                    style={{ color: "rgba(242,242,240,0.62)" }}
+                    style={{ color: "rgba(242,242,240,0.7)" }}
                   >
                     {o.list}
                   </span>
