@@ -18,7 +18,7 @@ export const articles: Record<string, { title: string; description: string; date
     content: `<h2 id="ventajas-hoy">Las ventajas de correr IA local hoy</h2>
 
 <blockquote>
-<p><strong>En corto</strong> (precios de diciembre de 2026; pesos chilenos salvo que diga US$).</p>
+<p><strong>Las cifras clave</strong> (precios de diciembre de 2026; pesos chilenos salvo que diga US$).</p>
 <ul>
   <li><strong>Luz:</strong> $77 a $516 por millón de tokens de salida en la 3090, según el modelo, solo GPU y a $238/kWh. El detalle está en <a href="/blog/rtx-3090-ia-local-mediciones-reales#consumo">consumo y costo</a>.</li>
   <li><strong>Tarjeta:</strong> unos $1,72 millones usada; amortizada a tres años y 8 horas diarias suma $611 por millón con el MoE de 35B.</li>
