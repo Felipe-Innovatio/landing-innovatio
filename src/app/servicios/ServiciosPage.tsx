@@ -18,7 +18,7 @@ export default function ServiciosPage() {
         <ScrollReveal delay={100}>
           <p className="mt-6 text-base md:text-lg leading-relaxed max-w-xl" style={{ color: "var(--muted)" }}>
             Cada servicio tiene su página con lo que incluye, precios de
-            referencia y plazos. Estos son los servicios que tomamos hoy; el catálogo completo y los paquetes están en la página de precios.
+            referencia y plazos. Estos son los servicios que tomamos hoy; el catálogo completo está en la página de precios.
           </p>
         </ScrollReveal>
       </section>
