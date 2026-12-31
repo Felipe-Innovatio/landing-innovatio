@@ -26,6 +26,8 @@ const contactSchema = z.object({
   name: z.string().min(2),
   email: z.string().email(),
   service: z.string().min(1),
+  website: z.string().max(200).optional(),
+  budget: z.string().max(40).optional(),
   message: z.string().min(10),
   recaptchaToken: z.string().optional(),
 });
@@ -46,7 +48,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Datos inválidos" }, { status: 400 });
   }
 
-  const { name, email, service, message, recaptchaToken } = parsed.data;
+  const { name, email, service, website, budget, message, recaptchaToken } = parsed.data;
 
   // Verify reCAPTCHA v3 only if configured
   if (recaptchaToken && process.env.RECAPTCHA_SECRET_KEY) {
@@ -69,11 +71,24 @@ export async function POST(request: NextRequest) {
   }
 
   const serviceLabels: Record<string, string> = {
+    diagnostico: "Diagnóstico de sistema",
     desarrollo: "Diseño y Desarrollo",
-    hosting: "Hosting e Infraestructura",
-    consultoria: "Consultoría Tecnológica",
+    ia: "Automatización con IA",
     ciberseguridad: "Ciberseguridad",
-    ia: "Inteligencia Artificial",
+    datos: "Datos y monitoreo",
+    ecommerce: "E-commerce",
+    seo: "SEO técnico",
+    hosting: "Hosting e Infraestructura",
+    mantenimiento: "Mantención web",
+    contenido: "Contenido con IA",
+    consultoria: "Consultoría Tecnológica",
+  };
+  const budgetLabels: Record<string, string> = {
+    "menos-500": "Menos de $500.000",
+    "500-1500": "$500.000 a $1.500.000",
+    "1500-5000": "$1.500.000 a $5.000.000",
+    "mas-5000": "Más de $5.000.000",
+    "no-se": "Aún no lo sé",
   };
 
   const { error } = await resend.emails.send({
@@ -105,6 +120,14 @@ export async function POST(request: NextRequest) {
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280;">Servicio</td>
               <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${serviceLabels[service] ?? service}</td>
             </tr>
+            ${website ? `<tr>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280;">Sitio web</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${website}</td>
+            </tr>` : ""}
+            ${budget ? `<tr>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6; color: #6b7280;">Presupuesto</td>
+              <td style="padding: 10px 0; border-bottom: 1px solid #f3f4f6;">${budgetLabels[budget] ?? budget}</td>
+            </tr>` : ""}
           </table>
           <div style="margin-top: 24px;">
             <p style="color: #6b7280; margin: 0 0 8px; font-size: 14px;">Mensaje</p>

@@ -21,6 +21,47 @@ interface ServicePricing {
 
 const services: ServicePricing[] = [
   {
+    id: "diagnostico",
+    label: "Diagnóstico",
+    tiers: [
+      {
+        name: "Sistema",
+        price: "$500.000",
+        description: "Diagnóstico de sistema en 5 días",
+        features: [
+          "Informe técnico con archivo y línea",
+          "Resumen ejecutivo de 2 páginas",
+          "Plan de 90 días",
+          "Reunión de 45 minutos",
+          "Se descuenta del proyecto",
+        ],
+        highlight: true,
+      },
+      {
+        name: "Seguridad web",
+        price: "desde $300.000",
+        description: "Auditoría pasiva y plan de corrección",
+        features: [
+          "Cabeceras, cookies y formularios",
+          "Privacidad y rastreadores",
+          "Informe priorizado por riesgo",
+          "Entrega en 2 a 5 días hábiles",
+        ],
+      },
+      {
+        name: "SEO técnico",
+        price: "desde $150.000",
+        description: "Rastreo, indexación y plan",
+        features: [
+          "Cruce con Search Console",
+          "Core Web Vitals",
+          "Canónicos y datos estructurados",
+          "Plan de acción priorizado",
+        ],
+      },
+    ],
+  },
+  {
     id: "desarrollo",
     label: "Desarrollo",
     tiers: [
@@ -164,42 +205,41 @@ const services: ServicePricing[] = [
     label: "Ciberseguridad",
     tiers: [
       {
-        name: "Básico",
-        price: "desde $450.000",
-        description: "Escaneo de vulnerabilidades",
+        name: "Auditoría web",
+        price: "desde $300.000",
+        description: "Revisión pasiva y plan de corrección",
         features: [
-          "Análisis automatizado OWASP",
-          "Informe de vulnerabilidades",
-          "Clasificación por nivel de riesgo",
-          "Recomendaciones de mitigación",
+          "Cabeceras, cookies y formularios",
+          "Privacidad y rastreadores",
+          "Dependencias y plataforma",
+          "Informe priorizado por riesgo",
           "Entrega en 2 a 5 días hábiles",
         ],
       },
       {
-        name: "Pentest",
-        price: "desde $900.000",
-        description: "Prueba de penetración",
+        name: "Monitoreo",
+        price: "desde $99.000",
+        period: "/mes",
+        description: "Seguridad y privacidad continua",
         features: [
-          "Pentesting manual y automatizado",
-          "Metodología OWASP / MITRE",
-          "Informe técnico detallado",
-          "Informe ejecutivo",
-          "Plan de corrección",
-          "Entrega en 5 a 10 días hábiles",
+          "Escaneo semanal",
+          "Línea base y diff de cambios",
+          "Alertas de certificado y cabeceras",
+          "Informe mensual",
+          "Revisión de rastreadores y formularios",
         ],
         highlight: true,
       },
       {
-        name: "Enterprise",
-        price: "A cotizar",
-        description: "Auditoría completa",
+        name: "Pentest",
+        price: "desde $900.000",
+        description: "Prueba de penetración con alcance",
         features: [
-          "Auditoría de infraestructura completa",
-          "Ingeniería social",
-          "Preparación ISO 27001",
-          "Plan de respuesta a incidentes",
-          "Retainer de seguridad mensual",
-          "Capacitación al equipo",
+          "Prueba manual y automatizada",
+          "Metodología OWASP / MITRE",
+          "Informe técnico y ejecutivo",
+          "Plan de corrección",
+          "Autorización escrita previa",
         ],
       },
     ],
@@ -235,16 +275,222 @@ const services: ServicePricing[] = [
         highlight: true,
       },
       {
-        name: "Enterprise",
-        price: "A cotizar",
-        description: "Sistema IA a medida",
+        name: "Agente WhatsApp",
+        price: "desde $1.500.000",
+        period: " + $300.000/mes",
+        description: "Atención y cotización por WhatsApp",
         features: [
-          "Flujo o modelo personalizado",
-          "Integración ERP / CRM / APIs",
-          "Ajuste fino del modelo si aplica",
-          "Control de costos operativos",
-          "Mantenimiento continuo",
-          "Capacitación al equipo",
+          "API oficial de WhatsApp",
+          "Catálogo y cotización con PDF",
+          "Derivación a ejecutivo",
+          "Panel de conversaciones",
+          "Monitoreo y ajustes mensuales",
+        ],
+      },
+    ],
+  },
+  {
+    id: "datos",
+    label: "Datos",
+    tiers: [
+      {
+        name: "Monitoreo",
+        price: "desde $150.000",
+        period: "/mes",
+        description: "Precios y stock de competencia",
+        features: [
+          "Scraping de fuentes públicas",
+          "Alertas de cambio",
+          "Historial y exportación",
+          "Mantención cuando el sitio cambia",
+        ],
+        highlight: true,
+      },
+      {
+        name: "Scraping",
+        price: "desde $300.000",
+        description: "Dataset o API a medida",
+        features: [
+          "Extracción y limpieza",
+          "Deduplicación",
+          "Entrega en CSV, base o API",
+          "Documentación",
+        ],
+      },
+      {
+        name: "Dashboard",
+        price: "desde $400.000",
+        description: "Tablero para decidir",
+        features: [
+          "Modelo de datos",
+          "KPIs y visualizaciones",
+          "Actualización automática",
+          "Capacitación",
+        ],
+      },
+    ],
+  },
+  {
+    id: "ecommerce",
+    label: "E-commerce",
+    tiers: [
+      {
+        name: "Tienda",
+        price: "desde $400.000",
+        description: "Shopify o WooCommerce",
+        features: [
+          "Tema y catálogo",
+          "Pagos y envíos",
+          "Analítica",
+          "Capacitación básica",
+        ],
+      },
+      {
+        name: "Sincronización ML",
+        price: "desde $500.000",
+        period: " + $100.000/mes",
+        description: "Mercado Libre ↔ Shopify",
+        features: [
+          "Productos, precios y stock",
+          "Pedidos y conciliación",
+          "Reintentos y panel de errores",
+          "Pruebas de punta a punta",
+        ],
+        highlight: true,
+      },
+      {
+        name: "Auditoría de tienda",
+        price: "desde $150.000",
+        description: "Velocidad, checkout y SEO",
+        features: [
+          "20 a 40 checks",
+          "Pasarela y checkout",
+          "SEO técnico",
+          "Plan de corrección",
+        ],
+      },
+    ],
+  },
+  {
+    id: "seo",
+    label: "SEO",
+    tiers: [
+      {
+        name: "Auditoría",
+        price: "desde $150.000",
+        description: "Sitios de 1 a 50 URLs",
+        features: [
+          "Rastreo e indexación",
+          "Search Console",
+          "Core Web Vitals",
+          "Plan priorizado",
+        ],
+        highlight: true,
+      },
+      {
+        name: "Implementación",
+        price: "desde $200.000",
+        description: "Correcciones priorizadas",
+        features: [
+          "Canónicos y redirecciones",
+          "Datos estructurados",
+          "Contenido y arquitectura",
+          "Verificación posterior",
+        ],
+      },
+      {
+        name: "Acompañamiento",
+        price: "desde $119.000",
+        period: "/mes",
+        description: "SEO mensual",
+        features: [
+          "Revisión de cambios",
+          "Prioridades del mes",
+          "Informe",
+          "Sin permanencia",
+        ],
+      },
+    ],
+  },
+  {
+    id: "mantenimiento",
+    label: "Mantención",
+    tiers: [
+      {
+        name: "Esencial",
+        price: "desde $60.000",
+        period: "/mes",
+        description: "Sitio informativo",
+        features: [
+          "Actualizaciones en staging",
+          "Respaldo externo",
+          "Monitoreo de disponibilidad",
+          "1 hora de cambios",
+        ],
+      },
+      {
+        name: "Corporativo",
+        price: "desde $150.000",
+        period: "/mes",
+        description: "Sitio con contenido y campañas",
+        features: [
+          "Todo lo anterior",
+          "2 horas de cambios",
+          "Respuesta 1 día hábil",
+          "Informe mensual",
+        ],
+        highlight: true,
+      },
+      {
+        name: "Crítico",
+        price: "desde $300.000",
+        period: "/mes",
+        description: "WooCommerce o sistema crítico",
+        features: [
+          "4 horas de cambios",
+          "Respuesta 4 horas hábiles",
+          "Monitoreo de checkout",
+          "Staging permanente",
+        ],
+      },
+    ],
+  },
+  {
+    id: "contenido",
+    label: "Contenido",
+    tiers: [
+      {
+        name: "Pack 5",
+        price: "desde $39.000",
+        description: "5 productos con IA",
+        features: [
+          "3 a 5 imágenes por producto",
+          "Fondo y lifestyle",
+          "Parte de foto real",
+          "Uso comercial",
+        ],
+      },
+      {
+        name: "Pack 10",
+        price: "desde $79.000",
+        description: "10 productos con IA",
+        features: [
+          "3 a 5 imágenes por producto",
+          "Fondo y lifestyle",
+          "Selección y corrección",
+          "Entrega en 3 a 5 días",
+        ],
+        highlight: true,
+      },
+      {
+        name: "Video",
+        price: "desde $150.000",
+        description: "Video corto de producto",
+        features: [
+          "Vertical 10 a 20 s",
+          "Guion y edición",
+          "Música y texto",
+          "Entrega en 5 a 10 días",
         ],
       },
     ],
@@ -252,7 +498,7 @@ const services: ServicePricing[] = [
 ];
 
 export default function Pricing({ title = "Precios" }: { title?: string }) {
-  const [active, setActive] = useState("desarrollo");
+  const [active, setActive] = useState("diagnostico");
   const current = services.find((s) => s.id === active) ?? services[0];
 
   return (

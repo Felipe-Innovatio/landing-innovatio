@@ -3,8 +3,10 @@ import ServiceDetail from "@/components/sections/ServiceDetail";
 
 export const metadata: Metadata = {
   title: "Ciberseguridad para empresas",
-  description: "Pentesting, hardening de servidores, SIEM e ISO 27001. Informe técnico, informe ejecutivo y plan de corrección.",
-  keywords: "ciberseguridad Chile, pentesting empresas, ISO 27001, auditoría seguridad",
+  description:
+    "Auditoría web, hardening, pentest con alcance y monitoreo mensual de seguridad y privacidad. Informe técnico, ejecutivo y plan de corrección.",
+  keywords:
+    "ciberseguridad Chile, auditoría seguridad web, hardening, pentest, monitoreo seguridad pyme",
   alternates: { canonical: "/servicios/ciberseguridad" },
 };
 
@@ -16,35 +18,45 @@ export default function CiberseguridadPage() {
         area="Ciberseguridad"
         title="Seguridad"
         titleAccent="informática"
-        intro="Revisamos configuraciones, dependencias y accesos, y probamos los sistemas con la misma metodología que usaría un atacante. Entregamos informe técnico, informe ejecutivo y plan de corrección."
+        intro="Revisamos configuraciones, dependencias y accesos, y probamos los sistemas con la misma metodología que usaría un atacante. Entregamos informe técnico, informe ejecutivo y plan de corrección. Después de la auditoría, el monitoreo mensual mantiene el sitio bajo observación."
         techLabel="Especialidades"
-        techs={["Pentesting", "SIEM", "Hardening", "ISO 27001", "Forense", "OSINT"]}
+        techs={["Auditoría web", "Hardening", "Pentest", "Monitoreo", "OWASP", "Ley 21.663"]}
         features={[
-          "Pruebas de penetración",
+          "Auditoría web pasiva",
           "Hardening de servidores",
-          "Implementación de SIEM",
-          "Cumplimiento ISO 27001",
-          "Capacitación de equipo",
-          "Informe ejecutivo",
+          "Pentest con alcance autorizado",
+          "Monitoreo mensual de cambios",
+          "Revisión de dependencias",
+          "Capacitación del equipo",
         ]}
-        price="desde $450.000"
-        priceNote=""
-        timeLabel="Modalidad"
-        timeValue="Según alcance"
+        price="desde $300.000"
+        priceNote="+ IVA"
+        timeLabel="Plazo"
+        timeValue="2 a 10 días"
         ctaTitle="Solicita una revisión."
         ctaText="Conversamos sobre el estado de tus sistemas y definimos el alcance de la revisión."
         ctaButton="Solicitar auditoría"
       />
-      <script type="application/ld+json" dangerouslySetInnerHTML={{
-        __html: JSON.stringify({
-          "@context": "https://schema.org",
-          "@type": "Service",
-          name: "Ciberseguridad Empresarial",
-          provider: { "@type": "Organization", name: "Innovatio-IT" },
-          areaServed: { "@type": "Country", name: "Chile" },
-          description: "Pentesting, hardening de servidores, SIEM e ISO 27001.",
-        }),
-      }} />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "Service",
+            name: "Ciberseguridad Empresarial",
+            provider: { "@type": "Organization", name: "Innovatio-IT" },
+            areaServed: { "@type": "Country", name: "Chile" },
+            description:
+              "Auditoría web, hardening, pentest con alcance y monitoreo mensual de seguridad.",
+            offers: {
+              "@type": "Offer",
+              price: "300000",
+              priceCurrency: "CLP",
+              availability: "https://schema.org/InStock",
+            },
+          }),
+        }}
+      />
     </>
   );
 }

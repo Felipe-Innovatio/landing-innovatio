@@ -11,6 +11,8 @@ const schema = z.object({
   name: z.string().min(2, "Ingresa al menos 2 caracteres"),
   email: z.string().email("Correo inválido"),
   service: z.string().min(1, "Selecciona un servicio"),
+  website: z.string().max(200).optional(),
+  budget: z.string().max(40).optional(),
   message: z.string().min(10, "El mensaje debe tener al menos 10 caracteres"),
   privacy: z.boolean().refine((val) => val === true, {
     message: "Debes aceptar la política de privacidad",
@@ -133,17 +135,51 @@ export default function ContactForm() {
           className={`input ${errors.service ? "has-error" : ""}`}
         >
           <option value="">Selecciona un servicio</option>
+          <option value="diagnostico">Diagnóstico de sistema</option>
           <option value="desarrollo">Desarrollo web y apps</option>
-          <option value="hosting">Cloud y hosting</option>
-          <option value="consultoria">Consultoría</option>
+          <option value="ia">Automatización con IA</option>
           <option value="ciberseguridad">Ciberseguridad</option>
-          <option value="ia">Inteligencia artificial</option>
+          <option value="datos">Datos y monitoreo</option>
+          <option value="ecommerce">E-commerce</option>
+          <option value="seo">SEO técnico</option>
+          <option value="hosting">Cloud y hosting</option>
+          <option value="mantenimiento">Mantención web</option>
+          <option value="contenido">Contenido con IA</option>
+          <option value="consultoria">Consultoría</option>
         </select>
         {errors.service && (
           <span className={errorClass} style={{ color: "#D63B2F" }}>
             {errors.service.message}
           </span>
         )}
+      </div>
+
+      <div className="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label className={labelClass} htmlFor="contact-website" style={{ color: "var(--foreground)" }}>
+            Sitio web <span className="font-normal" style={{ color: "var(--muted)" }}>(opcional)</span>
+          </label>
+          <input
+            id="contact-website"
+            type="text"
+            placeholder="https://tuempresa.cl"
+            {...register("website")}
+            className="input"
+          />
+        </div>
+        <div>
+          <label className={labelClass} htmlFor="contact-budget" style={{ color: "var(--foreground)" }}>
+            Presupuesto <span className="font-normal" style={{ color: "var(--muted)" }}>(opcional)</span>
+          </label>
+          <select id="contact-budget" {...register("budget")} className="input">
+            <option value="">Selecciona un rango</option>
+            <option value="menos-500">Menos de $500.000</option>
+            <option value="500-1500">$500.000 a $1.500.000</option>
+            <option value="1500-5000">$1.500.000 a $5.000.000</option>
+            <option value="mas-5000">Más de $5.000.000</option>
+            <option value="no-se">Aún no lo sé</option>
+          </select>
+        </div>
       </div>
 
       <div>
