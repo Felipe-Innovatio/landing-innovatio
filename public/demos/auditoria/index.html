@@ -1,89 +1,105 @@
 <!doctype html>
 <html lang="es">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auditoría de example.com · demo | Innovatio-IT</title>
-  <meta name="description" content="Auditoría pasiva real de example.com: 10 hallazgos, ninguno crítico.">
-  <link rel="canonical" href="https://www.innovatio-it.com/demos/auditoria">
-  <meta name="robots" content="noindex, follow">
-  <style>
-@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/bricolage-latin.woff2") format("woff2")}
-@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/hanken-latin.woff2") format("woff2")}
-:root{--bg:#0d0f10;--panel:#15191a;--panel2:#1b2123;--ink:#f4f7f2;--muted:#9da8a3;--line:#2a3334;--lime:#c9f36a;--amber:#ffb454;--red:#ff6b5e;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--font:"Hanken Grotesk",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;background-image:linear-gradient(rgba(255,255,255,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.03) 1px,transparent 1px);background-size:64px 64px}
-a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
-.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.top{display:flex;align-items:center;justify-content:space-between;padding:22px 0;border-bottom:1px solid var(--line)}
-.brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.04em}.brand span{color:var(--lime)}
-.back{font-size:13px;color:var(--muted)}.back:hover{color:var(--ink);text-decoration:none}
-.hero{display:grid;grid-template-columns:1.3fr .7fr;gap:40px;align-items:end;padding:64px 0 40px;border-bottom:1px solid var(--line)}
-.eyebrow{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--lime);margin:0 0 16px}
-h1{font-family:var(--display);font-size:clamp(3rem,6.8vw,6.6rem);line-height:.88;letter-spacing:-.06em;margin:0;font-weight:700;max-width:11ch}
-h1 em{font-style:normal;color:var(--lime)}
-.lead{color:#c7d0cb;font-size:18px;max-width:54ch;margin:22px 0 0}
-.gauge{display:flex;align-items:center;gap:22px;background:var(--panel);border:1px solid var(--line);padding:22px;position:relative;overflow:hidden}
-.gauge::after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 90% 10%,rgba(201,243,106,.12),transparent 50%);pointer-events:none}
-.ring{width:142px;height:142px;flex:0 0 142px;border-radius:50%;background:conic-gradient(var(--lime) calc(var(--pct)*1%),#263031 0);display:grid;place-items:center;position:relative}
-.ring::before{content:"";position:absolute;inset:11px;border-radius:50%;background:var(--panel)}
-.ring b{position:relative;font-family:var(--display);font-size:2.5rem;line-height:1;letter-spacing:-.06em}
-.ring small{position:relative;display:block;font-family:var(--mono);font-size:10px;color:var(--muted);text-align:center;letter-spacing:.06em}
-.gauge-copy .k{font-family:var(--mono);font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.1em;margin:0 0 8px}
-.gauge-copy strong{display:block;font-family:var(--display);font-size:1.35rem;line-height:1.05;letter-spacing:-.03em}
-.gauge-copy p{color:var(--muted);font-size:12.5px;margin:8px 0 0}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0}
-.stat{background:var(--panel);padding:18px 20px}.stat b{font-family:var(--display);font-size:2.1rem;line-height:1;display:block;letter-spacing:-.05em}.stat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;margin-top:8px}
-.bar{display:flex;height:10px;background:#263031;margin:0 0 42px;overflow:hidden}.bar i{display:block;height:100%}.bar .m{background:var(--amber);width:30%}.bar .l{background:#70807a;width:70%}
-.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;border-bottom:1px solid var(--line);padding-bottom:14px;margin-bottom:18px}
-h2{font-family:var(--display);font-size:clamp(1.6rem,2.6vw,2.2rem);letter-spacing:-.04em;line-height:1;margin:0}
-.section-head span{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
-.filters{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 22px}
-.filters button{border:1px solid var(--line);background:transparent;color:var(--muted);padding:7px 13px;border-radius:999px;cursor:pointer;font:inherit;font-size:12px}
-.filters button:hover,.filters button.on{background:var(--lime);border-color:var(--lime);color:#111}
-.finding{display:grid;grid-template-columns:84px 1fr 1.1fr;gap:22px;padding:20px 0;border-top:1px solid var(--line);align-items:start}
-.finding:first-child{border-top:0}.sev{display:inline-flex;align-items:center;gap:7px;font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);padding-top:3px}
-.sev::before{content:"";width:8px;height:8px;border-radius:50%;background:#70807a}.sev.medio::before{background:var(--amber)}
-.finding h3{font-family:var(--display);font-size:1.2rem;letter-spacing:-.02em;line-height:1.1;margin:0 0 6px}
-.finding p{margin:0;color:#b7c1bc;font-size:13.5px}.finding .fix{color:var(--ink);font-size:13.5px;border-left:1px solid var(--line);padding-left:22px}
-.finding .fix small{display:block;color:var(--muted);font-family:var(--mono);font-size:10px;text-transform:uppercase;letter-spacing:.08em;margin-bottom:6px}
-.finding[hidden]{display:none}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:52px 0 0}.card{background:var(--panel);border:1px solid var(--line);padding:24px}.card h3{font-family:var(--display);font-size:1.2rem;margin:0 0 10px;letter-spacing:-.02em}.card p,.card li{color:#b7c1bc;font-size:13.5px}.card ul{margin:0;padding-left:19px}.card li{margin-bottom:7px}
-.note{border-left:2px solid var(--lime);padding:14px 18px;background:rgba(201,243,106,.06);color:#d8e1dc;font-size:13px;margin:22px 0}
-.foot{max-width:1180px;margin:0 auto;padding:30px 28px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:12px}.foot a{color:var(--ink);border-bottom:1px solid var(--lime)}
-@media(max-width:820px){.hero{grid-template-columns:1fr;gap:28px;padding-top:42px}.stats{grid-template-columns:repeat(2,1fr)}.finding{grid-template-columns:1fr;gap:10px}.finding .fix{border-left:0;border-top:1px solid var(--line);padding:12px 0 0}.two{grid-template-columns:1fr}h1{font-size:clamp(2.8rem,15vw,5rem)}.gauge{max-width:390px}}
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Auditoría de superficie web · example.com | Innovatio-IT</title>
+<meta name="description" content="Auditoría pasiva de example.com: 10 hallazgos, 3 de prioridad media y 7 de prioridad baja.">
+<link rel="canonical" href="https://www.innovatio-it.com/demos/auditoria">
+<meta name="robots" content="noindex, follow">
+<style>
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:#d9d8d3;color:#111;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
+a{color:#111}
+.page{width:min(960px,calc(100% - 32px));margin:32px auto;background:#fff;border:1px solid #b5b3ab;padding:58px 64px 42px}
+.masthead{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #111;padding-bottom:10px;font-size:11px;letter-spacing:.06em;text-transform:uppercase}
+.masthead strong{font-weight:700}
+h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.6rem,5.6vw,4.4rem);line-height:1;letter-spacing:-.03em;margin:34px 0 10px;max-width:15ch}
+.sub{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.1rem,2vw,1.45rem);color:#35332f;margin:0 0 26px}
+.lead{font-size:17px;line-height:1.55;max-width:72ch;margin:0 0 26px}
+.meta{width:100%;border-collapse:collapse;margin:26px 0 34px;font-size:13px}
+.meta td,.meta th{border-top:1px solid #c9c6bd;padding:9px 10px 9px 0;text-align:left;vertical-align:top}
+.meta th{width:26%;color:#666;font-weight:400}
+.meta tr:last-child td,.meta tr:last-child th{border-bottom:1px solid #c9c6bd}
+h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.8rem;line-height:1.05;letter-spacing:-.02em;margin:40px 0 12px;border-bottom:1px solid #111;padding-bottom:8px}
+p{margin:0 0 14px;max-width:76ch}
+pre{margin:14px 0 24px;background:#f3f2ed;border-left:3px solid #111;padding:16px 18px;font-family:Consolas,"Liberation Mono",monospace;font-size:12px;line-height:1.45;overflow-x:auto;white-space:pre-wrap}
+.tablewrap{overflow-x:auto;margin:18px 0 24px}
+table.findings{width:100%;border-collapse:collapse;font-size:12.5px;line-height:1.4;min-width:720px}
+table.findings thead th{font-size:10px;letter-spacing:.06em;text-transform:uppercase;text-align:left;color:#555;border-bottom:2px solid #111;padding:7px 8px 7px 0;font-weight:700}
+table.findings td{border-bottom:1px solid #d4d1c8;padding:10px 8px 10px 0;vertical-align:top}
+table.findings td:first-child{width:26px;color:#777;font-family:Consolas,monospace}
+table.findings td.sev{width:72px;font-size:10px;letter-spacing:.04em;text-transform:uppercase;font-weight:700}
+table.findings td.sev.media{color:#a8271c}
+table.findings td.sev.baja{color:#5c5a54}
+table.findings code{font-family:Consolas,"Liberation Mono",monospace;font-size:11.5px;background:#f1f0eb;padding:1px 3px}
+.note{border-left:3px solid #111;padding:12px 16px;margin:24px 0;background:#f7f6f1;font-size:13.5px}
+ol{margin:0 0 18px;padding-left:22px;max-width:76ch}li{margin-bottom:7px}
+.foot{margin-top:44px;border-top:1px solid #111;padding-top:10px;display:flex;justify-content:space-between;gap:16px;font-size:11px;color:#666}
+@media(max-width:640px){.page{padding:32px 22px 28px;margin:16px auto}.masthead{font-size:10px}h1{font-size:2.6rem}.lead{font-size:15.5px}pre{font-size:11px}}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header class="top"><a class="brand" href="https://www.innovatio-it.com/">Innovatio<span>-IT</span></a><a class="back" href="https://www.innovatio-it.com/demos/">← Volver a demos</a></header>
-  <section class="hero">
-    <div><p class="eyebrow">example.com · auditoría pasiva · 01-01-2027</p><h1>10 hallazgos. <em>Ninguno crítico.</em></h1><p class="lead">Una petición GET a la portada. Sin login, sin escaneo agresivo. Lo que falta es perímetro de cabeceras y metadatos básicos.</p></div>
-    <div class="gauge"><div class="ring" style="--pct:65"><div><b>65</b><small>ÍNDICE</small></div></div><div class="gauge-copy"><p class="k">Lectura</p><strong>Funciona, pero está desnudo.</strong><p>3 hallazgos medios y 7 bajos. Cero altos.</p></div></div>
-  </section>
-  <section class="stats"><div class="stat"><b>10</b><span>hallazgos</span></div><div class="stat"><b>3</b><span>medios</span></div><div class="stat"><b>7</b><span>bajos</span></div><div class="stat"><b>200</b><span>HTTP · HTTPS</span></div></section>
-  <div class="bar" aria-label="3 medios y 7 bajos"><i class="m"></i><i class="l"></i></div>
-  <section>
-    <div class="section-head"><h2>Hallazgos</h2><span>10 de 10 · ordenados por severidad</span></div>
-    <div class="filters" role="group" aria-label="Filtrar hallazgos"><button class="on" data-filter="all">Todos</button><button data-filter="medio">Medios</button><button data-filter="bajo">Bajos</button></div>
-    <div id="list">
-      <article class="finding" data-sev="medio"><div class="sev medio">Medio</div><div><h3>HSTS ausente</h3><p>No se encontró <code>Strict-Transport-Security</code>. La primera visita puede hacerse por HTTP antes de redirigir.</p></div><div class="fix"><small>Qué hacer</small>Enviar <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code> tras confirmar HTTPS.</div></article>
-      <article class="finding" data-sev="medio"><div class="sev medio">Medio</div><div><h3>CSP ausente</h3><p>Falta <code>content-security-policy</code>. Si entra un script de terceros, el navegador lo ejecuta igual.</p></div><div class="fix"><small>Qué hacer</small>Definir una CSP con los orígenes necesarios. Empezar en <code>Report-Only</code>.</div></article>
-      <article class="finding" data-sev="medio"><div class="sev medio">Medio</div><div><h3>Clickjacking sin protección</h3><p>No hay <code>X-Frame-Options</code> ni <code>frame-ancestors</code>. El sitio puede incrustarse en otro dominio.</p></div><div class="fix"><small>Qué hacer</small>Enviar <code>X-Frame-Options: DENY</code> o <code>frame-ancestors 'self'</code>.</div></article>
-      <article class="finding" data-sev="bajo"><div class="sev">Bajo</div><div><h3>X-Content-Type-Options ausente</h3><p>Falta <code>x-content-type-options</code>; el navegador puede adivinar el tipo de contenido.</p></div><div class="fix"><small>Qué hacer</small>Enviar <code>X-Content-Type-Options: nosniff</code>.</div></article>
-      <article class="finding" data-sev="bajo"><div class="sev">Bajo</div><div><h3>Referrer-Policy ausente</h3><p>Falta <code>referrer-policy</code>. La URL de origen puede filtrarse a terceros.</p></div><div class="fix"><small>Qué hacer</small>Enviar <code>Referrer-Policy: strict-origin-when-cross-origin</code>.</div></article>
-      <article class="finding" data-sev="bajo"><div class="sev">Bajo</div><div><h3>Permissions-Policy ausente</h3><p>No se restringen cámara, micrófono, ubicación y otras capacidades.</p></div><div class="fix"><small>Qué hacer</small>Deshabilitar las capacidades que el sitio no usa.</div></article>
-      <article class="finding" data-sev="bajo"><div class="sev">Bajo</div><div><h3>Falta meta descripción</h3><p>No hay <code>meta name="description"</code>. La búsqueda muestra un fragmento arbitrario.</p></div><div class="fix"><small>Qué hacer</small>Agregar una descripción de 120–160 caracteres.</div></article>
-      <article class="finding" data-sev="bajo"><div class="sev">Bajo</div><div><h3>Falta meta viewport</h3><p>No está la etiqueta <code>viewport</code>; la página puede verse mal en teléfono.</p></div><div class="fix"><small>Qué hacer</small>Agregar <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</div></article>
-      <article class="finding" data-sev="bajo"><div class="sev">Bajo</div><div><h3>Falta atributo lang</h3><p>El elemento <code>&lt;html&gt;</code> no declara idioma. Afecta accesibilidad y lectores de pantalla.</p></div><div class="fix"><small>Qué hacer</small>Agregar <code>lang="es-CL"</code> o el idioma que corresponda.</div></article>
-      <article class="finding" data-sev="bajo"><div class="sev">Bajo</div><div><h3>Sin enlace a privacidad</h3><p>No hay enlace visible en la portada. Si se piden datos, hay que informar finalidad y derechos.</p></div><div class="fix"><small>Qué hacer</small>Publicar la política y enlazarla desde el pie y cada formulario.</div></article>
-    </div>
-  </section>
-  <div class="note"><strong>Ejemplo real.</strong> Datos de una petición pública a example.com el 1 de enero de 2027. No hay cliente ni datos privados.</div>
-  <div class="two"><div class="card"><h3>Qué incluye</h3><ul><li>Revisión pasiva de portada y páginas enlazadas.</li><li>Evidencia reproducible por hallazgo.</li><li>Orden de corrección y revisión de cierre.</li></ul></div><div class="card"><h3>Qué no incluye</h3><ul><li>Pruebas intrusivas ni explotación.</li><li>Código privado o infraestructura interna.</li><li>Asesoría legal.</li></ul></div></div>
-</div>
-<footer class="foot"><span>Innovatio-IT · Santiago, Chile</span><span><a href="https://www.innovatio-it.com/contacto">¿Quieres una auditoría de tu sitio?</a></span></footer>
-<script>
-const btns=document.querySelectorAll('[data-filter]');const rows=document.querySelectorAll('.finding');btns.forEach(b=>b.addEventListener('click',()=>{btns.forEach(x=>x.classList.remove('on'));b.classList.add('on');const f=b.dataset.filter;rows.forEach(r=>{r.hidden=f!=='all'&&r.dataset.sev!==f})}));
-</script>
+<article class="page">
+  <header class="masthead"><strong>Innovatio-IT</strong><span>Auditoría técnica · 1 de enero de 2027</span></header>
+  <h1>Auditoría de superficie web</h1>
+  <p class="sub">example.com</p>
+  <p class="lead">Se hizo una revisión pasiva de la portada pública el 1 de enero de 2027. Se envió una solicitud GET, se guardaron las cabeceras y se leyó el HTML sin autenticación, sin fuzzing y sin pruebas de intrusión. El sitio respondió 200 por HTTPS. Se encontraron 10 hallazgos: 3 de prioridad media y 7 de prioridad baja. No hay hallazgos críticos.</p>
+  <table class="meta">
+    <tr><th>Dominio revisado</th><td>https://example.com/</td></tr>
+    <tr><th>Respuesta</th><td>HTTP 200 · HTTPS · 577 bytes · 468 ms</td></tr>
+    <tr><th>Fecha</th><td>1 de enero de 2027, 15:08 (hora de Chile)</td></tr>
+    <tr><th>Alcance</th><td>Portada y metadatos. No se revisó login, formularios ni infraestructura.</td></tr>
+  </table>
+
+  <h2>Cabeceras observadas</h2>
+  <pre>HTTP/2 200
+date: Fri, 01 Jan 2027 18:06:21 GMT
+content-type: text/html; charset=utf-8
+server: cloudflare
+last-modified: Wed, 30 Dec 2026 18:21:43 GMT
+allow: GET, HEAD
+accept-ranges: bytes
+age: 7384
+cf-cache-status: HIT
+cf-ray: a73375154fa91e86-EZE
+alt-svc: h3=":443"; ma=86400</pre>
+  <p>No aparecen <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code> ni <code>Permissions-Policy</code>.</p>
+
+  <h2>Hallazgos</h2>
+  <div class="tablewrap">
+  <table class="findings">
+    <thead><tr><th>#</th><th>Prioridad</th><th>Hallazgo</th><th>Evidencia</th><th>Corrección sugerida</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td class="sev media">Media</td><td>HSTS ausente</td><td>No se encontró <code>Strict-Transport-Security</code>.</td><td>Enviar <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code> después de confirmar que todos los subdominios usan HTTPS.</td></tr>
+      <tr><td>2</td><td class="sev media">Media</td><td>CSP ausente</td><td>No se encontró <code>Content-Security-Policy</code>.</td><td>Definir una política con los orígenes necesarios y desplegarla primero en <code>Content-Security-Policy-Report-Only</code>.</td></tr>
+      <tr><td>3</td><td class="sev media">Media</td><td>Clickjacking sin control</td><td>Faltan <code>X-Frame-Options</code> y <code>frame-ancestors</code>.</td><td>Enviar <code>X-Frame-Options: DENY</code> o incluir <code>frame-ancestors 'self'</code> en la CSP.</td></tr>
+      <tr><td>4</td><td class="sev baja">Baja</td><td>X-Content-Type-Options ausente</td><td>No está <code>X-Content-Type-Options</code>.</td><td>Enviar <code>X-Content-Type-Options: nosniff</code>.</td></tr>
+      <tr><td>5</td><td class="sev baja">Baja</td><td>Referrer-Policy ausente</td><td>No está <code>Referrer-Policy</code>.</td><td>Enviar <code>Referrer-Policy: strict-origin-when-cross-origin</code>.</td></tr>
+      <tr><td>6</td><td class="sev baja">Baja</td><td>Permissions-Policy ausente</td><td>No hay cabecera de permisos.</td><td>Deshabilitar cámara, micrófono, ubicación y geolocalización; habilitar solo lo que se use.</td></tr>
+      <tr><td>7</td><td class="sev baja">Baja</td><td>Meta descripción ausente</td><td>No hay <code>meta name="description"</code> en el HTML.</td><td>Agregar una descripción de 120 a 160 caracteres.</td></tr>
+      <tr><td>8</td><td class="sev baja">Baja</td><td>Meta viewport ausente</td><td>No hay <code>meta name="viewport"</code>.</td><td>Agregar <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</td></tr>
+      <tr><td>9</td><td class="sev baja">Baja</td><td>Idioma sin declarar</td><td>El elemento <code>&lt;html&gt;</code> no tiene atributo <code>lang</code>.</td><td>Agregar <code>lang="es-CL"</code> o el idioma correspondiente.</td></tr>
+      <tr><td>10</td><td class="sev baja">Baja</td><td>Sin enlace a privacidad</td><td>No se encontró un enlace visible a política de privacidad en la portada.</td><td>Publicar la política y enlazarla desde el pie de página y desde cada formulario que recolecte datos.</td></tr>
+    </tbody>
+  </table>
+  </div>
+
+  <h2>Orden de trabajo</h2>
+  <ol>
+    <li>Agregar HSTS, CSP en modo reporte y protección contra clickjacking. Son las tres correcciones de prioridad media.</li>
+    <li>Agregar las tres cabeceras de higiene y el <code>nosniff</code>.</li>
+    <li>Corregir descripción, viewport e idioma.</li>
+    <li>Publicar y enlazar la política de privacidad.</li>
+  </ol>
+  <p>Con esos cambios, una segunda revisión debería cerrar los 10 hallazgos. La revisión de cierre se hace con la misma petición y se compara contra esta línea base.</p>
+
+  <h2>Límites</h2>
+  <p>Esta revisión no prueba vulnerabilidades, no inspecciona código privado y no evalúa autenticación, sesiones, pagos ni infraestructura. Los resultados describen lo que un navegador recibe desde internet en la fecha indicada.</p>
+
+  <div class="note"><strong>Ejemplo real.</strong> Datos públicos de example.com, capturados el 1 de enero de 2027. No corresponde a un cliente.</div>
+  <footer class="foot"><span>Innovatio-IT · Santiago, Chile</span><span>Página 1 de 1</span></footer>
+</article>
 </body>
 </html>
