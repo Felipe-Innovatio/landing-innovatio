@@ -31,8 +31,8 @@ export default function Hero() {
             <Link href="/contacto" className="pill">
               Cuéntanos tu proyecto
             </Link>
-            <Link href="/servicios" className="pill-ghost">
-              Ver servicios
+            <Link href="/informes/tiendas-tcg" className="pill-ghost">
+              Ver el informe
             </Link>
           </div>
         </ScrollReveal>
