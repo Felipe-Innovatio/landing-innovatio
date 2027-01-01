@@ -170,7 +170,7 @@ pre code{background:transparent;padding:0;color:inherit}
       <p>El riesgo principal es una cadena de dos fallas: el endpoint de reportes es vulnerable a inyección SQL y la API acepta tokens JWT sin firma. En conjunto, permiten leer y modificar información de clientes sin una cuenta válida de alto privilegio. En el entorno de prueba se leyeron 12.480 registros sintéticos; no había datos de tarjetas.</p>
       <p>El perímetro tiene controles sólidos: Cloudflare, TLS 1.2/1.3 y segmentación de la red interna. TLS 1.1 sigue habilitado y se reporta como hallazgo medio. La brecha está en la capa de aplicación y en la operación: autorización, validación de entrada, gestión de secretos, observabilidad y límites de carga.</p>
       <div class="callout warn"><strong>Prioridad inmediata.</strong> Corregir la inyección SQL y el bypass de JWT antes de cualquier otra tarea. Ambas rutas son alcanzables desde Internet y no requieren interacción de un usuario.</div>
-      <p class="small">El índice de madurez pondera criticidad, exposición y controles existentes. No corresponde a una certificación ni a un estándar regulatorio.</p>
+      <p class="small">El índice parte de 100 y descuenta 20 por los dos críticos, 15 por los cinco altos, 8 por los seis medios y 3 por los tres bajos; queda 54/100. No corresponde a una certificación ni a un estándar regulatorio.</p>
       <p><strong>Detección.</strong> La cadena de ataque no generó alertas. El panel de auditoría registra inicios de sesión, pero no accesos a registros ni cambios de configuración; ese vacío se incluye en el plan de remediación.</p>
     </section>
 
@@ -200,17 +200,17 @@ pre code{background:transparent;padding:0;color:inherit}
 
     <section id="superficie">
       <div class="sec-head"><span class="sec-num">3</span><h2>Superficie de exposición</h2></div>
-      <p>El reconocimiento pasivo identificó 47 subdominios en certificados de transparencia. Seis conforman la superficie identificada; cuatro están en el alcance autorizado. Un activo heredado y un panel de staging siguen publicados sin dueño visible en el inventario.</p>
+      <p>El reconocimiento pasivo identificó 47 subdominios en certificados de transparencia. Seis conforman la superficie identificada; cuatro están en el alcance autorizado. El panel de staging y el activo heredado no tienen dueño asignado en el inventario activo.</p>
       <div class="tablewrap">
       <table>
-        <thead><tr><th>Activo</th><th>Dirección</th><th>Tecnología</th><th>Observación</th></tr></thead>
+        <thead><tr><th>Activo</th><th>Dirección</th><th>Tecnología</th><th>Dueño</th><th>Alcance</th><th>Observación</th></tr></thead>
         <tbody>
-          <tr><td>app.example.com</td><td>203.0.113.10</td><td>Next.js 15, Cloudflare</td><td>Aplicación principal; CSP ausente</td></tr>
-          <tr><td>api.example.com</td><td>203.0.113.11</td><td>Nginx 1.24, Node 20</td><td>API pública; JWT sin revocación</td></tr>
-          <tr><td>admin.example.com</td><td>203.0.113.12</td><td>Panel de staging</td><td>Sin MFA; visible desde Internet</td></tr>
-          <tr><td>sso.example.com</td><td>203.0.113.13</td><td>Keycloak 24</td><td>MFA disponible; no obligatorio</td></tr>
-          <tr><td>cdn.example.com</td><td>198.51.100.20</td><td>Cloudflare</td><td>Cache de estáticos; sin hallazgos</td></tr>
-          <tr><td>legacy.example.com</td><td>198.51.100.21</td><td>Apache 2.4</td><td>Sin mantenimiento; certificado vence en 18 días</td></tr>
+          <tr><td>app.example.com</td><td>203.0.113.10</td><td>Next.js 15, Cloudflare</td><td>Plataforma</td><td>Sí</td><td>Aplicación principal; CSP ausente</td></tr>
+          <tr><td>api.example.com</td><td>203.0.113.11</td><td>Nginx 1.24, Node 20</td><td>Plataforma</td><td>Sí</td><td>API pública; JWT sin revocación</td></tr>
+          <tr><td>admin.example.com</td><td>203.0.113.12</td><td>Panel de staging</td><td>Sin dueño</td><td>Sí</td><td>Sin MFA; visible desde Internet</td></tr>
+          <tr><td>sso.example.com</td><td>203.0.113.13</td><td>Keycloak 24</td><td>Identidad</td><td>Sí</td><td>MFA disponible; no obligatorio</td></tr>
+          <tr><td>cdn.example.com</td><td>198.51.100.20</td><td>Cloudflare</td><td>Infraestructura</td><td>No</td><td>Cache de estáticos; sin hallazgos</td></tr>
+          <tr><td>legacy.example.com</td><td>198.51.100.21</td><td>Apache 2.4</td><td>Sin dueño</td><td>No</td><td>Sin mantenimiento; certificado vence el 16 de enero</td></tr>
         </tbody>
       </table>
       </div>
