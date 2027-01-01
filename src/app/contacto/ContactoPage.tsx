@@ -22,7 +22,7 @@ export default function ContactoPage() {
               </p>
               <div className="mt-8 flex flex-col gap-3">
                 <a
-                  href="https://wa.me/56956379853?text=Hola%2C%20vi%20su%20pagina%20y%20me%20gustaria%20consultar%20sobre%20sus%20servicios."
+                  href="https://wa.me/56956379853?text=Hola%2C%20encontr%C3%A9%20la%20web%20de%20Innovatio-IT%20y%20quiero%20consultar%20por%20un%20proyecto."
                   target="_blank"
                   rel="noopener noreferrer"
                   className="link-slide self-start text-[16px] font-semibold"

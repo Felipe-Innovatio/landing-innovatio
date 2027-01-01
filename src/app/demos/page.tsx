@@ -64,10 +64,10 @@ export default function DemosPage() {
               className="card card-hover p-7 flex flex-col min-h-[270px] group"
             >
               <div className="flex items-center justify-between gap-4">
-                <span className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--accent)]">
+                <span className="text-[13px] font-semibold text-[var(--accent)]">
                   {demo.tag}
                 </span>
-                <span className="font-mono text-[10px] text-[var(--muted)]">
+                <span className="text-[12px] text-[var(--muted)]">
                   {demo.meta}
                 </span>
               </div>
@@ -84,7 +84,7 @@ export default function DemosPage() {
 
         <div className="mt-12 border border-[var(--line)] bg-[var(--surface)] p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
           <div className="max-w-[65ch]">
-            <p className="font-mono text-[10px] uppercase tracking-[0.1em] text-[var(--accent)]">
+            <p className="text-[14px] font-semibold text-[var(--accent)]">
               Sobre estos ejemplos
             </p>
             <p className="mt-2 text-[14.5px] leading-relaxed text-[var(--muted)]">

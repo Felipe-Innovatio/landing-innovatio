@@ -10,7 +10,7 @@ export default function OgImage() {
     (
       <div
         style={{
-          background: "#F4F1EA",
+          background: "#F2F2F0",
           width: "100%",
           height: "100%",
           display: "flex",

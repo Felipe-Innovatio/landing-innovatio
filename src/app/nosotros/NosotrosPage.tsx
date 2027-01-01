@@ -27,7 +27,7 @@ export default function NosotrosPage() {
           >
             Un equipo pequeño
             <br />
-            de ingenieros senior.
+            de ingenieros.
           </h1>
         </ScrollReveal>
         <ScrollReveal delay={120}>

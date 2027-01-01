@@ -772,7 +772,7 @@ export const articles: Record<string, { title: string; description: string; date
 
 <p>Si tienes más de 10 personas y nadie tiene la seguridad como tarea principal; si manejas datos personales de clientes, pagos o información médica; si trabajas con clientes que exigen cumplir normas (ISO 27001, Ley 21.719); o si ya tuviste un incidente y no quedó claro qué pasó. Una auditoría revisa dependencias, accesos y configuraciones, y entrega un informe con prioridades.</p>
 
-<p>En <a href="/servicios/ciberseguridad">Innovatio-IT</a> hacemos ese tipo de revisión desde $450.000, con informe técnico, informe ejecutivo y plan de corrección. Si quieres saber en qué estado están tus sistemas, <a href="/contacto">escríbenos</a>.</p>
+<p>En <a href="/servicios/ciberseguridad">Innovatio-IT</a> hacemos ese tipo de revisión desde $300.000, con informe técnico, informe ejecutivo y plan de corrección. Si quieres saber en qué estado están tus sistemas, <a href="/contacto">escríbenos</a>.</p>
 
 <h2 id="fuentes">Fuentes</h2>
 <ul>

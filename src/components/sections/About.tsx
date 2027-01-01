@@ -16,7 +16,7 @@ export default function About() {
                 className="display font-bold leading-tight"
                 style={{ fontSize: "clamp(28px, 3.8vw, 48px)", color: "var(--foreground)" }}
               >
-                Un equipo pequeño de ingenieros senior.
+                Un equipo pequeño de ingenieros.
               </h2>
             </ScrollReveal>
             <ScrollReveal delay={120}>

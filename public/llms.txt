@@ -1,95 +1,103 @@
 # Innovatio-IT
 
-> Equipo de ingeniería en Santiago de Chile. Desarrollo de software, infraestructura, ciberseguridad e inteligencia artificial para empresas.
+> Equipo de ingeniería en Santiago de Chile. Desarrollo de software, infraestructura, ciberseguridad, datos e inteligencia artificial para empresas.
 
-Innovatio-IT es un equipo de ingeniería que trabaja de forma remota desde Santiago de Chile. Cada proyecto lo toma una persona del equipo: la misma que lo cotiza, lo construye y lo mantiene. Los precios de esta lista son de referencia, en pesos chilenos y sin IVA; el alcance y el precio final quedan por escrito en la propuesta.
+Innovatio-IT trabaja de forma remota desde Santiago. Cada proyecto lo toma una persona del equipo: la misma que lo cotiza, lo construye y lo mantiene. Los precios son de referencia, en pesos chilenos y sin IVA; el alcance y el precio final quedan por escrito en la propuesta.
 
 ## Servicios y precios referenciales
 
-Todos los precios están expresados en pesos chilenos (CLP) y no incluyen IVA.
+### Diagnóstico y consultoría
+- **Diagnóstico de sistema**: $500.000. Cinco días hábiles. Revisión de código, dependencias, accesos, infraestructura y costos; informe técnico, resumen ejecutivo, plan de 90 días y reunión.
+- **Consultoría técnica**: desde $150.000 la sesión de 2 horas; desde $500.000 el proyecto; desde $500.000/mes el retainer.
 
-### Diseño y Desarrollo Web / Software
-- **Starter** — Landing page: desde $690.000 CLP. Incluye diseño a medida, adaptación a móvil y escritorio, SEO técnico básico y formulario de contacto. Entrega en 2–3 semanas.
-- **Business** — Sitio corporativo completo: desde $1.800.000 CLP. Incluye múltiples páginas, CMS, blog, SEO avanzado, integraciones. Entrega en 4–6 semanas.
-- **Custom** — Aplicación web / Software a medida: a cotizar. Incluye autenticación, base de datos, API, panel de administración. MVP en 8–16 semanas.
-- Mantenimiento mensual: desde $150.000 CLP/mes.
-
-### Hosting e Infraestructura Cloud
-- **Básico**: desde $150.000 CLP/mes. Despliegue, dominio, SSL, monitoreo y respaldos semanales.
-- **Profesional**: desde $300.000 CLP/mes. AWS o Google Cloud administrado, CI/CD automatizado, respaldos diarios y alertas en tiempo real.
-- **Enterprise**: desde $700.000 CLP/mes. Arquitectura multi-región, recuperación ante desastres y disponibilidad objetivo de 99,9%.
-
-### Consultoría Tecnológica
-- **Sesión de diagnóstico**: desde $150.000 CLP. 2 horas con ingeniero senior, análisis de situación actual y recomendaciones escritas.
-- **Proyecto puntual**: desde $500.000 CLP. Auditoría técnica, definición de arquitectura, revisión de código e informe ejecutivo.
-- **Retainer mensual**: desde $500.000 CLP/mes. Acompañamiento continuo, reuniones periódicas, acceso directo a ingenieros.
-- Tarifa por hora: $80.000 – $120.000 CLP + IVA.
+### Desarrollo web y software
+- **Landing page**: desde $690.000 (precio de lista); apertura de enero de 2027: $490.000.
+- **Sitio corporativo**: desde $1.800.000 (precio de lista); apertura de enero de 2027: $1.200.000.
+- **Plataforma o app web a medida**: desde $8.000.000.
+- **PWA o portal**: desde $2.000.000.
+- **E-commerce Shopify/WooCommerce**: desde $400.000.
+- **Sincronización Mercado Libre ↔ Shopify**: desde $500.000 + $100.000/mes.
 
 ### Ciberseguridad
-- **Escaneo básico**: desde $450.000 CLP. Análisis de vulnerabilidades web, informe y recomendaciones. Entrega en 2–5 días hábiles.
-- **Pentest profesional**: desde $900.000 CLP. Prueba de penetración manual + automatizada (OWASP/MITRE), informes técnico y ejecutivo, plan de remediación. Entrega en 5–10 días hábiles.
-- **Enterprise / ISO 27001**: a cotizar. Auditoría completa de infraestructura, preparación para certificación, plan de respuesta a incidentes.
-- Retainer de seguridad mensual: desde $400.000 CLP/mes.
+- **Auditoría de seguridad web**: desde $300.000. Revisión pasiva y plan de corrección.
+- **Hardening**: desde $300.000.
+- **Pentest web con alcance**: desde $900.000.
+- **Monitoreo de seguridad y privacidad**: desde $99.000/mes.
+- **Preparación Ley 21.719**: desde $300.000.
 
-### Inteligencia Artificial
-- **Estrategia IA**: desde $300.000 CLP. Diagnóstico de procesos, plan de implementación e identificación de oportunidades.
-- **Implementación** — Agente IA / Chatbot / Automatización: desde $1.500.000 CLP. Integración con sistemas propios (RAG), panel de administración, infraestructura incluida.
-- **Enterprise** — Sistema IA a medida: a cotizar. Pipeline personalizado, integración ERP/CRM/APIs, mantenimiento continuo.
-- Operación mensual: desde $300.000 CLP/mes (infraestructura + mantenimiento).
+### Datos
+- **Scraping, dataset o API**: desde $300.000.
+- **Monitoreo de precios y stock**: desde $150.000/mes.
+- **Dashboard o BI**: desde $400.000.
+
+### Inteligencia artificial
+- **Estrategia de IA**: desde $300.000.
+- **Automatización de procesos**: desde $500.000.
+- **Chatbot o RAG sobre documentos**: desde $1.500.000.
+- **Agente de WhatsApp**: desde $1.500.000 + $300.000/mes.
+- **IA local / on-premise**: desde $1.500.000.
+- **OCR y extracción de documentos**: desde $500.000.
+- **Capacitación IA local**: desde $250.000.
+
+### SEO y contenido
+- **Auditoría SEO técnica**: desde $150.000.
+- **Implementación SEO**: desde $200.000.
+- **Acompañamiento SEO**: desde $119.000/mes.
+- **Fotos de producto con IA**: $39.000 pack de 5; $79.000 pack de 10.
+- **Video corto de producto**: desde $150.000.
+
+### Infraestructura y mantención
+- **Hosting administrado**: desde $150.000/mes.
+- **Mantención web**: desde $60.000/mes.
+- **Migración y DevOps**: desde $500.000.
+- **Integración de pagos**: desde $300.000.
 
 ## Tecnologías principales
 
-React, Next.js, TypeScript, Node.js, Python, AWS, GCP, Docker, Kubernetes, PostgreSQL, MongoDB, Redis, Terraform, GraphQL, TailwindCSS, Supabase, LangChain, OpenAI API.
+React, Next.js, TypeScript, Node.js, Python, AWS, Google Cloud, Docker, Kubernetes, PostgreSQL, Playwright, n8n, OpenAI, Anthropic, Qwen, Ollama.
 
 ## Diferenciadores
 
-- Cada proyecto lo toma una persona del equipo, la misma que lo cotiza, lo construye y lo mantiene después
-- El código y el repositorio quedan a nombre del cliente
-- Usamos modelos de lenguaje para escribir código y documentar; cada entrega la revisa otra persona antes de llegar a producción
-- Precios de referencia públicos, con el alcance por escrito antes de empezar
-- Sin intermediarios entre el cliente y el equipo técnico
+- Cada proyecto lo toma una persona del equipo, la misma que lo cotiza, lo construye y lo mantiene.
+- El código y el repositorio quedan a nombre del cliente.
+- Usamos modelos de lenguaje para escribir código y documentar; cada entrega la revisa otra persona antes de llegar a producción.
+- Precios de referencia públicos, con el alcance por escrito antes de empezar.
+- Sin intermediarios entre el cliente y el equipo técnico.
 
 ## Contacto
 
 - Sitio web: [innovatio-it.com](https://www.innovatio-it.com)
 - [Servicios](https://www.innovatio-it.com/servicios)
 - [Precios](https://www.innovatio-it.com/precios)
+- [Demos](https://www.innovatio-it.com/demos)
 - [Nosotros](https://www.innovatio-it.com/nosotros)
 - [Blog](https://www.innovatio-it.com/blog)
 - [Contacto](https://www.innovatio-it.com/contacto)
 - Email: contacto@innovatio-it.com
 - WhatsApp: +56 9 5637 9853
 - Ubicación: Santiago, Región Metropolitana, Chile (equipo remoto)
-- GitHub: https://github.com/Felipe-Innovatio
 
 ## Preguntas frecuentes
 
 **¿Con qué tipo de empresas trabajan?**
-Con pymes y empresas de servicios, comercio e industria. También con startups en etapa temprana.
+Con pymes y empresas de servicios, comercio e industria; también con startups en etapa temprana.
 
 **¿Cómo integran la IA en sus proyectos?**
 En el desarrollo, para escribir código, documentar y revisar. En lo que entregan al cliente, solo cuando el proceso lo justifica. Cada entrega pasa por revisión de una persona antes de llegar a producción.
 
 **¿Trabajan con clientes fuera de Chile?**
-Sí. Al trabajar de forma remota pueden atender clientes en cualquier país de habla hispana y también en inglés.
+Sí. Trabajan de forma remota, con reuniones en español y documentación en inglés.
 
 **¿Cuánto demora un proyecto típico?**
-Una landing page puede estar lista en 2–3 semanas. Un sitio corporativo en 4–6 semanas. Una aplicación web o MVP en 8–16 semanas. Proyectos más complejos se planifican en etapas.
+Una landing page, 2 a 3 semanas; un sitio corporativo, 4 a 6; una aplicación web o MVP, 8 a 16. El plazo queda en la propuesta.
 
-**¿Por qué no contratar una agencia más barata?**
-En Chile hay agencias que hacen webs desde $100.000–$400.000 CLP usando plantillas WordPress en pocos días. Innovatio-IT desarrolla con código propio, entrega el repositorio al cliente y publica sus precios de referencia en el sitio.
-
-**¿Cómo puedo contratar sus servicios?**
-A través del formulario en https://www.innovatio-it.com/#contacto o escribiendo directamente a contacto@innovatio-it.com.
-
-## Artículos recientes
-
-- [Pagar menos para correr IA local: guía de hardware en 2026](https://www.innovatio-it.com/blog/pagar-menos-correr-local-guia-2026)
-- [RTX 3090 para IA local: mediciones reales en una máquina de 24 GB](https://www.innovatio-it.com/blog/rtx-3090-ia-local-mediciones-reales)
+**¿Cómo cobran?**
+Precios en pesos chilenos, + IVA. 50% al inicio y 50% contra entrega. El alcance y el precio quedan por escrito antes de empezar.
 
 ## Información legal
 
 Política de privacidad: https://www.innovatio-it.com/privacidad
-Los datos personales recopilados se tratan conforme a la Ley N° 19.628 y Ley N° 21.719 de Chile.
 
-*Última actualización: diciembre 2026*
+Los datos personales se tratan conforme a la Ley N° 19.628. La Ley N° 21.719 de Protección de Datos Personales regirá desde el 15 de octubre de 2027, fecha fijada por la Ley N° 21.855 (publicada el 23 de noviembre de 2026).
+
+*Última actualización: enero de 2027*

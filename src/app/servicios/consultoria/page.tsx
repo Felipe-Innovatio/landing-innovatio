@@ -32,7 +32,7 @@ export default function ConsultoriaPage() {
         timeLabel="Duración"
         timeValue="2 horas"
         ctaTitle="Agenda una sesión de diagnóstico."
-        ctaText="Dos horas con un ingeniero senior. Al terminar recibes las recomendaciones por escrito."
+        ctaText="Dos horas con una persona del equipo. Al terminar recibes las recomendaciones por escrito."
         ctaButton="Agendar sesión"
       />
       <script type="application/ld+json" dangerouslySetInnerHTML={{

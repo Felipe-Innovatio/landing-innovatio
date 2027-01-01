@@ -47,7 +47,7 @@ export default function Page() {
               "@type": "Service",
               position: 4,
               name: "Ciberseguridad",
-              description: "Pentesting, hardening de servidores, SIEM e ISO 27001.",
+              description: "Auditoría web, hardening, pentest con alcance y monitoreo mensual de seguridad.",
               provider: { "@type": "Organization", name: "Innovatio-IT" },
               areaServed: { "@type": "Country", name: "Chile" },
             },

@@ -27,7 +27,7 @@ export default function Header() {
     <header
       className="fixed top-0 left-0 right-0 z-50 transition-all duration-300"
       style={{
-        background: scrolled || open ? "rgba(244,241,234,0.92)" : "transparent",
+        background: scrolled || open ? "rgba(242,242,240,0.92)" : "transparent",
         backdropFilter: scrolled || open ? "blur(10px)" : "none",
         borderBottom: scrolled || open ? "1px solid var(--line)" : "1px solid transparent",
       }}

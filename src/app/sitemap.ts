@@ -1,7 +1,9 @@
 import type { MetadataRoute } from "next";
 import { blogArticles } from "@/content/blog-meta";
 
-const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.innovatio-it.com").replace(/\/$/, "");
+const baseUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.innovatio-it.com")
+  .replace(/^https?:\/\/(www\.)?innovatio-it\.com/i, "https://www.innovatio-it.com")
+  .replace(/\/$/, "");
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const now = new Date();
@@ -25,11 +27,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/contacto", changeFrequency: "monthly", priority: 0.8 },
     { path: "/blog", changeFrequency: "monthly", priority: 0.9 },
     { path: "/demos", changeFrequency: "monthly", priority: 0.7 },
-    { path: "/demos/auditoria", changeFrequency: "monthly", priority: 0.5 },
-    { path: "/demos/monitoreo", changeFrequency: "monthly", priority: 0.5 },
-    { path: "/demos/precios", changeFrequency: "monthly", priority: 0.5 },
-    { path: "/demos/diagnostico", changeFrequency: "monthly", priority: 0.5 },
-    { path: "/privacidad", changeFrequency: "monthly", priority: 0.5 },
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogArticles.map((a) => ({

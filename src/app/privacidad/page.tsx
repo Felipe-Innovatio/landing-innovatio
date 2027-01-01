@@ -22,7 +22,7 @@ const sections = [
   },
   {
     title: "4. Base legal del tratamiento",
-    content: `El tratamiento de sus datos se basa en el consentimiento explícito que usted otorga al marcar la casilla de aceptación antes de enviar el formulario de contacto, en conformidad con la Ley N° 19.628 sobre Protección de la Vida Privada. La Ley N° 21.719 de Protección de Datos Personales regirá desde el 15 de octubre de 2027.`,
+    content: `El tratamiento de sus datos se basa en el consentimiento explícito que usted otorga al marcar la casilla de aceptación antes de enviar el formulario de contacto, en conformidad con la Ley N° 19.628 sobre Protección de la Vida Privada. La Ley N° 21.719 de Protección de Datos Personales regirá desde el 15 de octubre de 2027, fecha fijada por la Ley N° 21.855 (publicada el 23 de noviembre de 2026).`,
   },
   {
     title: "5. Conservación de los datos",
@@ -42,7 +42,7 @@ const sections = [
   },
   {
     title: "9. Cookies y análisis",
-    content: `Este sitio utiliza Vercel Analytics para recopilar estadísticas de uso de forma anónima y agregada (páginas visitadas, tiempo de sesión, dispositivo). No utilizamos cookies de seguimiento publicitario ni compartimos estos datos con redes de publicidad.`,
+    content: `Este sitio utiliza Vercel Analytics para recopilar estadísticas de uso de forma anónima y agregada (páginas visitadas, tiempo de sesión, dispositivo). El formulario de contacto puede usar reCAPTCHA de Google para evitar abuso; se aplican las políticas de privacidad de Google. Si el sitio tiene Google Analytics activo, se usa para medir visitas de forma agregada. No utilizamos cookies de seguimiento publicitario ni compartimos estos datos con redes de publicidad.`,
   },
   {
     title: "10. Modificaciones a esta política",
@@ -61,7 +61,7 @@ export default function PrivacidadPage() {
           Política de privacidad
         </h1>
         <p className="text-[14px] mb-12" style={{ color: "var(--muted)" }}>
-          Última actualización: mayo de 2026
+          Última actualización: enero de 2027
         </p>
 
         <div className="flex flex-col gap-9">

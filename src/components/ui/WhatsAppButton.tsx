@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 
 const WHATSAPP_NUMBER = "56956379853";
 const WHATSAPP_MESSAGE = encodeURIComponent(
-  "Hola, vi su página y me gustaría consultar sobre sus servicios."
+  "Hola, encontré la web de Innovatio-IT y quiero consultar por un proyecto."
 );
 
 export default function WhatsAppButton() {

@@ -54,12 +54,14 @@ export default function Faq() {
                   </button>
 
                   <div
-                    className="overflow-hidden transition-all duration-300 ease-out"
-                    style={{ maxHeight: isOpen ? "240px" : "0px" }}
+                    className="grid transition-all duration-300 ease-out"
+                    style={{ gridTemplateRows: isOpen ? "1fr" : "0fr" }}
                   >
-                    <p className="px-6 pb-6 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
-                      {faq.answer}
-                    </p>
+                    <div className="overflow-hidden">
+                      <p className="px-6 pb-6 text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
+                        {faq.answer}
+                      </p>
+                    </div>
                   </div>
                 </div>
               </ScrollReveal>

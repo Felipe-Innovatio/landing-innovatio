@@ -18,7 +18,10 @@ const hanken = Hanken_Grotesk({
   weight: ["400", "500", "600", "700", "800"],
 });
 
-const siteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.innovatio-it.com";
+const rawSiteUrl = process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.innovatio-it.com";
+const siteUrl = rawSiteUrl
+  .replace(/^https?:\/\/(www\.)?innovatio-it\.com/i, "https://www.innovatio-it.com")
+  .replace(/\/$/, "");
 const description =
   "Innovatio-IT es un equipo de ingeniería en Santiago de Chile. Desarrollo de software, infraestructura, ciberseguridad e inteligencia artificial para empresas.";
 
@@ -27,7 +30,7 @@ const jsonLd = {
   "@type": "Organization",
   name: "Innovatio-IT",
   url: siteUrl,
-  logo: `${siteUrl}/og-image.png`,
+  logo: `${siteUrl}/opengraph-image`,
   description,
   email: "contacto@innovatio-it.com",
   telephone: "+56-9-5637-9853",
@@ -115,7 +118,7 @@ export default function RootLayout({
       className={`${bricolage.variable} ${hanken.variable} h-full antialiased`}
     >
       <head>
-        <meta name="theme-color" content="#F4F1EA" />
+        <meta name="theme-color" content="#F2F2F0" />
         <link rel="manifest" href="/manifest.json" />
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />

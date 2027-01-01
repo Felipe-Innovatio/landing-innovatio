@@ -163,7 +163,7 @@ const services: ServicePricing[] = [
         price: "desde $150.000",
         description: "Diagnóstico inicial",
         features: [
-          "2 horas con ingeniero senior",
+          "2 horas con una persona del equipo",
           "Análisis de situación actual",
           "Recomendaciones por escrito",
           "Plan preliminar",

@@ -2,8 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "Cita confirmada",
-  description: "Tu cita con Innovatio-IT ha sido confirmada.",
+  title: "Mensaje recibido",
+  description: "Recibimos tu mensaje. Te respondemos antes de 24 horas hábiles.",
   robots: { index: false, follow: false },
 };
 
@@ -24,11 +24,11 @@ export default function ConfirmacionPage() {
           className="display font-extrabold mb-5"
           style={{ fontSize: "clamp(36px, 5.5vw, 72px)", color: "var(--foreground)" }}
         >
-          ¡Cita confirmada!
+          Recibido.
         </h1>
         <p className="text-base md:text-lg leading-relaxed max-w-md mx-auto mb-3" style={{ color: "var(--muted)" }}>
-          Gracias por agendar con nosotros. Te contactaremos a la brevedad para
-          confirmar los detalles.
+          Recibimos tu mensaje. Te respondemos antes de 24 horas hábiles con los
+          próximos pasos o con la propuesta.
         </p>
         <p className="text-[14px] mb-10" style={{ color: "var(--muted)" }}>
           ¿Dudas?{" "}

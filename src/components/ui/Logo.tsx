@@ -9,7 +9,7 @@ interface LogoProps {
 
 export default function Logo({ size = "md", href = "/", inverted = false }: LogoProps) {
   const textSize = size === "sm" ? "text-[19px]" : size === "lg" ? "text-[26px]" : "text-[22px]";
-  const ink = inverted ? "#F4F1EA" : "var(--foreground)";
+  const ink = inverted ? "#F2F2F0" : "var(--foreground)";
 
   const content = (
     <span
