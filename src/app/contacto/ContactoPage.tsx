@@ -12,7 +12,7 @@ export default function ContactoPage() {
                 className="display font-extrabold"
                 style={{ fontSize: "clamp(42px, 6vw, 84px)", color: "var(--foreground)" }}
               >
-                Hablemos<span style={{ color: "var(--accent)" }}>.</span>
+                Hablemos.
               </h1>
             </ScrollReveal>
             <ScrollReveal delay={100}>

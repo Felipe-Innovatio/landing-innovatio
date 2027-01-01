@@ -12,7 +12,7 @@ const values = [
   },
   {
     title: "El código es del cliente",
-    desc: "Cada proyecto parte desde cero, sin plantillas. El repositorio queda a nombre del cliente desde el primer día, con su documentación.",
+    desc: "Cada proyecto se arma para tu caso, no sobre un tema comprado. El repositorio queda a nombre del cliente desde el primer día, con su documentación.",
   },
 ];
 
@@ -27,7 +27,7 @@ export default function NosotrosPage() {
           >
             Un equipo pequeño
             <br />
-            de ingenieros senior<span style={{ color: "var(--accent)" }}>.</span>
+            de ingenieros senior.
           </h1>
         </ScrollReveal>
         <ScrollReveal delay={120}>
@@ -40,14 +40,17 @@ export default function NosotrosPage() {
       </section>
 
       <section className="max-w-6xl mx-auto px-6 pb-20 md:pb-28">
-        <div className="grid md:grid-cols-3 gap-5">
+        <div style={{ borderTop: "1px solid var(--line)" }}>
           {values.map((v, i) => (
-            <ScrollReveal key={v.title} delay={i * 90}>
-              <div className="card card-hover p-7 h-full">
-                <h2 className="display text-xl font-bold mb-3" style={{ color: "var(--foreground)" }}>
+            <ScrollReveal key={v.title} delay={i * 80}>
+              <div
+                className="grid md:grid-cols-12 gap-3 md:gap-10 py-7 md:py-9"
+                style={{ borderBottom: "1px solid var(--line)" }}
+              >
+                <h2 className="display text-xl md:text-2xl font-bold md:col-span-4 text-balance" style={{ color: "var(--foreground)" }}>
                   {v.title}
                 </h2>
-                <p className="text-[15px] leading-relaxed" style={{ color: "var(--muted)" }}>
+                <p className="md:col-span-8 text-[15px] leading-relaxed max-w-[65ch]" style={{ color: "var(--muted)" }}>
                   {v.desc}
                 </p>
               </div>

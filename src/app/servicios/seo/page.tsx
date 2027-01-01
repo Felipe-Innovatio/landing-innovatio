@@ -17,7 +17,7 @@ export default function SeoPage() {
         area="SEO"
         title="SEO"
         titleAccent="técnico"
-        intro="Revisamos lo que impide que Google te muestre: rastreo, indexación, velocidad, canónicos, datos estructurados y contenido. Entregamos un plan priorizado por impacto, hecho por una persona y no por un PDF automático."
+        intro="Revisamos lo que impide que Google te muestre: rastreo, indexación, velocidad, canónicos, datos estructurados y contenido. Entregamos un plan priorizado por impacto, revisado por una persona."
         techLabel="Qué usamos"
         techs={["Search Console", "Screaming Frog", "Core Web Vitals", "JSON-LD", "Next.js", "WordPress"]}
         features={[
@@ -32,7 +32,7 @@ export default function SeoPage() {
         priceNote="+ IVA"
         timeLabel="Plazo"
         timeValue="5 a 10 días hábiles"
-        ctaTitle="Deja de perder búsquedas."
+        ctaTitle="Revisa qué te falta."
         ctaText="Cuéntanos tu dominio y qué vendes. Revisamos los datos públicos y te decimos qué falta antes de cobrar."
         ctaButton="Solicitar auditoría"
       />

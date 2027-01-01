@@ -22,7 +22,7 @@ const sections = [
   },
   {
     title: "4. Base legal del tratamiento",
-    content: `El tratamiento de sus datos se basa en el consentimiento explícito que usted otorga al marcar la casilla de aceptación antes de enviar el formulario de contacto, en conformidad con la Ley N° 19.628 sobre Protección de la Vida Privada y la Ley N° 21.719 de Protección de Datos Personales de Chile.`,
+    content: `El tratamiento de sus datos se basa en el consentimiento explícito que usted otorga al marcar la casilla de aceptación antes de enviar el formulario de contacto, en conformidad con la Ley N° 19.628 sobre Protección de la Vida Privada. La Ley N° 21.719 de Protección de Datos Personales regirá desde el 15 de octubre de 2027.`,
   },
   {
     title: "5. Conservación de los datos",

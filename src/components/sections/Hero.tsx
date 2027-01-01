@@ -4,31 +4,15 @@ import ScrollReveal from "@/components/ui/ScrollReveal";
 export default function Hero() {
   return (
     <section className="relative overflow-hidden">
-      {/* Asterisco decorativo */}
-      <div
-        className="absolute -right-16 top-24 md:right-10 md:top-28 pointer-events-none select-none"
-        aria-hidden="true"
-      >
-        <svg width="220" height="220" viewBox="0 0 100 100" fill="none">
-          <path
-            d="M50 6v88M12 28l76 44M12 72l76-44"
-            stroke="var(--accent)"
-            strokeWidth="11"
-            strokeLinecap="round"
-            opacity="0.14"
-          />
-        </svg>
-      </div>
-
       <div className="max-w-6xl mx-auto px-6 pt-36 md:pt-44 pb-20 md:pb-28 relative">
         <ScrollReveal>
           <h1
-            className="display font-extrabold"
-            style={{ fontSize: "clamp(46px, 7.5vw, 104px)", color: "var(--foreground)" }}
+            className="display font-extrabold text-balance"
+            style={{ fontSize: "clamp(38px, 5.8vw, 80px)", color: "var(--foreground)" }}
           >
-            Tu área de
-            <br />
-            tecnología<span style={{ color: "var(--accent)" }}>.</span>
+            Un ingeniero senior{" "}
+            <br className="hidden md:inline" />
+            a cargo de tu tecnología.
           </h1>
         </ScrollReveal>
 
@@ -37,21 +21,44 @@ export default function Hero() {
             className="mt-7 text-lg md:text-xl leading-relaxed max-w-xl"
             style={{ color: "var(--muted)" }}
           >
-            Desarrollo de software, infraestructura, seguridad e inteligencia
-            artificial. Por proyecto o por horas al mes, con alcance por escrito.
+            Desarrollo, servidores, seguridad e IA. La misma persona cotiza,
+            construye y responde. Propuesta en 24 horas.
           </p>
         </ScrollReveal>
 
         <ScrollReveal delay={220}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/contacto" className="pill">
-              Conversemos 20 minutos
+              Agendar 20 minutos
             </Link>
-            <Link href="/servicios" className="pill-ghost">
-              Cómo trabajamos
+            <Link href="/demos/auditoria" className="pill-ghost">
+              Ver un entregable
             </Link>
           </div>
         </ScrollReveal>
+
+        <div className="hidden xl:flex flex-col absolute right-0 bottom-16 w-[260px]">
+          <p className="text-[14px] font-semibold mb-3" style={{ color: "var(--foreground)" }}>
+            Entregables de ejemplo
+          </p>
+          <div className="flex flex-col gap-2 text-[14px]">
+            <Link href="/demos/auditoria" className="link-slide self-start" style={{ color: "var(--muted)" }}>
+              Auditoría web
+            </Link>
+            <Link href="/demos/monitoreo" className="link-slide self-start" style={{ color: "var(--muted)" }}>
+              Monitoreo mensual
+            </Link>
+            <Link href="/demos/precios" className="link-slide self-start" style={{ color: "var(--muted)" }}>
+              Monitoreo de precios
+            </Link>
+            <Link href="/demos/diagnostico" className="link-slide self-start" style={{ color: "var(--muted)" }}>
+              Diagnóstico de sistema
+            </Link>
+          </div>
+          <p className="mt-4 text-[12px]" style={{ color: "var(--muted)" }}>
+            Datos simulados.
+          </p>
+        </div>
       </div>
     </section>
   );

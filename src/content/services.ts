@@ -51,7 +51,7 @@ export const services: ServiceItem[] = [
   {
     title: "SEO técnico",
     description:
-      "Rastreo, indexación, Core Web Vitals, datos estructurados y plan de acción priorizado; no un PDF automático.",
+      "Rastreo, indexación, Core Web Vitals y datos estructurados. Plan de acción priorizado, revisado por una persona.",
     price: "desde $150.000",
     href: "/servicios/seo",
   },

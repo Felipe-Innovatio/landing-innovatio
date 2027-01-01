@@ -12,7 +12,7 @@ export default function ServiciosPage() {
             className="display font-extrabold"
             style={{ fontSize: "clamp(42px, 7vw, 96px)", color: "var(--foreground)" }}
           >
-            Servicios<span style={{ color: "var(--accent)" }}>.</span>
+            Servicios.
           </h1>
         </ScrollReveal>
         <ScrollReveal delay={100}>

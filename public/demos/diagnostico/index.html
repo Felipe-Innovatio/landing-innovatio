@@ -330,11 +330,12 @@ td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px;
   <main class="container">
     <section class="hero">
       <div>
-        <p class="kicker">Diagnóstico de sistema · SaaS de facturación</p>
         <h1>Punto Factura</h1>
-        <p class="lead">El producto creció más rápido que la operación. El riesgo no es la arquitectura: es un job de reintentos que puede duplicar facturas y un respaldo que nunca se restauró.</p>
+        <p class="lead">El producto creció más rápido que la operación. La arquitectura aguanta. El riesgo está en un job de reintentos que puede duplicar facturas y en un respaldo que nunca se restauró.</p>
       </div>
       <dl class="hero-meta">
+        <dt>Tipo</dt>
+        <dd>Diagnóstico de sistema</dd>
         <dt>Cliente</dt>
         <dd>Punto Factura <span class="small">(ficticio)</span></dd>
         <dt>Contexto</dt>
@@ -358,13 +359,13 @@ td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px;
         <h2>Resumen ejecutivo</h2>
         <p style="margin-top:12px">Punto Factura emite facturas electrónicas y cobra por suscripción. El núcleo funciona y la base de clientes crece, pero la operación depende de tres supuestos que no están probados: que un reintento no duplique una factura, que un servidor aguante una caída y que un respaldo se pueda restaurar.</p>
         <p>El diagnóstico encontró cinco frentes. Los dos críticos son el job de reintentos sin idempotencia y la ausencia de un segundo nodo de aplicación. El resto son higiene: secretos en CI, respaldo sin prueba de restauración y un 38% de tickets que se resuelven cambiando planes a mano.</p>
-        <div class="callout"><strong>Lo que no hay que hacer:</strong> reescribir la plataforma ni partirla en microservicios. Los cinco frentes se atacan sin cambiar el framework ni el modelo de datos.</div>
+        <div class="callout"><strong>Descartado:</strong> reescribir la plataforma y partirla en microservicios. Los cinco frentes se atacan sin cambiar el framework ni el modelo de datos.</div>
       </section>
 
       <aside class="card soft">
-        <p class="kicker" style="margin-bottom:8px">Los tres números que importan</p>
+        <p class="kicker" style="margin-bottom:8px">Metas de cierre</p>
         <h3>Facturas duplicadas: 0</h3>
-        <p class="small" style="margin:4px 0 12px">No es una métrica de vanidad. Es la condición de aceptación del primer arreglo.</p>
+        <p class="small" style="margin:4px 0 12px">Es la condición de aceptación del primer arreglo.</p>
         <h3>RTO: &lt; 4 h</h3>
         <p class="small" style="margin:4px 0 12px">Con un respaldo que se restaura y se cronometra, no con una copia que se supone buena.</p>
         <h3>Tickets manuales: 20%</h3>

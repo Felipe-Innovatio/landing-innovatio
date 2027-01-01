@@ -33,17 +33,11 @@ export default function Launch() {
         <ScrollReveal>
           <div className="grid md:grid-cols-12 gap-6 md:gap-10 items-end mb-12">
             <div className="md:col-span-7">
-              <p
-                className="text-[12px] font-semibold uppercase tracking-[0.14em] mb-4"
-                style={{ color: "var(--accent-on-ink)" }}
-              >
-                Enero 2027 · tres cupos
-              </p>
               <h2
                 className="display font-bold"
                 style={{ fontSize: "clamp(32px, 4.5vw, 56px)" }}
               >
-                Tres proyectos a precio de enero.
+                Tres cupos para enero de 2027.
               </h2>
             </div>
             <div className="md:col-span-5 md:justify-self-end md:text-right">

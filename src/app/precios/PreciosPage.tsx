@@ -10,7 +10,7 @@ export default function PreciosPage() {
             className="display font-extrabold"
             style={{ fontSize: "clamp(42px, 7vw, 96px)", color: "var(--foreground)" }}
           >
-            Precios<span style={{ color: "var(--accent)" }}>.</span>
+            Precios.
           </h1>
         </ScrollReveal>
       </section>

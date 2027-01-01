@@ -40,7 +40,7 @@ export default function DiagnosticoPage() {
         priceNote="+ IVA"
         timeLabel="Plazo"
         timeValue="5 días hábiles"
-        ctaTitle="Empieza por saber qué pasa."
+        ctaTitle="Agenda el diagnóstico."
         ctaText="Cuéntanos qué sistema es y qué decisión tienes que tomar. Si no hay una decisión, te lo decimos en la primera llamada."
         ctaButton="Solicitar diagnóstico"
       />

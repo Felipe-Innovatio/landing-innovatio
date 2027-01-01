@@ -10,20 +10,6 @@ export default function CtaBanner() {
             className="relative overflow-hidden rounded-[28px] px-7 py-14 md:px-16 md:py-20"
             style={{ background: "var(--accent)" }}
           >
-            <div
-              className="absolute -right-10 -bottom-14 pointer-events-none select-none"
-              aria-hidden="true"
-            >
-              <svg width="200" height="200" viewBox="0 0 100 100" fill="none">
-                <path
-                  d="M50 6v88M12 28l76 44M12 72l76-44"
-                  stroke="rgba(255,255,255,0.18)"
-                  strokeWidth="11"
-                  strokeLinecap="round"
-                />
-              </svg>
-            </div>
-
             <h2
               className="display font-bold relative"
               style={{ fontSize: "clamp(32px, 5vw, 64px)", color: "var(--on-accent)" }}
@@ -31,7 +17,7 @@ export default function CtaBanner() {
               Empecemos por una llamada.
             </h2>
             <p className="mt-4 text-base md:text-lg max-w-md relative" style={{ color: "rgba(255,255,255,0.85)" }}>
-              Veinte minutos, sin costo.
+              Veinte minutos por videollamada, sin costo.
             </p>
             <div className="mt-8 flex flex-wrap gap-4 relative">
               <Link href="/contacto" className="pill-light">

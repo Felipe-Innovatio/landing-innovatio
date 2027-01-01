@@ -12,7 +12,7 @@ export default function Services() {
             className="display font-bold mb-12 md:mb-16"
             style={{ fontSize: "clamp(32px, 4.5vw, 56px)", color: "var(--foreground)" }}
           >
-            Lo que hacemos
+            Servicios
           </h2>
         </ScrollReveal>
 

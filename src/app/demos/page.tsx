@@ -47,11 +47,8 @@ export default function DemosPage() {
   return (
     <main className="pt-32 pb-24">
       <section className="max-w-6xl mx-auto px-6">
-        <p className="font-mono text-[11px] uppercase tracking-[0.12em] text-[var(--accent)]">
-          Demos
-        </p>
-        <h1 className="display text-[clamp(2.6rem,7vw,5.4rem)] mt-4 max-w-[13ch]">
-          Así se ve lo que entregamos.
+        <h1 className="display text-[clamp(2.6rem,7vw,5.4rem)] max-w-[13ch]">
+          Mira un entregable.
         </h1>
         <p className="mt-6 text-[17px] leading-relaxed text-[var(--muted)] max-w-[62ch]">
           Cuatro ejemplos de formato: auditoría, monitoreo, precios y diagnóstico.
