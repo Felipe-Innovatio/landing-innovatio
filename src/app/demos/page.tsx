@@ -55,9 +55,9 @@ export default function DemosPage() {
               Informes de ejemplo
             </h1>
             <p className="mt-7 text-[18px] leading-relaxed text-[#CFE2E6] max-w-[58ch]">
-              Cuatro entregables hechos con datos reales: un dominio público, precios
-              públicos de una categoría y un sistema propio. Cada uno abre su informe
-              completo.
+              Cuatro entregables hechos con datos reales: dos informes sobre un dominio
+              público, una nota de precios y un diagnóstico de sistema propio. Cada uno
+              abre su informe completo.
             </p>
           </div>
           <nav aria-label="Contenido" className="hidden md:block border-t border-white/25 pt-5">
