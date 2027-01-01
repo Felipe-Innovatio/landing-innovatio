@@ -49,7 +49,7 @@ export default function DemosPage() {
     <main className="pb-24">
       <div className="h-20" />
       <section className="bg-[var(--accent)] text-white py-14 md:py-20">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.25fr_.75fr] gap-12 items-end">
+        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-[1.25fr_.75fr] gap-12 md:items-start">
           <div>
             <h1 className="display font-extrabold text-[clamp(2.9rem,7vw,6rem)] max-w-[13ch]">
               Informes de ejemplo
@@ -87,7 +87,7 @@ export default function DemosPage() {
               }`}
             >
               <div className="md:w-[54%] shrink-0">
-                <div className="rounded-xl overflow-hidden bg-white">
+                <div className="rounded-xl overflow-hidden bg-white border border-[var(--line)]">
                   <Image
                     src={demo.preview}
                     alt={`Portada de ${demo.title}`}
@@ -107,8 +107,8 @@ export default function DemosPage() {
                 <p className="mt-4 text-[16px] leading-relaxed text-[var(--muted)] max-w-[52ch]">
                   {demo.description}
                 </p>
-                <p className="mt-6 text-[15px] font-semibold text-[var(--accent)] underline underline-offset-4">
-                  Ver informe
+                <p className="mt-6 inline-flex items-center gap-2 text-[15px] font-semibold text-[var(--accent)] border-b border-[var(--accent)] pb-1 group-hover:gap-3 transition-all">
+                  Ver informe <span aria-hidden="true">→</span>
                 </p>
               </div>
             </Link>
