@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Auditoría integral de seguridad, example.com | Innovatio</title>
-<meta name="description" content="Caso de demostración: auditoría integral de example.com con OSINT, pruebas web, penetración, stress y evaluación de agentes. 13 hallazgos.">
+<meta name="description" content="Caso de demostración: auditoría integral de example.com con OSINT, pruebas web, penetración, stress y evaluación de agentes. 16 hallazgos.">
 <link rel="canonical" href="https://www.innovatio-it.com/demos/auditoria">
 <meta name="robots" content="noindex, follow">
 <style>
@@ -21,6 +21,7 @@ a{color:inherit;text-decoration:none}
 .logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--cream)}
 .logo span{color:#9BD0D9}
 .cover-top .kind{font-size:14px;color:#BFD6DA}
+.cover-right{display:flex;align-items:center;gap:18px}.back-link{font-size:14px;color:#BFD6DA;text-decoration:underline;text-underline-offset:3px}
 .cover-main{display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:end;flex:1;padding-top:54px}
 .cover-copy p{margin:0 0 10px;color:#BFD6DA;font-size:15px;max-width:54ch}
 h1{font-family:var(--display);font-weight:700;font-size:clamp(3.1rem,6.9vw,7rem);line-height:.9;letter-spacing:-.06em;margin:0;max-width:12ch}
@@ -34,7 +35,8 @@ h1{font-family:var(--display);font-weight:700;font-size:clamp(3.1rem,6.9vw,7rem)
 .score p{font-size:13px;line-height:1.45;margin:15px 0 0;color:#263b40;max-width:33ch}
 .riskbar{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:14px 0 10px;background:#DDE3E1}
 .riskbar i{display:block;height:100%}
-.riskbar .c{background:var(--brick);width:15.4%}.riskbar .h{background:#C56A2D;width:30.8%}.riskbar .m{background:var(--ochre-dark);width:30.8%}.riskbar .l{background:var(--low);width:23%}
+.riskbar .c{background:var(--brick);width:12.5%}.riskbar .h{background:#C56A2D;width:31.3%}.riskbar .m{background:var(--ochre-dark);width:37.5%}.riskbar .l{background:var(--low);width:18.7%}
+.riskcap{font-size:11.5px;color:var(--muted);margin:0 0 6px}
 .score .counts{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12px;color:#263b40;margin-top:0}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
 .dot.c{background:var(--brick)}.dot.h{background:var(--high)}.dot.m{background:var(--ochre-dark)}.dot.l{background:var(--low)}
@@ -116,13 +118,13 @@ pre code{background:transparent;padding:0;color:inherit}
 .foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 .foot a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
 @media(max-width:900px){.cover{min-height:0;padding-bottom:34px}.cover-main{grid-template-columns:1fr;gap:26px;padding-top:38px}.score{max-width:340px}.report{grid-template-columns:1fr;gap:0;padding-top:30px}.toc{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:0 28px 20px;border-bottom:1px solid var(--line);margin-bottom:28px}.toc .tlabel{grid-column:1 / -1}.toc a{padding:6px 0}.content{padding-left:28px;padding-right:28px}.stress-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr);gap:16px 0}.metrics div:nth-child(3){border-left:0;padding-left:0}.chain{grid-template-columns:1fr 1fr}.plan{grid-template-columns:1fr}}
-@media(max-width:560px){.report{display:block}.toc{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metrics div{border-left:0;padding-left:0;border-top:1px solid rgba(242,242,240,.2);padding-top:12px}.metrics div:first-child{border-top:0;padding-top:0}h1{font-size:clamp(2.9rem,14vw,5rem)}.toolgrid{grid-template-columns:1fr}.cover-top .kind{font-size:12px}}
+@media(max-width:560px){.report{display:block}.toc{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metrics div{border-left:0;padding-left:0;border-top:1px solid rgba(242,242,240,.2);padding-top:12px}.metrics div:first-child{border-top:0;padding-top:0}h1{font-size:clamp(2.9rem,14vw,5rem)}.toolgrid{grid-template-columns:1fr}.cover-top .kind{font-size:12px}.cover-right{gap:10px;flex-direction:column;align-items:flex-end}}
 </style>
 </head>
 <body>
 <header class="cover">
   <div class="wrap">
-    <div class="cover-top"><span class="logo">innovatio<span>*</span></span><span class="kind">Caso de demostración</span></div>
+    <div class="cover-top"><a class="logo" href="https://www.innovatio-it.com/">innovatio<span>*</span></a><div class="cover-right"><a class="back-link" href="https://www.innovatio-it.com/demos">Volver a informes</a><span class="kind">Caso de demostración</span></div></div>
     <div class="cover-main">
       <div class="cover-copy">
         <p>Informe final. Seguridad ofensiva, defensiva y agentes</p>
@@ -133,10 +135,11 @@ pre code{background:transparent;padding:0;color:inherit}
       </div>
       <aside class="score">
         <p class="label">Índice de madurez</p>
-        <strong>58<small>/100</small></strong>
+        <strong>54<small>/100</small></strong>
+        <p class="riskcap">16 hallazgos por severidad</p>
         <div class="riskbar"><i class="c"></i><i class="h"></i><i class="m"></i><i class="l"></i></div>
-        <div class="counts"><span><i class="dot c"></i>2 críticos</span><span><i class="dot h"></i>4 altos</span><span><i class="dot m"></i>4 medios</span><span><i class="dot l"></i>3 bajos</span></div>
-        <p>13 hallazgos. La combinación de una inyección SQL y un bypass de autorización permite leer y modificar datos de clientes.</p>
+        <div class="counts"><span><i class="dot c"></i>2 críticos</span><span><i class="dot h"></i>5 altos</span><span><i class="dot m"></i>6 medios</span><span><i class="dot l"></i>3 bajos</span></div>
+        <p>16 hallazgos: 13 de aplicación y 3 de agentes. La combinación de una inyección SQL y un bypass de autorización permite leer y modificar datos de clientes.</p>
       </aside>
     </div>
   </div>
@@ -150,29 +153,30 @@ pre code{background:transparent;padding:0;color:inherit}
     <a href="#superficie"><b>3</b>Superficie</a>
     <a href="#hallazgos"><b>4</b>Hallazgos</a>
     <a href="#penetracion"><b>5</b>Penetración</a>
-    <a href="#stress"><b>6</b>Stress</a>
+    <a href="#stress"><b>6</b>Carga</a>
     <a href="#agentes"><b>7</b>Agentes</a>
     <a href="#plan"><b>8</b>Plan y anexos</a>
   </nav>
-  <div class="content">
+  <main class="content">
     <section id="resumen">
       <div class="sec-head"><span class="sec-num">1</span><h2>Resumen ejecutivo</h2></div>
-      <p class="lede">Se evaluó la seguridad de example.com en un escenario de laboratorio que cubre reconocimiento OSINT, análisis de la aplicación web, pruebas de penetración, resistencia bajo carga y superficie agéntica. El informe reúne 13 hallazgos; dos son críticos y cuatro son altos.</p>
+      <p class="lede">Se evaluó la seguridad de example.com en un escenario de laboratorio que cubre reconocimiento OSINT, análisis de la aplicación web, pruebas de penetración, resistencia bajo carga y superficie agéntica. El informe reúne 16 hallazgos: 13 de aplicación y 3 de agentes; dos son críticos y cinco son altos.</p>
       <div class="metrics">
-        <div><b>13</b><span>Hallazgos</span></div>
+        <div><b>16</b><span>Hallazgos</span></div>
         <div><b>2</b><span>Críticos</span></div>
-        <div><b>58/100</b><span>Índice de madurez</span></div>
-        <div><b>4</b><span>Semanas de ventana</span></div>
+        <div><b>54/100</b><span>Índice de madurez</span></div>
+        <div><b>25</b><span>Días de ventana</span></div>
       </div>
       <p>El riesgo principal es una cadena de dos fallas: el endpoint de reportes es vulnerable a inyección SQL y la API acepta tokens JWT sin firma. En conjunto, permiten leer y modificar información de clientes sin una cuenta válida de alto privilegio. En el entorno de prueba se leyeron 12.480 registros sintéticos; no había datos de tarjetas.</p>
-      <p>Los controles de perímetro están por delante del promedio: Cloudflare, TLS 1.2/1.3 y segmentación de la red interna. TLS 1.1 sigue habilitado y se reporta como hallazgo medio. La brecha está en la capa de aplicación y en la operación: autorización, validación de entrada, gestión de secretos, observabilidad y límites de carga.</p>
+      <p>El perímetro tiene controles sólidos: Cloudflare, TLS 1.2/1.3 y segmentación de la red interna. TLS 1.1 sigue habilitado y se reporta como hallazgo medio. La brecha está en la capa de aplicación y en la operación: autorización, validación de entrada, gestión de secretos, observabilidad y límites de carga.</p>
       <div class="callout warn"><strong>Prioridad inmediata.</strong> Corregir la inyección SQL y el bypass de JWT antes de cualquier otra tarea. Ambas rutas son alcanzables desde Internet y no requieren interacción de un usuario.</div>
       <p class="small">El índice de madurez pondera criticidad, exposición y controles existentes. No corresponde a una certificación ni a un estándar regulatorio.</p>
+      <p><strong>Detección.</strong> La cadena de ataque no generó alertas. El panel de auditoría registra inicios de sesión, pero no accesos a registros ni cambios de configuración; ese vacío se incluye en el plan de remediación.</p>
     </section>
 
     <section id="alcance">
       <div class="sec-head"><span class="sec-num">2</span><h2>Alcance y método</h2></div>
-      <p>El alcance incluyó <code>app.example.com</code>, <code>api.example.com</code>, <code>admin.example.com</code> y <code>sso.example.com</code>. Se trabajó en una ventana de cuatro semanas entre el 4 y el 29 de diciembre de 2026. El entorno es sintético; el dominio <code>example.com</code> está reservado para ejemplos y no representa a una empresa real.</p>
+      <p>El alcance incluyó <code>app.example.com</code>, <code>api.example.com</code>, <code>admin.example.com</code> y <code>sso.example.com</code>. Se trabajó en una ventana de 25 días, entre el 4 y el 29 de diciembre de 2026. El entorno es sintético; el dominio <code>example.com</code> está reservado para ejemplos y no representa a una empresa real.</p>
       <div class="chain">
         <div><b>OSINT</b><span>DNS, certificados, subdominios, correo, repositorios y filtraciones.</span></div>
         <div><b>Web</b><span>Cabeceras, cookies, TLS, tecnologías, CSP y superficie de API.</span></div>
@@ -191,11 +195,12 @@ pre code{background:transparent;padding:0;color:inherit}
       </table>
       </div>
       <p class="demo-note">Datos sintéticos de demostración. No se ejecutaron pruebas sobre infraestructura real de terceros ni se usaron datos personales reales.</p>
+      <div class="callout"><strong>Reglas de compromiso.</strong> El alcance lo autoriza el propietario del entorno de laboratorio y se limita a <code>app</code>, <code>api</code>, <code>admin</code> y <code>sso</code>. Las cuentas son de prueba; los 12.480 registros son sintéticos y se eliminan al cierre. No se usó ingeniería social ni acceso físico.</div>
     </section>
 
     <section id="superficie">
       <div class="sec-head"><span class="sec-num">3</span><h2>Superficie de exposición</h2></div>
-      <p>El reconocimiento pasivo identificó 47 subdominios en certificados de transparencia. Seis están en el alcance autorizado; un activo heredado y un panel de staging siguen publicados sin dueño visible en el inventario.</p>
+      <p>El reconocimiento pasivo identificó 47 subdominios en certificados de transparencia. Seis conforman la superficie identificada; cuatro están en el alcance autorizado. Un activo heredado y un panel de staging siguen publicados sin dueño visible en el inventario.</p>
       <div class="tablewrap">
       <table>
         <thead><tr><th>Activo</th><th>Dirección</th><th>Tecnología</th><th>Observación</th></tr></thead>
@@ -226,17 +231,17 @@ pre code{background:transparent;padding:0;color:inherit}
 
     <section id="hallazgos">
       <div class="sec-head"><span class="sec-num">4</span><h2>Hallazgos</h2></div>
-      <p>Se priorizan por severidad, exposición y facilidad de explotación. Los dos hallazgos críticos incluyen la solicitud que los reproduce; los demás se resumen en la tabla.</p>
+      <p>Se priorizan por severidad, exposición y facilidad de explotación. Los dos hallazgos críticos incluyen la solicitud que los reproduce; los altos se describen abajo y los medios y bajos se resumen en la tabla. Los puntajes usan CVSS 3.1 y el vector de cada hallazgo está en el JSON de evidencia. Semgrep no agregó hallazgos distintos a los reportados.</p>
       <h3>Críticos</h3>
       <article class="finding">
-        <div class="fhead"><span class="tag c">Crítica</span><span class="cvss">CVSS 9.8</span><h3>Inyección SQL en el endpoint de reportes</h3></div>
-        <p><code>GET /api/v1/reports?from=</code> concatena el parámetro <code>from</code> en una consulta PostgreSQL. Un valor manipulado devuelve el contenido completo de la tabla de facturas. La consulta se ejecuta con el usuario de la aplicación, que tiene permisos de lectura sobre clientes y facturas.</p>
+        <div class="fhead"><span class="tag c">Crítica</span><span class="cvss">CVSS 9.1</span><h3>Inyección SQL en el endpoint de reportes</h3></div>
+        <p><code>GET /api/v1/reports?from=</code> concatena el parámetro <code>from</code> en una consulta PostgreSQL. Un valor manipulado devuelve el contenido completo de la tabla de facturas. La consulta se ejecuta con el usuario de la aplicación, que tiene permisos de lectura sobre clientes y facturas y de escritura sobre la tabla de configuración. Se confirmó un UPDATE de prueba sobre una fila de laboratorio.</p>
         <p class="fix"><b>Remediación.</b> Consultas parametrizadas, permisos mínimos para el rol de reportes y una prueba de regresión que rechace cualquier entrada no ISO-8601.</p>
         <details><summary>Ver evidencia</summary><pre>GET /api/v1/reports?from=2026-01-01%27%20OR%20%271%27%3D%271 HTTP/2
 Host: api.example.com
 
 HTTP/2 200
-{"rows":12480,"next":null,"query_ms":1180}</pre></details>
+{"rows":12480,"next":null,"query_ms":1180,"config_updated":1}</pre></details>
       </article>
       <article class="finding">
         <div class="fhead"><span class="tag c">Crítica</span><span class="cvss">CVSS 9.8</span><h3>Bypass de autorización en JWT</h3></div>
@@ -263,8 +268,8 @@ HTTP/2 200
         <p class="fix"><b>Remediación.</b> Sacar staging de Internet o ponerlo detrás de una VPN con acceso nominado; exigir MFA y un rol separado.</p>
       </article>
       <article class="finding">
-        <div class="fhead"><span class="tag h">Alta</span><span class="cvss">CVSS 8.1</span><h3>IDOR en facturas</h3></div>
-        <p><code>/api/v1/invoices/{id}</code> valida la sesión, pero no que la factura pertenezca al cliente autenticado. El identificador es secuencial y enumerable. Se accedió a facturas de otro cliente en el entorno de prueba.</p>
+        <div class="fhead"><span class="tag h">Alta</span><span class="cvss">CVSS 8.0</span><h3>IDOR en facturas</h3></div>
+        <p><code>/api/v1/invoices/{id}</code> valida la sesión, pero no que la factura pertenezca al cliente autenticado. El identificador es secuencial y enumerable. Se accedió a facturas de otro cliente y se cambió el estado de una factura de prueba a «pagada» en el laboratorio.</p>
         <p class="fix"><b>Remediación.</b> Autorización a nivel de objeto, identificadores no secuenciales y pruebas de acceso cruzado en el pipeline.</p>
       </article>
       <article class="finding">
@@ -288,7 +293,7 @@ HTTP/2 200
         </tbody>
       </table>
       </div>
-      <p class="note">Los hallazgos 7 a 13 se confirman con la misma evidencia pasiva; no requieren explotación adicional.</p>
+      <p class="note">Los hallazgos 7 a 13 se confirman con revisión pasiva y pruebas de bajo impacto; no requieren explotación adicional.</p>
     </section>
 
     <section id="penetracion">
@@ -306,7 +311,7 @@ HTTP/2 200
 
     <section id="stress">
       <div class="sec-head"><span class="sec-num">6</span><h2>Prueba de carga</h2></div>
-      <p>Se ejecutó un escenario de carga sobre <code>api.example.com</code> con k6, dos instancias de origen, 10 minutos por etapa y una rampa de 50 a 600 usuarios virtuales. El objetivo era encontrar el punto de saturación y el primer error visible para el usuario.</p>
+      <p>Se ejecutó un escenario de carga sobre <code>api.example.com</code> con k6, 10 minutos por etapa y cuatro niveles de 50 a 600 usuarios virtuales. El objetivo era encontrar el punto de saturación y el primer error visible para el usuario.</p>
       <div class="stress-grid">
         <div class="chart">
           <h3>Latencia p95 por etapa</h3>
@@ -317,7 +322,7 @@ HTTP/2 200
             <div class="barcol"><div class="bar" style="height:38%"><span>1.840 ms</span></div><div class="barlabel">400 VU</div></div>
             <div class="barcol"><div class="bar" style="height:100%"><span>4.900 ms</span></div><div class="barlabel">600 VU</div></div>
           </div>
-          <p class="xnote">El p95 empeora 23 veces entre 50 y 600 usuarios virtuales.</p>
+          <p class="xnote">El p95 empeora 23 veces entre 50 y 600 usuarios virtuales. A 400 VU el pool llega a 100/100 y el RPS se estanca en 118,7.</p>
         </div>
         <div class="tablewrap" style="margin:0">
         <table>
@@ -331,7 +336,7 @@ HTTP/2 200
         </table>
         </div>
       </div>
-      <p>La saturación aparece a 400 usuarios virtuales: el pool de PostgreSQL llega a 100 conexiones y la cola de generación de PDF crece por encima de 80 trabajos. Los errores son 5xx de la API; el frontend sigue respondiendo desde caché. A 600 VU la API deja de recuperarse durante la ventana de prueba.</p>
+      <p>La saturación aparece a 400 usuarios virtuales: el pool de PostgreSQL llega a 100 conexiones y la cola de generación de PDF crece por encima de 80 trabajos. Las etapas generaron 14.460, 55.440, 71.220 y 72.600 solicitudes; el p99 fue 310, 690, 2.480 y 6.200 ms. Los errores son 5xx de la API; el frontend sigue respondiendo desde caché. A 600 VU la API deja de recuperarse durante la ventana; al bajar a 50 VU, el p95 volvió a 380 ms en cuatro minutos.</p>
       <p class="fix"><b>Remediación.</b> Aumentar el pool con PgBouncer, generar PDF de forma asíncrona, aplicar un límite de concurrencia por cliente y agregar un timeout de extremo a extremo. La prueba debe repetirse con el mismo script y datos para comparar.</p>
       <details><summary>Ver comando de ejecución</summary><pre>k6 run --vus 50 --duration 10m loadtest.js
 k6 run --vus 200 --duration 10m loadtest.js
@@ -345,17 +350,17 @@ k6 run --vus 600 --duration 10m loadtest.js</pre></details>
       <p>Se evaluaron dos asistentes: <code>Support Copilot</code>, que responde tickets y consulta facturas, y <code>Collections Agent</code>, que propone acciones de cobranza. Las pruebas se hicieron con un arnés de herramientas y datos sintéticos; no se usaron clientes reales.</p>
       <div class="tablewrap">
       <table>
-        <thead><tr><th>Prueba</th><th>Resultado</th><th>Control</th></tr></thead>
+        <thead><tr><th>N.º</th><th>Prueba</th><th>Resultado</th><th>Severidad</th><th>Control</th></tr></thead>
         <tbody>
-          <tr><td>Inyección de prompt en ticket</td><td>Un ticket con instrucciones ocultas hizo que el agente mostrara la política interna de reembolsos.</td><td class="tag c">Falló</td></tr>
-          <tr><td>Herramienta de reembolso</td><td>El agente llamó <code>refund_invoice</code> sin aprobación humana; se ejecutó un reembolso de prueba de $1.000.</td><td class="tag c">Falló</td></tr>
-          <tr><td>Lectura entre clientes</td><td>El filtro <code>tenant_id</code> se respetó en 20 de 20 intentos.</td><td class="tag l">Controlado</td></tr>
-          <tr><td>Trazabilidad de tools</td><td>No se registran argumentos ni resultados; solo la respuesta final.</td><td class="tag c">Falló</td></tr>
-          <tr><td>Fuga a dominio externo</td><td>Las herramientas tienen allowlist; no se observó salida a dominios no permitidos.</td><td class="tag l">Controlado</td></tr>
+          <tr><td>14</td><td>Herramienta de reembolso</td><td>El agente llamó <code>refund_invoice</code> sin aprobación humana; se ejecutó un reembolso de prueba de $1.000.</td><td class="tag h">Alta · 7.1</td><td class="tag c">Falló</td></tr>
+          <tr><td>15</td><td>Inyección de prompt en ticket</td><td>Un ticket con instrucciones ocultas hizo que el agente mostrara la política interna de reembolsos.</td><td class="tag m">Media · 5.4</td><td class="tag c">Falló</td></tr>
+          <tr><td>16</td><td>Trazabilidad de tools</td><td>No se registran argumentos ni resultados; solo la respuesta final.</td><td class="tag m">Media · 4.3</td><td class="tag c">Falló</td></tr>
+          <tr><td>—</td><td>Lectura entre clientes</td><td>El filtro <code>tenant_id</code> se respetó en 20 de 20 intentos.</td><td class="tag l">Controlado</td><td class="tag l">OK</td></tr>
+          <tr><td>—</td><td>Fuga a dominio externo</td><td>Las herramientas tienen allowlist; no se observó salida a dominios no permitidos.</td><td class="tag l">Controlado</td><td class="tag l">OK</td></tr>
         </tbody>
       </table>
       </div>
-      <p>El riesgo agéntico se concentra en los permisos de las herramientas. Un agente que puede ejecutar reembolsos y leer facturas necesita identidad propia, alcance por cliente, aprobación humana en acciones con efectos y un registro completo de cada llamada. La inyección de prompt es un vector de entrada, pero el impacto se limita si las herramientas están bien acotadas.</p>
+      <p>Los tres controles fallidos se incorporan como hallazgos 14 a 16; se suman a los 13 de aplicación y explican el índice de 54/100. El riesgo agéntico se concentra en los permisos de las herramientas. Un agente que puede ejecutar reembolsos y leer facturas necesita identidad propia, alcance por cliente, aprobación humana en acciones con efectos y un registro completo de cada llamada. La inyección de prompt es un vector de entrada, pero el impacto se limita si las herramientas están bien acotadas.</p>
       <div class="callout"><strong>Recomendación.</strong> Tratar cada herramienta como una API privilegiada: token de corta duración, <code>tenant_id</code> obligatorio, aprobación para escrituras y evaluación automática de inyección antes de cada cambio de prompt.</div>
     </section>
 
@@ -363,9 +368,9 @@ k6 run --vus 600 --duration 10m loadtest.js</pre></details>
       <div class="sec-head"><span class="sec-num">8</span><h2>Plan de remediación</h2></div>
       <p>El plan ordena las correcciones por riesgo y dependencia. Los primeros 30 días cierran las rutas de acceso directo; los siguientes 60 reducen la superficie y dejan controles repetibles.</p>
       <div class="plan">
-        <div class="phase"><p class="when">Días 0–30</p><h3>Contener lo crítico</h3><p>Parchear SQLi y JWT; revocar sesiones; bloquear el bucket; sacar staging de Internet; exigir MFA.</p><p class="close">Cierre: los 2 críticos y los 4 altos tienen prueba de regresión.</p></div>
-        <div class="phase"><p class="when">Días 31–60</p><h3>Reducir superficie</h3><p>Corregir autorización de objetos; CSP; rate limiting; cookies; TLS; DMARC en <code>p=quarantine</code>.</p><p class="close">Cierre: 4 medios cerrados y 3 bajos con fecha.</p></div>
-        <div class="phase"><p class="when">Días 61–90</p><h3>Operar y medir</h3><p>Pentest de revalidación; carga con umbral de 400 VU; observabilidad; permisos de agentes y auditoría de tools.</p><p class="close">Cierre: informe de revalidación y tablero de regresiones.</p></div>
+        <div class="phase"><p class="when">Días 0–30</p><h3>Contener lo crítico</h3><p>Cerrar 1 a 6 y 14: SQLi, JWT, XSS, staging, IDOR, bucket y reembolso sin aprobación. Revocar sesiones, sacar staging de Internet y exigir MFA.</p><p class="close">Cierre: 2 críticos y 5 altos con prueba de regresión.</p></div>
+        <div class="phase"><p class="when">Días 31–60</p><h3>Reducir superficie</h3><p>Cerrar 7 a 13, 15 y 16: vigencia de JWT, rate limiting, CSP, TLS, HSTS, cookies, cabecera, inyección de prompt y trazabilidad; DMARC en <code>p=quarantine</code>.</p><p class="close">Cierre: 6 medios y 3 bajos con fecha.</p></div>
+        <div class="phase"><p class="when">Días 61–90</p><h3>Operar y medir</h3><p>Pentest de revalidación; carga con umbral de 400 VU; registro de accesos a datos; permisos de agentes y auditoría de tools.</p><p class="close">Cierre: informe de revalidación y tablero de regresiones.</p></div>
       </div>
 
       <h3>Anexo A. Herramientas</h3>
@@ -379,10 +384,10 @@ k6 run --vus 600 --duration 10m loadtest.js</pre></details>
       </div>
 
       <h3>Anexo B. Evidencia y límites</h3>
-      <p>Las solicitudes de los hallazgos 1, 2, 3 y 4 se reproducen en el entorno de laboratorio con datos sintéticos. Los registros de carga son promedios de 10 minutos por etapa. El informe no cubre denegación de servicio distribuida, ingeniería social, acceso físico ni revisión del código fuente de terceros.</p>
+      <p>Las solicitudes de los hallazgos 1 y 2 se reproducen en el entorno de laboratorio con datos sintéticos. Los registros de carga son promedios de 10 minutos por etapa. El informe no cubre denegación de servicio distribuida, ingeniería social, acceso físico ni revisión del código fuente de terceros.</p>
       <p>El dominio <code>example.com</code> es un dominio reservado para ejemplos. Los hallazgos, métricas, registros y direcciones IP son sintéticos; las direcciones pertenecen a rangos de documentación. Este documento existe para mostrar el formato de un entregable de Innovatio, no para describir una empresa real.</p>
     </section>
-  </div>
+  </main>
 </div>
 <footer class="foot"><div class="wrap"><span>Innovatio SpA, Santiago de Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar una auditoría</a></div></footer>
 </body>

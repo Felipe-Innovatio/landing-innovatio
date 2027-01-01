@@ -14,7 +14,7 @@ const demos = [
     title: "Auditoría integral de seguridad",
     subject: "example.com, caso de demostración",
     description:
-      "Caso de demostración: OSINT, 13 hallazgos, penetración, stress y evaluación de agentes. Índice de madurez 58/100.",
+      "Caso de demostración: OSINT, 16 hallazgos, penetración, stress y evaluación de agentes. Índice de madurez 54/100.",
     href: "/demos/auditoria",
     preview: "/demos/previews/auditoria.png",
   },
@@ -22,7 +22,7 @@ const demos = [
     title: "Monitoreo mensual",
     subject: "example.com, diciembre de 2026",
     description:
-      "Caso de demostración: 30 días, 6 endpoints y 43 checks. 99,97% de disponibilidad, un incidente y 13 hallazgos abiertos.",
+      "Caso de demostración: 30 días, 6 endpoints y 43 checks. 99,96% de disponibilidad, un incidente y 16 hallazgos abiertos.",
     href: "/demos/monitoreo",
     preview: "/demos/previews/monitoreo.png",
   },
@@ -30,7 +30,7 @@ const demos = [
     title: "Cafeteras superautomáticas en Chile",
     subject: "Nota de mercado, 30 de diciembre de 2026",
     description:
-      "42 modelos, 152 ofertas y 8 canales. Rangos, segmentos, dispersión de hasta 99% y anexo con los 42 modelos.",
+      "42 modelos con precio, 152 ofertas relevadas y 8 canales. Rangos, segmentos, dispersión de hasta 99,4% y anexo con los 42 modelos.",
     href: "/demos/precios",
     preview: "/demos/previews/precios.png",
   },

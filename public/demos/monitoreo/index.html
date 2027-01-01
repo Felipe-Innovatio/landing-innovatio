@@ -87,17 +87,17 @@ td:first-child{color:var(--muted)}
       <p class="label">Ciclo</p>
       <p class="review">01</p>
       <p class="review-sub">Diciembre de 2026</p>
-      <div class="figure"><b>99,97%</b><span>Disponibilidad</span></div>
-      <div class="figure"><b>412 ms</b><span>p95 ponderado</span></div>
+      <div class="figure"><b>99,96%</b><span>Disponibilidad promedio</span></div>
+      <div class="figure"><b>412 ms</b><span>p95 de app principal</span></div>
       <div class="figure"><b>43</b><span>Checks por ciclo</span></div>
-      <div class="figure"><b>13</b><span>Hallazgos abiertos</span></div>
+      <div class="figure"><b>16</b><span>Hallazgos abiertos</span></div>
       <div class="figure"><b>0</b><span>Resueltos este mes</span></div>
-      <p class="side-foot">Ventana: 1–31 dic 2026<br>Frecuencia: cada 5 minutos<br>6 endpoints públicos</p>
+      <p class="side-foot">Ventana: 1–31 dic 2026<br>Frecuencia: cada 5 minutos<br>6 endpoints públicos<br>Disponibilidad: promedio simple</p>
     </aside>
     <main>
       <h2>Resumen</h2>
-      <p class="lead">Durante diciembre se ejecutaron 43 verificaciones por ciclo, cada cinco minutos, sobre seis endpoints de example.com: 383.904 mediciones. La disponibilidad global fue 99,97% y el p95 de latencia quedó en 412 ms.</p>
-      <p>Se registró un incidente de 12 minutos el 18 de diciembre por errores 503 en la API durante un despliegue. Los 13 hallazgos de seguridad del informe de auditoría siguen abiertos: 2 críticos, 4 altos, 4 medios y 3 bajos. No hubo cierres en el periodo.</p>
+      <p class="lead">Durante diciembre se ejecutaron 43 verificaciones por ciclo, cada cinco minutos, sobre seis endpoints de example.com: 383.904 mediciones. La disponibilidad promedio de los seis endpoints fue 99,96% y el p95 de app.example.com quedó en 412 ms.</p>
+      <p>Se registró un incidente de 12 minutos el 18 de diciembre por errores 503 en la API durante un despliegue. El informe de auditoría del 1 de enero reporta 16 hallazgos; ninguno estaba corregido al cierre de diciembre: 2 críticos, 5 altos, 6 medios y 3 bajos. No hubo cierres en el periodo.</p>
 
       <div class="section-head"><h2>Disponibilidad</h2><span>6 endpoints, diciembre 2026</span></div>
       <div class="table-wrap" style="overflow-x:auto">
@@ -106,7 +106,7 @@ td:first-child{color:var(--muted)}
         <tbody>
           <tr><td>www.example.com</td><td>99,99%</td><td>224 ms</td><td>0,1%</td><td class="status ok">Operativo</td></tr>
           <tr><td>app.example.com</td><td>99,98%</td><td>412 ms</td><td>0,3%</td><td class="status ok">Operativo</td></tr>
-          <tr><td>api.example.com</td><td>99,92%</td><td>680 ms</td><td>1,8%</td><td class="status warn">Con incidente</td></tr>
+          <tr><td>api.example.com</td><td>99,97%</td><td>680 ms</td><td>1,8%</td><td class="status warn">Con incidente</td></tr>
           <tr><td>admin.example.com</td><td>99,97%</td><td>590 ms</td><td>0,7%</td><td class="status ok">Operativo</td></tr>
           <tr><td>sso.example.com</td><td>100,00%</td><td>310 ms</td><td>0,0%</td><td class="status ok">Operativo</td></tr>
           <tr><td>legacy.example.com</td><td>99,84%</td><td>1.240 ms</td><td>4,2%</td><td class="status bad">Degradado</td></tr>
@@ -121,12 +121,25 @@ td:first-child{color:var(--muted)}
         <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
       <div class="striplabels"><span>1 dic</span><span>18 dic: incidente API</span><span>31 dic</span></div>
-      <p class="note">Petróleo: operación normal. Rojo: incidente con error 503. La caída duró 12 minutos y no afectó al sitio público ni al inicio de sesión. legacy.example.com presenta degradación crónica de latencia; no se registró como incidente porque su disponibilidad se mantuvo sobre 99,8%.</p>
+      <p class="note">Verde azulado: operación normal. Rojo: incidente con error 503. La caída duró 12 minutos y no afectó al sitio público ni al inicio de sesión. legacy.example.com presenta degradación crónica de latencia; no se registró como incidente porque su disponibilidad se mantuvo sobre 99,8%.</p>
 
       <div class="section-head"><h2>Incidentes</h2><span>1 incidente</span></div>
       <div class="incident"><b>18 dic<br>03:14</b><div><strong>API con errores 503 durante 12 minutos.</strong> El despliegue de la versión 2.18 agotó el pool de conexiones de PostgreSQL. Se revirtió el despliegue y el servicio se recuperó a las 03:26. No se registró pérdida de datos. <span>Duración: 12 min. Impacto: 0,03% del mes.</span></div></div>
 
+      <div class="section-head"><h2>Certificados</h2><span>2 certificados</span></div>
+      <div class="table-wrap" style="overflow-x:auto">
+      <table>
+        <thead><tr><th>Dominio</th><th>Vence</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>*.example.com</td><td>14 mar 2027</td><td class="status ok">Vigente</td></tr>
+          <tr><td>legacy.example.com</td><td>16 ene 2027</td><td class="status warn">Vence en 15 días</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">El certificado de legacy.example.com vence antes de la próxima revisión. Se recomienda renovarlo o retirar el activo, que no tiene dueño visible en el inventario.</p>
+
       <div class="section-head"><h2>Cambios del mes</h2><span>3 despliegues</span></div>
+      <div class="table-wrap" style="overflow-x:auto">
       <table>
         <thead><tr><th>Fecha</th><th>Cambio</th><th>Efecto</th><th>Estado</th></tr></thead>
         <tbody>
@@ -135,16 +148,18 @@ td:first-child{color:var(--muted)}
           <tr><td>24 dic</td><td>Certificado wildcard</td><td>Renovación automática; nueva fecha 14 mar 2027</td><td class="status ok">OK</td></tr>
         </tbody>
       </table>
+      </div>
 
-      <div class="section-head"><h2>Seguridad</h2><span>13 hallazgos abiertos</span></div>
+      <div class="section-head"><h2>Seguridad</h2><span>16 hallazgos abiertos</span></div>
+      <div class="table-wrap" style="overflow-x:auto">
       <table>
         <thead><tr><th>N.º</th><th>Hallazgo</th><th>Severidad</th><th>Estado</th></tr></thead>
         <tbody>
           <tr><td>1</td><td>Inyección SQL en reportes</td><td class="sev c">Crítica</td><td>Abierto</td></tr>
           <tr><td>2</td><td>Bypass JWT</td><td class="sev c">Crítica</td><td>Abierto</td></tr>
           <tr><td>3</td><td>XSS almacenado en soporte</td><td class="sev h">Alta</td><td>Abierto</td></tr>
-          <tr><td>4</td><td>IDOR en facturas</td><td class="sev h">Alta</td><td>Abierto</td></tr>
-          <tr><td>5</td><td>Staging expuesto sin MFA</td><td class="sev h">Alta</td><td>Abierto</td></tr>
+          <tr><td>4</td><td>Staging expuesto sin MFA</td><td class="sev h">Alta</td><td>Abierto</td></tr>
+          <tr><td>5</td><td>IDOR en facturas</td><td class="sev h">Alta</td><td>Abierto</td></tr>
           <tr><td>6</td><td>Bucket de respaldos público</td><td class="sev h">Alta</td><td>Abierto</td></tr>
           <tr><td>7</td><td>JWT de 30 días sin revocación</td><td class="sev m">Media</td><td>Abierto</td></tr>
           <tr><td>8</td><td>Sin límite de intentos en login</td><td class="sev m">Media</td><td>Abierto</td></tr>
@@ -153,10 +168,15 @@ td:first-child{color:var(--muted)}
           <tr><td>11</td><td>HSTS ausente</td><td class="sev l">Baja</td><td>Abierto</td></tr>
           <tr><td>12</td><td>Cookie sin SameSite</td><td class="sev l">Baja</td><td>Abierto</td></tr>
           <tr><td>13</td><td>Cabecera Server con versión</td><td class="sev l">Baja</td><td>Abierto</td></tr>
+          <tr><td>14</td><td>Agente ejecuta reembolso sin aprobación</td><td class="sev h">Alta</td><td>Abierto</td></tr>
+          <tr><td>15</td><td>Inyección de prompt en ticket de soporte</td><td class="sev m">Media</td><td>Abierto</td></tr>
+          <tr><td>16</td><td>Sin registro de argumentos de herramientas</td><td class="sev m">Media</td><td>Abierto</td></tr>
         </tbody>
       </table>
+      </div>
 
       <div class="section-head"><h2>Correo y DNS</h2><span>5 controles</span></div>
+      <div class="table-wrap" style="overflow-x:auto">
       <table>
         <thead><tr><th>Control</th><th>Resultado</th><th>Lectura</th></tr></thead>
         <tbody>
@@ -167,9 +187,10 @@ td:first-child{color:var(--muted)}
           <tr><td>DNSSEC</td><td class="status warn">Ausente</td><td>Sin firma en la zona</td></tr>
         </tbody>
       </table>
+      </div>
 
       <h2>Próxima revisión</h2>
-      <p>La próxima medición está programada para el 31 de enero de 2027. Se repetirán los 43 checks y se compararán disponibilidad, latencia, incidentes, certificados, cambios y los 13 hallazgos. El informe de enero indicará qué se cerró y qué sigue abierto.</p>
+      <p>La próxima medición está programada para el 31 de enero de 2027. Se repetirán los 43 checks y se compararán disponibilidad, latencia, incidentes, certificados, cambios y los 16 hallazgos. El informe de enero indicará qué se cerró y qué sigue abierto.</p>
       <div class="box"><h2>Línea base</h2><p>Este es el primer ciclo del dominio. La comparación mensual requiere al menos dos periodos consecutivos con el mismo método y cobertura.</p></div>
       <p class="note">Caso de demostración con datos sintéticos sobre el dominio reservado example.com. No contiene datos de un cliente real.</p>
     </main>

@@ -41,7 +41,8 @@ table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.42;min-wi
 th{background:var(--teal);color:var(--cream);text-align:left;font-weight:600;font-size:12.5px;padding:12px 10px}
 td{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tr:last-child td{border-bottom:0}
-td:first-child{width:34px;color:var(--muted)}
+td:first-child{color:var(--muted)}
+.tablewrap.risks td:first-child{width:34px}
 .pri{font-size:11.5px;font-weight:700;white-space:nowrap}.pri.c{color:var(--brick)}.pri.m{color:#8E5C1E}
 .plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
 .phase{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
@@ -62,20 +63,20 @@ code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background
 <body>
 <div class="wrap">
   <header class="top"><a class="logo" href="https://www.innovatio-it.com/">innovatio<span>*</span></a><span class="kind">Diagnóstico de sistema</span><a class="back" href="https://www.innovatio-it.com/demos">Volver a informes</a></header>
-  <article class="sheet">
+  <main class="sheet">
     <div class="mast"><span>Innovatio SpA</span><span>Datos al 30 dic 2026. Revisión: 1 ene 2027</span></div>
     <h1>Diagnóstico del pipeline de monitoreo de precios</h1>
     <p class="dek">Revisión del repositorio y de las salidas del sistema al 30 de diciembre de 2026.</p>
     <section class="band">
       <div><b>5</b><span>Riesgos priorizados</span></div>
       <div class="critical"><b>2</b><span>Riesgos críticos</span></div>
-      <div><b>0</b><span>Ejecuciones registradas</span></div>
+      <div><b>0/9</b><span>Scrapers con pruebas</span></div>
       <div><b>90</b><span>Días del plan</span></div>
     </section>
 
     <section class="block">
       <h2>Resumen</h2>
-      <p>El 1 de enero de 2027 se revisó el sistema interno de monitoreo de precios. El pipeline procesa datos de tiendas, los clasifica y genera un informe. La verificación del proyecto finalizó sin errores y las pruebas cubren el parseo.</p>
+      <p>El 1 de enero de 2027 se revisó el sistema interno de monitoreo de precios. El pipeline procesa datos de tiendas, los clasifica y genera un informe. La verificación del proyecto finalizó sin errores; las pruebas unitarias por scraper están pendientes.</p>
       <p>Se identificaron cinco riesgos; dos se clasifican como críticos. No existe un historial de ejecuciones y la ejecución no está programada. Sin historial no es posible comparar períodos; sin ejecución programada, la continuidad depende de intervención humana.</p>
     </section>
 
@@ -135,7 +136,7 @@ VERIFY OK</pre>
 
     <section class="block">
       <h2>Riesgos</h2>
-      <div class="tablewrap">
+      <div class="tablewrap risks">
       <table>
         <thead><tr><th>N.º</th><th>Riesgo</th><th>Evidencia</th><th>Prioridad</th></tr></thead>
         <tbody>
@@ -183,14 +184,14 @@ VERIFY OK</pre>
         <tbody>
           <tr><td>Semanas 1–4</td><td>Ejecutar la verificación semanal y resumir cambios contra la corrida anterior.</td><td>Solo lectura</td><td>Informe con diff, alertas y enlace a la corrida.</td></tr>
           <tr><td>Semanas 5–8</td><td>Proponer cambios de scraper y pruebas cuando una tienda cambie.</td><td>Borrador de PR</td><td>PR con fixture y aprobación humana.</td></tr>
-          <tr><td>Semanas 9–12</td><td>Emitir alertas de precio y informe mensual.</td><td>Escritura en datos, no en código</td><td>Aprobación para cambios de umbral y registro de cada acción.</td></tr>
+          <tr><td>Semanas 9–12</td><td>Emitir alertas de precio y informe mensual.</td><td>Borrador; envío con aprobación</td><td>Destinatarios fijos, aprobación del borrador y registro de cada envío.</td></tr>
         </tbody>
       </table>
       </div>
     </section>
     <div class="note"><strong>Alcance.</strong> Revisión del repositorio propio y de sus salidas al 30 de diciembre de 2026. El documento no contiene datos privados de terceros.</div>
     <p style="font-size:13px;color:var(--muted);margin-top:20px">Ejemplo elaborado con datos internos del proyecto de monitoreo de precios.</p>
-  </article>
+  </main>
 </div>
 <footer class="foot"><div class="wrap"><span>Innovatio SpA, Santiago de Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar un diagnóstico</a></div></footer>
 </body>
