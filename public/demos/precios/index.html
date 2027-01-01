@@ -3,389 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monitoreo de precios · cafeteras | Innovatio-IT</title>
-  <meta name="description" content="Muestra real de precios de cafeteras superautomáticas en Chile, 30 dic 2026.">
+  <title>Precios de cafeteras · demo | Innovatio-IT</title>
+  <meta name="description" content="42 modelos, 152 ofertas y 8 canales de cafeteras superautomáticas en Chile. Datos públicos al 30 dic 2026.">
   <link rel="canonical" href="https://www.innovatio-it.com/demos/precios">
   <meta name="robots" content="noindex, follow">
   <style>
-@font-face {
-  font-family: "Bricolage Grotesque";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/demos/fonts/bricolage-latin.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Hanken Grotesk";
-  font-style: normal;
-  font-weight: 400 800;
-  font-display: swap;
-  src: url("/demos/fonts/hanken-latin.woff2") format("woff2");
-}
-
-:root {
-  --bg: #f2f2f0;
-  --paper: #ffffff;
-  --ink: #111214;
-  --muted: #646a6f;
-  --line: #d8d8d2;
-  --line-strong: #b9bab4;
-  --accent: #0f4c5c;
-  --accent-soft: #e1ebee;
-  --warn: #8a4b0f;
-  --warn-bg: #fbf1e5;
-  --bad: #7a1f1f;
-  --bad-bg: #fbeceb;
-  --ok: #1d5c3a;
-  --ok-bg: #e7f1ea;
-  --font: "Hanken Grotesk", "Segoe UI", Arial, sans-serif;
-  --display: "Bricolage Grotesque", "Hanken Grotesk", sans-serif;
-  --mono: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
-}
-
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  background: var(--bg);
-  color: var(--ink);
-  font-family: var(--font);
-  font-size: 15px;
-  line-height: 1.55;
-  -webkit-font-smoothing: antialiased;
-}
-a { color: inherit; text-decoration: none; }
-a:hover { text-decoration: underline; }
-button { font: inherit; }
-
-.demo-bar {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 6px 18px;
-  padding: 9px 22px;
-  background: var(--ink);
-  color: #fff;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-.demo-bar span:last-child { color: rgba(255,255,255,0.62); }
-
-.top {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 20px 22px;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-}
-.brand {
-  font-family: var(--display);
-  font-weight: 800;
-  font-size: 18px;
-  letter-spacing: -0.04em;
-}
-.brand span { color: var(--accent); }
-.back {
-  font-size: 13px;
-  color: var(--muted);
-  border-bottom: 1px solid var(--line-strong);
-  padding-bottom: 2px;
-}
-.back:hover { color: var(--ink); text-decoration: none; }
-
-.container { max-width: 1080px; margin: 0 auto; padding: 0 22px 64px; }
-
-.kicker {
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin: 0 0 12px;
-}
-h1, h2, h3 { font-family: var(--display); margin: 0; line-height: 1.02; letter-spacing: -0.03em; }
-h1 { font-size: clamp(2.1rem, 5vw, 4rem); font-weight: 700; max-width: 18ch; }
-h2 { font-size: clamp(1.35rem, 2.4vw, 1.85rem); font-weight: 700; }
-h3 { font-size: 1.1rem; font-weight: 700; letter-spacing: -0.01em; }
-p { margin: 0 0 1em; }
-.lead { font-size: clamp(1.02rem, 1.5vw, 1.2rem); color: #33383c; max-width: 62ch; margin-top: 16px; }
-.small { font-size: 12.5px; color: var(--muted); }
-.mono { font-family: var(--mono); font-size: 12px; }
-
-.hero {
-  padding: 30px 0 34px;
-  border-bottom: 1px solid var(--line);
-  display: grid;
-  grid-template-columns: minmax(0, 1.55fr) minmax(240px, 0.75fr);
-  gap: 34px;
-  align-items: end;
-}
-.hero-meta {
-  border-left: 1px solid var(--line-strong);
-  padding-left: 22px;
-  font-size: 13px;
-  color: var(--muted);
-}
-.hero-meta dt { font-family: var(--mono); text-transform: uppercase; font-size: 10px; letter-spacing: .08em; margin-top: 12px; }
-.hero-meta dt:first-child { margin-top: 0; }
-.hero-meta dd { margin: 2px 0 0; color: var(--ink); font-size: 14px; }
-
-.stats {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 1px;
-  background: var(--line);
-  border: 1px solid var(--line);
-  margin: 26px 0 34px;
-}
-.stat { background: var(--paper); padding: 18px 16px; }
-.stat .num { font-family: var(--display); font-size: 2rem; font-weight: 700; line-height: 1; letter-spacing: -0.05em; }
-.stat .label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); margin-top: 7px; }
-
-.grid-2 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: start; }
-.grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
-
-.card {
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 22px;
-}
-.card.soft { background: var(--accent-soft); border-color: #c9dde3; }
-.card h3 { margin-bottom: 8px; }
-.card p:last-child { margin-bottom: 0; }
-
-.section { margin-top: 38px; }
-.section-head { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 14px; }
-.section-head .small { white-space: nowrap; }
-
-.score {
-  display: flex;
-  align-items: center;
-  gap: 18px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 18px 20px;
-}
-.donut {
-  width: 84px;
-  height: 84px;
-  flex: 0 0 84px;
-  border-radius: 50%;
-  display: grid;
-  place-items: center;
-  font-family: var(--display);
-  font-size: 1.45rem;
-  font-weight: 700;
-  background: conic-gradient(var(--accent) calc(var(--pct) * 1%), #e5e5df 0);
-  position: relative;
-}
-.donut::before {
-  content: "";
-  position: absolute;
-  inset: 8px;
-  border-radius: 50%;
-  background: var(--paper);
-}
-.donut span { position: relative; }
-
-table { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--paper); border: 1px solid var(--line); }
-th, td { text-align: left; vertical-align: top; padding: 10px 11px; border-bottom: 1px solid var(--line); }
-th { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); background: #f8f8f5; font-weight: 700; }
-tr:last-child td { border-bottom: 0; }
-td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
-td strong { font-weight: 650; }
-td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
-
-.badge {
-  display: inline-block;
-  border: 1px solid var(--line-strong);
-  border-radius: 999px;
-  padding: 2px 8px;
-  font-size: 10.5px;
-  font-weight: 700;
-  letter-spacing: 0.03em;
-  white-space: nowrap;
-  line-height: 1.5;
-}
-.badge.alto { border-color: #d5a3a0; background: var(--bad-bg); color: var(--bad); }
-.badge.medio { border-color: #dcc09b; background: var(--warn-bg); color: var(--warn); }
-.badge.bajo { border-color: var(--line-strong); background: #f5f5f2; color: #4e5459; }
-.badge.ok { border-color: #a9c8b5; background: var(--ok-bg); color: var(--ok); }
-.badge.accent { border-color: #a7c7cf; background: var(--accent-soft); color: var(--accent); }
-
-.list { margin: 0; padding-left: 19px; }
-.list li { margin: 0 0 8px; }
-.list li:last-child { margin-bottom: 0; }
-
-.callout {
-  border-left: 3px solid var(--accent);
-  background: var(--paper);
-  padding: 14px 16px;
-  margin: 18px 0;
-  font-size: 13.5px;
-  color: #33383c;
-}
-.callout.warn { border-left-color: #b46a22; }
-
-.timeline { display: grid; gap: 12px; }
-.timeline-item { display: grid; grid-template-columns: 92px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
-.timeline-item:first-child { border-top: 0; }
-.timeline-date { font-family: var(--mono); font-size: 11px; color: var(--accent); padding-top: 3px; }
-.timeline-item h3 { font-size: 1rem; margin-bottom: 3px; }
-.timeline-item p { margin: 0; font-size: 13.5px; color: #33383c; }
-
-.bar-chart { display: flex; align-items: flex-end; gap: 10px; height: 140px; padding: 16px 18px 0; background: var(--paper); border: 1px solid var(--line); border-bottom: 0; }
-.bar-wrap { flex: 1; display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; gap: 6px; }
-.bar { width: 100%; max-width: 46px; background: var(--accent); min-height: 2px; }
-.bar.soft { background: #b7ccd2; }
-.bar-label { font-family: var(--mono); font-size: 10px; color: var(--muted); }
-.chart-caption { background: var(--paper); border: 1px solid var(--line); padding: 8px 18px; font-size: 11.5px; color: var(--muted); display: flex; justify-content: space-between; gap: 10px; }
-
-.alert-list { display: grid; gap: 10px; }
-.alert {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr) auto;
-  gap: 12px;
-  align-items: center;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 12px 14px;
-  font-size: 13px;
-}
-.alert .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--warn); }
-.alert .dot.bad { background: var(--bad); }
-.alert .dot.ok { background: var(--ok); }
-.alert .when { font-family: var(--mono); font-size: 10.5px; color: var(--muted); white-space: nowrap; }
-
-.foot {
-  max-width: 1080px;
-  margin: 0 auto;
-  padding: 22px;
-  border-top: 1px solid var(--line-strong);
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 10px 24px;
-  color: var(--muted);
-  font-size: 12px;
-}
-.foot a { color: var(--ink); border-bottom: 1px solid var(--line-strong); }
-
-.hub-hero { padding: 46px 0 34px; }
-.hub-hero h1 { max-width: 16ch; }
-.hub-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 30px; }
-.hub-card {
-  display: flex;
-  flex-direction: column;
-  min-height: 240px;
-  background: var(--paper);
-  border: 1px solid var(--line);
-  padding: 24px;
-  transition: border-color .2s ease, transform .2s ease;
-}
-.hub-card:hover { border-color: var(--accent); text-decoration: none; transform: translateY(-2px); }
-.hub-card .tag { font-family: var(--mono); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; color: var(--accent); }
-.hub-card h2 { font-size: 1.5rem; margin: 12px 0 8px; }
-.hub-card p { color: #3b4045; font-size: 14px; flex: 1; }
-.hub-card .go { font-size: 13px; font-weight: 650; color: var(--accent); }
-.hub-card .go::after { content: " →"; }
-
-@media (max-width: 760px) {
-  .hero { grid-template-columns: 1fr; align-items: start; }
-  .hero-meta { border-left: 0; border-top: 1px solid var(--line); padding: 14px 0 0; }
-  .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .grid-2, .hub-grid { grid-template-columns: 1fr; }
-  .grid-3 { grid-template-columns: 1fr; }
-  .top { padding: 16px 18px; }
-  .container { padding: 0 18px 48px; }
-  .demo-bar { padding: 8px 18px; }
-  h1 { font-size: clamp(2rem, 11vw, 3rem); }
-  .timeline-item { grid-template-columns: 74px minmax(0, 1fr); gap: 10px; }
-}
-
-@media print {
-  .demo-bar { background: #fff; color: #000; border-bottom: 1px solid #000; }
-  .back, .foot { display: none; }
-  .card, .stat, table { break-inside: avoid; }
-}
-
-
-.table-wrap { width: 100%; overflow-x: auto; }
-.table-wrap table { min-width: 760px; }
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/bricolage-latin.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/hanken-latin.woff2") format("woff2")}
+:root{--bg:#f1e7d8;--paper:#fbf6ec;--ink:#1c1a17;--muted:#6f675b;--line:#cfc2ae;--red:#b63b2b;--teal:#1c5a5a;--gold:#c4913e;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace;--font:"Hanken Grotesk",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--font);font-size:15px;line-height:1.5;-webkit-font-smoothing:antialiased;background-image:radial-gradient(rgba(28,26,23,.07) .7px,transparent .7px);background-size:7px 7px}
+a{color:inherit;text-decoration:none}a:hover{text-decoration:underline}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px 0;border-bottom:1px solid var(--ink)}
+.brand{font-family:var(--display);font-weight:800;font-size:19px;letter-spacing:-.04em}.brand span{color:var(--red)}
+.back{font-size:13px;color:var(--muted)}.back:hover{color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:1.25fr .75fr;gap:40px;align-items:end;padding:52px 0 38px;border-bottom:1px solid var(--line)}
+.kicker{font-family:var(--mono);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);margin:0 0 14px}
+h1{font-family:var(--display);font-size:clamp(3.1rem,7vw,6.7rem);line-height:.86;letter-spacing:-.065em;margin:0;font-weight:700;max-width:10ch}
+h1 em{font-style:normal;color:var(--red)}
+.lead{font-size:18px;color:#4e463b;max-width:55ch;margin:22px 0 0}
+.hero-num{text-align:right;border-left:1px solid var(--line);padding-left:26px}.hero-num b{font-family:var(--display);font-size:clamp(5rem,11vw,8.5rem);line-height:.75;letter-spacing:-.09em;display:block;color:var(--red)}.hero-num span{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:16px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin:26px 0 44px}.stat{background:var(--paper);padding:16px 20px}.stat b{display:block;font-family:var(--display);font-size:2rem;line-height:1;letter-spacing:-.05em}.stat span{display:block;font-size:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em;margin-top:7px}
+.section-head{display:flex;justify-content:space-between;align-items:end;border-bottom:1px solid var(--ink);padding-bottom:12px;margin-bottom:22px}
+h2{font-family:var(--display);font-size:clamp(1.8rem,3.2vw,2.8rem);letter-spacing:-.05em;line-height:1;margin:0}
+.section-head span{font-family:var(--mono);font-size:11px;color:var(--muted);white-space:nowrap}
+.chart{background:var(--paper);border:1px solid var(--line);padding:22px 22px 12px;margin-bottom:42px}
+.scale{position:relative;height:22px;margin-left:180px;border-bottom:1px solid var(--line);font-family:var(--mono);font-size:10px;color:var(--muted)}
+.scale span{position:absolute;bottom:6px;transform:translateX(-50%)}
+.row{display:grid;grid-template-columns:180px 1fr;gap:0;align-items:center;min-height:62px;border-bottom:1px solid var(--line)}.row:last-child{border-bottom:0}
+.name{padding-right:16px}.name b{display:block;font-family:var(--display);font-size:1rem;line-height:1.05;letter-spacing:-.02em}.name span{display:block;font-size:11px;color:var(--muted);margin-top:3px}
+.track{position:relative;height:38px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 1px),rgba(28,26,23,.08) calc(20% - 1px),rgba(28,26,23,.08) 20%)}
+.range{position:absolute;top:15px;height:8px;left:var(--a);width:calc(var(--b) - var(--a));background:var(--teal);border-radius:2px}
+.range::before,.range::after{content:"";position:absolute;top:-5px;width:1px;height:18px;background:var(--teal)}
+.range::before{left:0}.range::after{right:0}
+.dot{position:absolute;top:9px;left:var(--m);width:20px;height:20px;margin-left:-10px;border-radius:50%;background:var(--red);border:3px solid var(--paper);box-shadow:0 0 0 1px var(--red)}
+.rlabel{position:absolute;top:-2px;left:var(--a);font-family:var(--mono);font-size:10px;color:var(--teal);white-space:nowrap}
+.rlabel.end{left:auto;right:calc(100% - var(--b))}
+.range-note{display:flex;gap:18px;flex-wrap:wrap;font-family:var(--mono);font-size:10px;color:var(--muted);padding:14px 0 2px}.range-note i{display:inline-block;width:16px;height:8px;background:var(--teal);margin-right:6px;vertical-align:middle}.range-note b{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--red);margin-right:6px;vertical-align:middle}
+.notes{display:grid;grid-template-columns:1.1fr .9fr;gap:18px;margin-bottom:42px}
+.alert{background:var(--paper);border:1px solid var(--line);padding:18px 20px;display:grid;grid-template-columns:6px 1fr;gap:14px}.alert .bar{width:6px;background:var(--red)}.alert.gold .bar{background:var(--gold)}.alert.green .bar{background:var(--teal)}
+.alert h3{font-family:var(--display);font-size:1.1rem;line-height:1.05;margin:0 0 5px;letter-spacing:-.02em}.alert p{margin:0;color:#5b5246;font-size:13.5px}.alert .tag{font-family:var(--mono);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);display:block;margin-bottom:7px}
+.method{background:var(--ink);color:#f1e7d8;padding:22px 24px}.method h3{font-family:var(--display);font-size:1.3rem;margin:0 0 10px}.method p,.method li{color:#cfc2ae;font-size:13.5px}.method ul{margin:0;padding-left:18px}.method li{margin-bottom:7px}
+.note{border-left:2px solid var(--red);padding:11px 15px;background:rgba(182,59,43,.06);font-size:13px;margin:0 0 40px}
+.foot{max-width:1180px;margin:0 auto;padding:28px;border-top:1px solid var(--ink);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.foot a{color:var(--ink);border-bottom:1px solid var(--red)}
+@media(max-width:820px){.hero{grid-template-columns:1fr;padding-top:40px}.hero-num{text-align:left;border-left:0;border-top:1px solid var(--line);padding:18px 0 0}.stats{grid-template-columns:repeat(2,1fr)}.notes{grid-template-columns:1fr}.row{grid-template-columns:1fr;padding:12px 0}.name{padding:0 0 8px}.scale{margin-left:0}.chart{padding:18px 16px 10px}.row{gap:0}.rlabel{display:none}}
 </style>
 </head>
 <body>
-<div class="demo-bar"><span>Muestra real · cafeteras superautomáticas</span><span>Datos públicos capturados el 30 dic 2026</span></div>
-  <header class="top">
-    <a class="brand" href="https://www.innovatio-it.com/">Innovatio<span>-IT</span></a>
-    <a class="back" href="https://www.innovatio-it.com/demos/">← Volver a demos</a>
-  </header>
-  <main class="container">
-    <section class="hero">
-      <div>
-        <p class="kicker">Monitoreo de precios</p>
-        <h1>Cafeteras superautomáticas en Chile</h1>
-        <p class="lead">42 modelos, 152 ofertas y 8 canales. Una lectura real de precios públicos en retail chileno.</p>
-      </div>
-      <dl class="hero-meta">
-        <dt>Categoría</dt><dd>Cafeteras superautomáticas domésticas</dd>
-        <dt>Datos</dt><dd>30 dic 2026 · 18:00 CLT</dd>
-        <dt>Modelos</dt><dd>42 con stock</dd>
-        <dt>Fuente</dt><dd>Falabella, París, Ripley, Hites, Líder y tiendas oficiales.</dd>
-      </dl>
-    </section>
-
-    <section class="stats" aria-label="Resumen del monitoreo de precios">
-      <div class="stat"><div class="num">42</div><div class="label">Modelos con stock</div></div>
-      <div class="stat"><div class="num">152</div><div class="label">Ofertas</div></div>
-      <div class="stat"><div class="num">8</div><div class="label">Canales</div></div>
-      <div class="stat"><div class="num">11,5%</div><div class="label">Dispersión mediana</div></div>
-    </section>
-
-    <section class="section" style="margin-top:0">
-      <div class="section-head"><h2>Lo que salta</h2><span class="small">Casos verificables</span></div>
-      <div class="alert-list">
-        <div class="alert"><span class="dot bad"></span><div><strong>Thomas SupremaKaffee TH-175DEML</strong><span class="sub">$350.990 en París (vendedor marketplace Moxi) contra $699.990 en el mismo modelo. El precio es de marketplace, no de París directo.</span></div><span class="when">30 DIC</span></div>
-        <div class="alert"><span class="dot"></span><div><strong>Philips Serie 5500 EP5547/90</strong><span class="sub">$599.990 en Falabella y Hites; hasta $899.990 en Falabella y Ripley. Dispersión de 50% entre ofertas con stock.</span></div><span class="when">30 DIC</span></div>
-        <div class="alert"><span class="dot ok"></span><div><strong>Falabella</strong><span class="sub">Tiene el precio mínimo en 19 de los 29 modelos que se venden en dos o más tiendas.</span></div><span class="when">30 DIC</span></div>
-      </div>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>Posicionamiento</h2><span class="small">6 modelos · precios en CLP con IVA</span></div>
-      <div class="table-wrap"><table>
-        <thead><tr><th>Modelo</th><th class="num">Mínimo</th><th class="num">Mediana</th><th class="num">Máximo</th><th class="num">Dispersión</th><th>Tienda más barata</th></tr></thead>
-        <tbody>
-          <tr><td><strong>Philips Serie 1200 EP1224/00</strong></td><td class="num">$239.990</td><td class="num">$259.990</td><td class="num">$299.990</td><td class="num">25%</td><td>Falabella</td></tr>
-          <tr><td><strong>Philips Serie 3300 EP3341/30</strong></td><td class="num">$399.990</td><td class="num">$419.990</td><td class="num">$549.990</td><td class="num">38%</td><td>Falabella</td></tr>
-          <tr><td><strong>Philips Serie 5500 EP5547/90</strong></td><td class="num">$599.990</td><td class="num">$619.990</td><td class="num">$899.990</td><td class="num">50%</td><td>Falabella</td></tr>
-          <tr><td><strong>De'Longhi Magnifica Start</strong></td><td class="num">$499.990</td><td class="num">$599.990</td><td class="num">$699.990</td><td class="num">40%</td><td>Falabella</td></tr>
-          <tr><td><strong>De'Longhi Rivelia</strong></td><td class="num">$1.149.990</td><td class="num">$1.199.990</td><td class="num">$1.199.990</td><td class="num">4%</td><td>Ripley</td></tr>
-          <tr><td><strong>Krups Coffee Crush</strong></td><td class="num">$249.990</td><td class="num">$289.990</td><td class="num">$329.990</td><td class="num">32%</td><td>Falabella</td></tr>
-        </tbody>
-      </table></div>
-      <p class="small" style="margin-top:10px">Solo ofertas con stock. La mediana y el máximo se calculan sobre las ofertas disponibles al momento de la lectura.</p>
-    </section>
-
-    <div class="grid-2 section">
-      <section class="card"><h3>Qué se haría con esto</h3><ol class="list" style="margin-top:10px"><li>Revisar el caso Thomas: el precio de marketplace no es comparable con el de la tienda directa.</li><li>Mirar el rango de la Serie 5500: hay 50% entre la oferta más barata y la más cara.</li><li>Usar Falabella como referencia de mínimo, no como único precio.</li></ol></section>
-      <section class="card soft"><h3>Cómo se obtiene</h3><ul class="list" style="margin-top:10px"><li>Lectura de fichas públicas y JSON-LD de cada tienda.</li><li>Emparejamiento por marca y modelo; se excluyen agotados.</li><li>Se separa marketplace de tienda directa.</li><li>El CSV y el detalle quedan para revisar.</li></ul></section>
+<div class="wrap">
+  <header class="top"><a class="brand" href="https://www.innovatio-it.com/">Innovatio<span>-IT</span></a><a class="back" href="https://www.innovatio-it.com/demos/">← Volver a demos</a></header>
+  <section class="hero">
+    <div><p class="kicker">Cafeteras superautomáticas · Chile · 30 dic 2026</p><h1>El precio mínimo <em>no es</em> el precio.</h1><p class="lead">42 modelos, 152 ofertas y 8 canales. Entre la tienda más barata y la más cara hay hasta 50% de diferencia en el mismo modelo.</p></div>
+    <div class="hero-num"><b>50%</b><span>dispersión máxima</span></div>
+  </section>
+  <section class="stats"><div class="stat"><b>42</b><span>modelos con stock</span></div><div class="stat"><b>152</b><span>ofertas</span></div><div class="stat"><b>8</b><span>canales</span></div><div class="stat"><b>11,5%</b><span>dispersión mediana</span></div></section>
+  <section>
+    <div class="section-head"><h2>Rango de precio por modelo</h2><span>CLP con IVA · 6 de 42 modelos</span></div>
+    <div class="chart">
+      <div class="scale"><span style="left:0">$0</span><span style="left:20%">$250k</span><span style="left:40%">$500k</span><span style="left:60%">$750k</span><span style="left:80%">$1,0M</span><span style="left:100%">$1,25M</span></div>
+      <div class="row"><div class="name"><b>Philips Serie 1200</b><span>EP1224/00</span></div><div class="track"><span class="rlabel">$239.990</span><i class="range" style="--a:19.2%;--b:24%"></i><b class="dot" style="--m:20.8%"></b><span class="rlabel end">$299.990</span></div></div>
+      <div class="row"><div class="name"><b>Krups Coffee Crush</b><span>compacta</span></div><div class="track"><span class="rlabel">$249.990</span><i class="range" style="--a:20%;--b:26.4%"></i><b class="dot" style="--m:23.2%"></b><span class="rlabel end">$329.990</span></div></div>
+      <div class="row"><div class="name"><b>Philips Serie 3300</b><span>EP3341/30</span></div><div class="track"><span class="rlabel">$399.990</span><i class="range" style="--a:32%;--b:44%"></i><b class="dot" style="--m:33.6%"></b><span class="rlabel end">$549.990</span></div></div>
+      <div class="row"><div class="name"><b>De'Longhi Magnifica Start</b><span>ECAM220</span></div><div class="track"><span class="rlabel">$499.990</span><i class="range" style="--a:40%;--b:56%"></i><b class="dot" style="--m:48%"></b><span class="rlabel end">$699.990</span></div></div>
+      <div class="row"><div class="name"><b>Philips Serie 5500</b><span>EP5547/90</span></div><div class="track"><span class="rlabel">$599.990</span><i class="range" style="--a:48%;--b:72%"></i><b class="dot" style="--m:49.6%"></b><span class="rlabel end">$899.990</span></div></div>
+      <div class="row"><div class="name"><b>De'Longhi Rivelia</b><span>tope de gama</span></div><div class="track"><span class="rlabel">$1.149.990</span><i class="range" style="--a:92%;--b:96%"></i><b class="dot" style="--m:96%"></b><span class="rlabel end">$1.199.990</span></div></div>
+      <div class="range-note"><span><i></i>rango mínimo–máximo</span><span><b></b>mediana</span><span>solo ofertas con stock</span></div>
     </div>
-
-    <div class="callout warn" style="margin-top:20px"><strong>Muestra real.</strong> Datos públicos capturados el 30 de diciembre de 2026 en tiendas chilenas. No es un cliente; no hay datos privados.</div>
-  </main>
-  <footer class="foot">
-    <span>Innovatio-IT · Santiago, Chile</span>
-    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres monitorear tu categoría?</a></span>
-  </footer>
-
-  <footer class="foot">
-    <span>Innovatio-IT · Santiago, Chile</span>
-    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres monitorear tu categoría?</a></span>
-  </footer>
+  </section>
+  <section>
+    <div class="section-head"><h2>Lo que salta</h2><span>casos verificables</span></div>
+    <div class="notes">
+      <div>
+        <div class="alert"><div class="bar"></div><div><span class="tag">Caso extremo</span><h3>Thomas SupremaKaffee TH-175DEML</h3><p>$350.990 en París, vendido por el marketplace Moxi, contra $699.990 en el mismo modelo. El precio bajo no es de París directo: hay que revisar garantía y facturación.</p></div></div>
+        <div class="alert gold" style="margin-top:12px"><div class="bar"></div><div><span class="tag">Mismo modelo, dos precios</span><h3>Philips Serie 5500 EP5547/90</h3><p>$599.990 en Falabella y Hites; $899.990 en Falabella y Ripley. La diferencia es de 50% entre ofertas con stock.</p></div></div>
+        <div class="alert green" style="margin-top:12px"><div class="bar"></div><div><span class="tag">Quién manda en mínimo</span><h3>Falabella</h3><p>Tiene el precio más bajo en 19 de los 29 modelos que se venden en dos o más tiendas.</p></div></div>
+      </div>
+      <aside class="method"><h3>Cómo se armó</h3><ul><li>Lectura de fichas públicas y JSON-LD de cada tienda.</li><li>Emparejamiento por marca y modelo; se excluyen agotados.</li><li>Se separa marketplace de tienda directa.</li><li>Datos capturados el 30 de diciembre de 2026, 18:00 CLT.</li></ul></aside>
+    </div>
+  </section>
+  <div class="note"><strong>Muestra real.</strong> Datos públicos de retail chileno. No es un cliente; no hay datos privados. El detalle por modelo y tienda está en el CSV del proyecto.</div>
+</div>
+<footer class="foot"><span>Innovatio-IT · Santiago, Chile</span><span><a href="https://www.innovatio-it.com/contacto">¿Quieres monitorear tu categoría?</a></span></footer>
 </body>
 </html>
