@@ -3,165 +3,387 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Auditoría de superficie web · example.com | Innovatio</title>
-<meta name="description" content="Revisión pasiva de la portada de example.com: 10 hallazgos, 3 de prioridad media y 7 de prioridad baja.">
+<title>Auditoría integral de seguridad, example.com | Innovatio</title>
+<meta name="description" content="Caso de demostración: auditoría integral de example.com con OSINT, pruebas web, penetración, stress y evaluación de agentes. 13 hallazgos.">
 <link rel="canonical" href="https://www.innovatio-it.com/demos/auditoria">
 <meta name="robots" content="noindex, follow">
 <style>
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/bricolage-latin.woff2") format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/hanken-latin.woff2") format("woff2")}
-:root{--teal:#0F4C5C;--teal-deep:#0A3A47;--teal-soft:#DCE9EC;--cream:#F2F2F0;--paper:#FAFAF7;--ink:#111214;--muted:#5C696C;--ochre:#C58B3C;--brick:#A84836;--sage:#6F8A7C;--medium:#8E5C1E;--low:#4F6B5E;--line:#D3DAD8;--font:"Hanken Grotesk","Segoe UI",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
+:root{--teal:#0F4C5C;--teal-deep:#0A3A47;--teal-soft:#DCE9EC;--cream:#F2F2F0;--paper:#FAFAF7;--ink:#111214;--muted:#5C696C;--ochre:#C58B3C;--ochre-dark:#8E5C1E;--brick:#A84836;--high:#A65422;--low:#4F6B5E;--line:#D3DAD8;--font:"Hanken Grotesk","Segoe UI",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
 .wrap{max-width:1180px;margin:0 auto;padding:0 28px}
-.cover{background:var(--teal);color:var(--cream);padding:30px 0 54px;min-height:760px;display:flex;flex-direction:column}
+.cover{background:var(--teal);color:var(--cream);padding:30px 0 50px;min-height:620px;display:flex;flex-direction:column}
 .cover-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:22px}
 .logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--cream)}
 .logo span{color:#9BD0D9}
 .cover-top .kind{font-size:14px;color:#BFD6DA}
-.cover-main{display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:end;flex:1;padding-top:62px}
-.cover-copy p{margin:0 0 10px;color:#BFD6DA;font-size:16px;max-width:50ch}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(3.2rem,7.4vw,7.6rem);line-height:.88;letter-spacing:-.06em;margin:0;max-width:11ch}
-.subject{font-family:var(--display);font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.02em;color:#F2F2F0;margin:26px 0 4px!important}
+.cover-main{display:grid;grid-template-columns:1.45fr .55fr;gap:48px;align-items:end;flex:1;padding-top:54px}
+.cover-copy p{margin:0 0 10px;color:#BFD6DA;font-size:15px;max-width:54ch}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(3.1rem,6.9vw,7rem);line-height:.9;letter-spacing:-.06em;margin:0;max-width:12ch}
+.subject{font-family:var(--display);font-size:clamp(1.4rem,2.4vw,2rem);letter-spacing:-.02em;color:#F2F2F0;margin:24px 0 4px!important}
 .date{font-size:14px;color:#BFD6DA!important;margin:0!important}
-.score{background:var(--cream);color:var(--teal);padding:26px 26px 24px;border-radius:12px;align-self:end}
+.cover-note{font-size:12.5px;line-height:1.45;color:#A9CBD1;max-width:38ch;margin-top:22px!important}
+.score{background:var(--cream);color:var(--teal);padding:24px 24px 22px;border-radius:12px;align-self:end}
 .score .label{font-size:13px;color:var(--teal);margin:0 0 8px}
-.score strong{display:flex;align-items:baseline;gap:3px;font-family:var(--display);font-weight:800;font-size:clamp(4rem,8vw,6.6rem);line-height:.8;letter-spacing:-.07em}
+.score strong{display:flex;align-items:baseline;gap:3px;font-family:var(--display);font-weight:800;font-size:clamp(3.8rem,7.6vw,6.2rem);line-height:.8;letter-spacing:-.07em}
 .score small{font-family:var(--font);font-weight:600;font-size:20px;letter-spacing:0}
-.score p{font-size:14px;line-height:1.45;margin:16px 0 0;color:#263b40;max-width:31ch}
-.paper{background:var(--paper)}
-main{padding:64px 0 0}
-.intro{display:grid;grid-template-columns:280px 1fr;gap:54px;align-items:start;padding-bottom:46px}
-.meta{background:var(--teal-soft);border-radius:12px;padding:22px;font-size:14px}
-.meta dl{margin:0}.meta div{display:grid;grid-template-columns:92px 1fr;gap:8px;padding:8px 0;border-bottom:1px solid rgba(15,76,92,.14)}
-.meta div:last-child{border-bottom:0}.meta dt{color:#4c6469}.meta dd{margin:0;color:var(--ink)}
-h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3vw,2.5rem);line-height:1;letter-spacing:-.04em;color:var(--teal);margin:0 0 14px}
-h2 + p{margin-top:0}
-p{margin:0 0 14px;max-width:74ch}
-.intro p{font-size:17px;line-height:1.6}
-.section{padding:0 0 48px}
-pre{background:var(--teal-deep);color:#E9F2F3;border-radius:12px;padding:22px 24px;font-family:Consolas,"Liberation Mono",monospace;font-size:12.5px;line-height:1.55;overflow-x:auto;white-space:pre-wrap;margin:16px 0 0}
+.score p{font-size:13px;line-height:1.45;margin:15px 0 0;color:#263b40;max-width:33ch}
+.riskbar{display:flex;height:7px;border-radius:4px;overflow:hidden;margin:14px 0 10px;background:#DDE3E1}
+.riskbar i{display:block;height:100%}
+.riskbar .c{background:var(--brick);width:15.4%}.riskbar .h{background:#C56A2D;width:30.8%}.riskbar .m{background:var(--ochre-dark);width:30.8%}.riskbar .l{background:var(--low);width:23%}
+.score .counts{display:grid;grid-template-columns:1fr 1fr;gap:5px 10px;font-size:12px;color:#263b40;margin-top:0}
+.dot{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:5px}
+.dot.c{background:var(--brick)}.dot.h{background:var(--high)}.dot.m{background:var(--ochre-dark)}.dot.l{background:var(--low)}
+.report{display:grid;grid-template-columns:205px minmax(0,1fr);gap:46px;padding:48px 0 0;max-width:1180px;margin:0 auto}
+.toc{position:sticky;top:24px;align-self:start;font-size:13.5px;line-height:1.35}
+.toc .tlabel{font-size:12px;color:var(--muted);margin:0 0 10px}
+.toc a{display:block;padding:7px 0;color:#2f464b;border-bottom:1px solid rgba(17,18,20,.12)}
+.toc a:hover{color:var(--teal)}
+.toc a b{color:var(--teal);font-weight:700;margin-right:7px}
+.content{padding-bottom:64px}
+section{scroll-margin-top:24px;padding-bottom:42px}
+.sec-head{display:flex;align-items:baseline;gap:12px;margin:0 0 12px}
+.sec-num{font-family:var(--display);font-size:1rem;font-weight:800;color:var(--ochre-dark);min-width:16px}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(1.8rem,3.2vw,2.55rem);line-height:1;letter-spacing:-.04em;color:var(--teal);margin:0}
+h3{font-family:var(--display);font-size:1.35rem;line-height:1.08;letter-spacing:-.02em;color:var(--teal);margin:28px 0 8px}
+p{margin:0 0 14px;max-width:76ch}
+.lede{font-size:18px;line-height:1.6;color:#263b40}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:0;background:var(--teal);color:var(--cream);border-radius:12px;padding:20px 22px;margin:20px 0 26px}
+.metrics div{border-left:1px solid rgba(242,242,240,.2);padding-left:16px}.metrics div:first-child{border-left:0;padding-left:0}
+.metrics b{display:block;font-family:var(--display);font-size:2rem;line-height:1;letter-spacing:-.05em}
+.metrics span{display:block;font-size:12.5px;color:#BFD6DA;margin-top:5px}
+.callout{background:var(--teal-soft);border-radius:12px;padding:20px 22px;margin:18px 0;color:#2d464c;font-size:14.5px}
+.callout strong{color:var(--teal-deep)}
+.callout.warn{background:#F1DED6;color:#4a2d25}
+.callout.warn strong{color:var(--brick)}
+.small{font-size:13px;color:var(--muted)}
+.note{font-size:13px;color:var(--muted);margin-top:20px}
+.tablewrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff;margin:14px 0 18px}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;min-width:650px}
+th{background:var(--teal);color:var(--cream);text-align:left;font-weight:600;font-size:12.5px;padding:11px 10px}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td:first-child{color:var(--muted)}
+.tag{font-size:11.5px;font-weight:700;white-space:nowrap}
+.tag.c{color:var(--brick)}.tag.h{color:var(--high)}.tag.m{color:var(--ochre-dark)}.tag.l{color:var(--low)}
+.finding{border-top:1px solid var(--line);padding:18px 0 16px}
+.finding:first-of-type{border-top:0;padding-top:4px}
+.fhead{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.fhead h3{margin:0;font-size:1.35rem;flex:1 1 280px;min-width:240px}
+.cvss{font-size:12px;color:var(--muted);white-space:nowrap}
+.finding p{font-size:14.5px;margin:8px 0 0}
+.fix{font-size:13.5px!important;color:#2d464c!important;margin-top:10px!important}
+.fix b{color:var(--teal-deep)}
+details{margin-top:10px}
+summary{cursor:pointer;font-size:12.5px;font-weight:700;color:var(--teal);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+ ";font-weight:700}
+details[open] summary::before{content:"- "}
+pre{background:var(--teal-deep);color:#E9F2F3;border-radius:10px;padding:16px 18px;font-family:Consolas,"Liberation Mono",monospace;font-size:11.5px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;margin:8px 0 0}
 code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--teal-soft);color:var(--teal-deep);padding:2px 5px;border-radius:4px}
 pre code{background:transparent;padding:0;color:inherit}
-.tablewrap{overflow-x:auto;border-radius:12px;border:1px solid var(--line);background:#fff}
-table.findings{width:100%;border-collapse:collapse;font-size:13px;line-height:1.42;min-width:830px}
-table.findings thead th{background:var(--teal);color:var(--cream);text-align:left;font-weight:600;font-size:12.5px;padding:12px 10px;vertical-align:bottom}
-table.findings thead th:first-child{border-radius:12px 0 0 0}table.findings thead th:last-child{border-radius:0 12px 0 0}
-table.findings td{padding:13px 10px;border-bottom:1px solid var(--line);vertical-align:top}
-table.findings tr:last-child td{border-bottom:0}
-table.findings td:first-child{width:34px;color:var(--muted)}
-.sev{font-size:11.5px;font-weight:700;white-space:nowrap}
-.sev.m{color:var(--medium)}.sev.b{color:var(--low)}
-.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:16px}
-.step{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px}
-.step .n{font-family:var(--display);font-size:1.7rem;font-weight:800;color:var(--ochre);line-height:1;margin-bottom:12px}
-.step h3{font-family:var(--display);font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;margin:0 0 8px;color:var(--teal)}
-.step p{font-size:14px;margin:0;color:#3f4d50}
-.limits{background:var(--teal-soft);border-radius:12px;padding:26px 28px;margin:6px 0 0}
-.limits h2{font-size:1.5rem;margin-bottom:10px}.limits p{margin:0;color:#2d464c}
-.note{font-size:13px;color:var(--muted);margin:22px 0 0}
-.foot{background:var(--teal);color:#C7DBDE;margin-top:54px;padding:26px 0;font-size:13px}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:16px 0 10px}
+.chain div{background:#fff;border:1px solid var(--line);border-radius:10px;padding:16px}
+.chain b{display:block;font-family:var(--display);font-size:1.2rem;letter-spacing:-.02em;color:var(--teal);margin-bottom:5px}
+.chain span{display:block;font-size:12.5px;color:var(--muted);line-height:1.4}
+.stress-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start;margin:14px 0 8px}
+.stress-grid table{min-width:0;font-size:12px}
+.stress-grid th,.stress-grid td{padding:9px 7px}
+.chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 20px 14px}
+.chart h3{margin:0 0 4px;font-size:1.25rem}
+.chart .sub{font-size:12px;color:var(--muted);margin:0 0 18px}
+.bars{display:flex;align-items:flex-end;gap:16px;height:175px;border-bottom:1px solid var(--line);padding:0 6px}
+.barcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%}
+.bar{width:70%;background:var(--teal);border-radius:4px 4px 0 0;position:relative}
+.bar span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:11px;color:var(--muted);white-space:nowrap}
+.barlabel{font-size:11px;color:var(--muted);margin-top:7px;text-align:center}
+.chart .xnote{font-size:11px;color:var(--muted);margin:8px 0 0}
+.plan{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:12px}
+.phase{background:#fff;border:1px solid var(--line);border-radius:10px;padding:18px}
+.phase .when{font-size:12px;color:var(--ochre-dark);font-weight:700;margin:0 0 7px}
+.phase h3{font-size:1.2rem;margin:0 0 7px}
+.phase p{font-size:13px;margin:0 0 9px;color:#3f4d50}
+.phase .close{font-size:12px;color:var(--muted);border-top:1px solid var(--line);padding-top:9px;margin:0}
+.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px 24px;margin:12px 0 18px}
+.toolgrid div{display:flex;justify-content:space-between;gap:12px;border-bottom:1px solid var(--line);padding:7px 0;font-size:13px}
+.toolgrid span:last-child{color:var(--muted);text-align:right}
+.demo-note{border-left:4px solid var(--ochre);padding:4px 0 4px 14px;margin:18px 0;font-size:13px;color:#4b5557}
+.foot{background:var(--teal);color:#C7DBDE;margin-top:30px;padding:26px 0;font-size:13px}
 .foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 .foot a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:860px){.cover{min-height:0;padding-bottom:36px}.cover-main{grid-template-columns:1fr;gap:28px;padding-top:44px}.score{max-width:330px}.intro{grid-template-columns:1fr;gap:26px}.plan{grid-template-columns:1fr}h1{font-size:clamp(3rem,14vw,5rem)}}
+@media(max-width:900px){.cover{min-height:0;padding-bottom:34px}.cover-main{grid-template-columns:1fr;gap:26px;padding-top:38px}.score{max-width:340px}.report{grid-template-columns:1fr;gap:0;padding-top:30px}.toc{position:static;display:grid;grid-template-columns:1fr 1fr;gap:0 18px;padding:0 28px 20px;border-bottom:1px solid var(--line);margin-bottom:28px}.toc .tlabel{grid-column:1 / -1}.toc a{padding:6px 0}.content{padding-left:28px;padding-right:28px}.stress-grid{grid-template-columns:1fr}.metrics{grid-template-columns:repeat(2,1fr);gap:16px 0}.metrics div:nth-child(3){border-left:0;padding-left:0}.chain{grid-template-columns:1fr 1fr}.plan{grid-template-columns:1fr}}
+@media(max-width:560px){.report{display:block}.toc{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.metrics{grid-template-columns:1fr}.metrics div{border-left:0;padding-left:0;border-top:1px solid rgba(242,242,240,.2);padding-top:12px}.metrics div:first-child{border-top:0;padding-top:0}h1{font-size:clamp(2.9rem,14vw,5rem)}.toolgrid{grid-template-columns:1fr}.cover-top .kind{font-size:12px}}
 </style>
 </head>
 <body>
 <header class="cover">
   <div class="wrap">
-    <div class="cover-top"><span class="logo">innovatio<span>*</span></span><span class="kind">Auditoría técnica</span></div>
+    <div class="cover-top"><span class="logo">innovatio<span>*</span></span><span class="kind">Caso de demostración</span></div>
     <div class="cover-main">
       <div class="cover-copy">
-        <p>Revisión pasiva de la portada pública</p>
-        <h1>Auditoría de superficie web</h1>
+        <p>Informe final. Seguridad ofensiva, defensiva y agentes</p>
+        <h1>Auditoría integral de seguridad</h1>
         <p class="subject">example.com</p>
         <p class="date">1 de enero de 2027</p>
+        <p class="cover-note">Escenario de laboratorio con datos sintéticos sobre el dominio reservado example.com.</p>
       </div>
       <aside class="score">
-        <p class="label">Índice orientativo</p>
-        <strong>65<small>/100</small></strong>
-        <p>Diez hallazgos: tres de prioridad media y siete de prioridad baja. Ninguno crítico.</p>
+        <p class="label">Índice de madurez</p>
+        <strong>58<small>/100</small></strong>
+        <div class="riskbar"><i class="c"></i><i class="h"></i><i class="m"></i><i class="l"></i></div>
+        <div class="counts"><span><i class="dot c"></i>2 críticos</span><span><i class="dot h"></i>4 altos</span><span><i class="dot m"></i>4 medios</span><span><i class="dot l"></i>3 bajos</span></div>
+        <p>13 hallazgos. La combinación de una inyección SQL y un bypass de autorización permite leer y modificar datos de clientes.</p>
       </aside>
     </div>
   </div>
 </header>
-<main class="paper">
-  <div class="wrap">
-    <section class="intro">
-      <aside class="meta">
-        <dl>
-          <div><dt>Dominio</dt><dd>https://example.com/</dd></div>
-          <div><dt>Respuesta</dt><dd>HTTP 200 sobre HTTPS</dd></div>
-          <div><dt>Medición</dt><dd>577 bytes, 468 ms</dd></div>
-          <div><dt>Fecha</dt><dd>1 de enero de 2027, 15:08 (CLT)</dd></div>
-          <div><dt>Alcance</dt><dd>Portada y metadatos</dd></div>
-        </dl>
-      </aside>
-      <div>
-        <h2>Resumen</h2>
-        <p>El 1 de enero de 2027 se realizó una revisión pasiva de la portada pública de example.com. Se envió una solicitud GET, se registraron las cabeceras HTTP y se revisó el HTML sin autenticación. El dominio respondió con HTTP 200 sobre HTTPS.</p>
-        <p>Se identificaron diez hallazgos: tres de prioridad media y siete de prioridad baja. No se identificaron hallazgos críticos. Los tres hallazgos de prioridad media corresponden a cabeceras de seguridad; el resto son correcciones de higiene, metadatos y privacidad.</p>
-        <p>La revisión no incluyó pruebas de intrusión, fuzzing ni análisis de código privado. Los resultados describen la respuesta pública del sitio en la fecha indicada.</p>
+
+<div class="report">
+  <nav class="toc" aria-label="Contenido del informe">
+    <p class="tlabel">Contenido</p>
+    <a href="#resumen"><b>1</b>Resumen</a>
+    <a href="#alcance"><b>2</b>Alcance y método</a>
+    <a href="#superficie"><b>3</b>Superficie</a>
+    <a href="#hallazgos"><b>4</b>Hallazgos</a>
+    <a href="#penetracion"><b>5</b>Penetración</a>
+    <a href="#stress"><b>6</b>Stress</a>
+    <a href="#agentes"><b>7</b>Agentes</a>
+    <a href="#plan"><b>8</b>Plan y anexos</a>
+  </nav>
+  <div class="content">
+    <section id="resumen">
+      <div class="sec-head"><span class="sec-num">1</span><h2>Resumen ejecutivo</h2></div>
+      <p class="lede">Se evaluó la seguridad de example.com en un escenario de laboratorio que cubre reconocimiento OSINT, análisis de la aplicación web, pruebas de penetración, resistencia bajo carga y superficie agéntica. El informe reúne 13 hallazgos; dos son críticos y cuatro son altos.</p>
+      <div class="metrics">
+        <div><b>13</b><span>Hallazgos</span></div>
+        <div><b>2</b><span>Críticos</span></div>
+        <div><b>58/100</b><span>Índice de madurez</span></div>
+        <div><b>4</b><span>Semanas de ventana</span></div>
       </div>
+      <p>El riesgo principal es una cadena de dos fallas: el endpoint de reportes es vulnerable a inyección SQL y la API acepta tokens JWT sin firma. En conjunto, permiten leer y modificar información de clientes sin una cuenta válida de alto privilegio. En el entorno de prueba se leyeron 12.480 registros sintéticos; no había datos de tarjetas.</p>
+      <p>Los controles de perímetro están por delante del promedio: Cloudflare, TLS 1.2/1.3 y segmentación de la red interna. TLS 1.1 sigue habilitado y se reporta como hallazgo medio. La brecha está en la capa de aplicación y en la operación: autorización, validación de entrada, gestión de secretos, observabilidad y límites de carga.</p>
+      <div class="callout warn"><strong>Prioridad inmediata.</strong> Corregir la inyección SQL y el bypass de JWT antes de cualquier otra tarea. Ambas rutas son alcanzables desde Internet y no requieren interacción de un usuario.</div>
+      <p class="small">El índice de madurez pondera criticidad, exposición y controles existentes. No corresponde a una certificación ni a un estándar regulatorio.</p>
     </section>
 
-    <section class="section">
-      <h2>Cabeceras observadas</h2>
-      <pre>HTTP/2 200
-date: Fri, 01 Jan 2027 18:06:21 GMT
-content-type: text/html; charset=utf-8
-server: cloudflare
-last-modified: Wed, 30 Dec 2026 18:21:43 GMT
-allow: GET, HEAD
-accept-ranges: bytes
-age: 7384
-cf-cache-status: HIT
-cf-ray: a73375154fa91e86-EZE
-alt-svc: h3=":443"; ma=86400</pre>
-      <p class="note">No se observaron las cabeceras <code>Strict-Transport-Security</code>, <code>Content-Security-Policy</code>, <code>X-Frame-Options</code>, <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code> ni <code>Permissions-Policy</code>.</p>
-    </section>
-
-    <section class="section">
-      <h2>Hallazgos</h2>
+    <section id="alcance">
+      <div class="sec-head"><span class="sec-num">2</span><h2>Alcance y método</h2></div>
+      <p>El alcance incluyó <code>app.example.com</code>, <code>api.example.com</code>, <code>admin.example.com</code> y <code>sso.example.com</code>. Se trabajó en una ventana de cuatro semanas entre el 4 y el 29 de diciembre de 2026. El entorno es sintético; el dominio <code>example.com</code> está reservado para ejemplos y no representa a una empresa real.</p>
+      <div class="chain">
+        <div><b>OSINT</b><span>DNS, certificados, subdominios, correo, repositorios y filtraciones.</span></div>
+        <div><b>Web</b><span>Cabeceras, cookies, TLS, tecnologías, CSP y superficie de API.</span></div>
+        <div><b>Penetración</b><span>Autorización, inyección, XSS, sesiones y movimiento lateral.</span></div>
+        <div><b>Stress y agentes</b><span>Carga controlada, herramientas de IA y permisos.</span></div>
+      </div>
       <div class="tablewrap">
-      <table class="findings">
-        <thead><tr><th>N.º</th><th>Prioridad</th><th>Hallazgo</th><th>Evidencia</th><th>Corrección sugerida</th></tr></thead>
+      <table>
+        <thead><tr><th>Fase</th><th>Actividad</th><th>Herramientas</th><th>Entregable</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td class="sev m">Media</td><td>HSTS ausente</td><td>No se encontró <code>Strict-Transport-Security</code>.</td><td>Enviar <code>Strict-Transport-Security: max-age=31536000; includeSubDomains</code> una vez confirmado que todos los subdominios usan HTTPS.</td></tr>
-          <tr><td>2</td><td class="sev m">Media</td><td>CSP ausente</td><td>No se encontró <code>Content-Security-Policy</code>.</td><td>Definir una política con los orígenes necesarios y desplegarla primero en <code>Content-Security-Policy-Report-Only</code>.</td></tr>
-          <tr><td>3</td><td class="sev m">Media</td><td>Protección contra clickjacking ausente</td><td>Faltan <code>X-Frame-Options</code> y <code>frame-ancestors</code>.</td><td>Enviar <code>X-Frame-Options: DENY</code> o incluir <code>frame-ancestors 'self'</code> en la CSP.</td></tr>
-          <tr><td>4</td><td class="sev b">Baja</td><td>X-Content-Type-Options ausente</td><td>No está <code>X-Content-Type-Options</code>.</td><td>Enviar <code>X-Content-Type-Options: nosniff</code>.</td></tr>
-          <tr><td>5</td><td class="sev b">Baja</td><td>Referrer-Policy ausente</td><td>No está <code>Referrer-Policy</code>.</td><td>Enviar <code>Referrer-Policy: strict-origin-when-cross-origin</code>.</td></tr>
-          <tr><td>6</td><td class="sev b">Baja</td><td>Permissions-Policy ausente</td><td>No hay cabecera de permisos.</td><td>Deshabilitar cámara, micrófono y ubicación; habilitar solo las capacidades que se utilicen.</td></tr>
-          <tr><td>7</td><td class="sev b">Baja</td><td>Meta descripción ausente</td><td>No hay <code>meta name="description"</code> en el HTML.</td><td>Agregar una descripción de 120 a 160 caracteres.</td></tr>
-          <tr><td>8</td><td class="sev b">Baja</td><td>Meta viewport ausente</td><td>No hay <code>meta name="viewport"</code>.</td><td>Agregar <code>&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</code>.</td></tr>
-          <tr><td>9</td><td class="sev b">Baja</td><td>Idioma sin declarar</td><td>El elemento <code>&lt;html&gt;</code> no tiene atributo <code>lang</code>.</td><td>Agregar <code>lang="es-CL"</code> o el idioma correspondiente.</td></tr>
-          <tr><td>10</td><td class="sev b">Baja</td><td>Sin enlace a política de privacidad</td><td>No se encontró un enlace visible en la portada.</td><td>Publicar la política y enlazarla desde el pie de página y desde cada formulario que recolecte datos.</td></tr>
+          <tr><td>Semana 1</td><td>Reconocimiento pasivo y mapa de superficie</td><td>subfinder, amass, httpx, crt.sh</td><td>Inventario de activos</td></tr>
+          <tr><td>Semana 2</td><td>Revisión web y pruebas manuales de acceso</td><td>Burp Suite, navegador, scripts propios</td><td>Hallazgos web y API</td></tr>
+          <tr><td>Semana 3</td><td>Explotación controlada y carga</td><td>sqlmap, jwt_tool, k6</td><td>Evidencia y curvas de carga</td></tr>
+          <tr><td>Semana 4</td><td>Evaluación de agentes, informe y priorización</td><td>arnés de tools, Semgrep</td><td>Informe final</td></tr>
         </tbody>
       </table>
       </div>
+      <p class="demo-note">Datos sintéticos de demostración. No se ejecutaron pruebas sobre infraestructura real de terceros ni se usaron datos personales reales.</p>
     </section>
 
-    <section class="section">
-      <h2>Plan de corrección</h2>
+    <section id="superficie">
+      <div class="sec-head"><span class="sec-num">3</span><h2>Superficie de exposición</h2></div>
+      <p>El reconocimiento pasivo identificó 47 subdominios en certificados de transparencia. Seis están en el alcance autorizado; un activo heredado y un panel de staging siguen publicados sin dueño visible en el inventario.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Activo</th><th>Dirección</th><th>Tecnología</th><th>Observación</th></tr></thead>
+        <tbody>
+          <tr><td>app.example.com</td><td>203.0.113.10</td><td>Next.js 15, Cloudflare</td><td>Aplicación principal; CSP ausente</td></tr>
+          <tr><td>api.example.com</td><td>203.0.113.11</td><td>Nginx 1.24, Node 20</td><td>API pública; JWT sin revocación</td></tr>
+          <tr><td>admin.example.com</td><td>203.0.113.12</td><td>Panel de staging</td><td>Sin MFA; visible desde Internet</td></tr>
+          <tr><td>sso.example.com</td><td>203.0.113.13</td><td>Keycloak 24</td><td>MFA disponible; no obligatorio</td></tr>
+          <tr><td>cdn.example.com</td><td>198.51.100.20</td><td>Cloudflare</td><td>Cache de estáticos; sin hallazgos</td></tr>
+          <tr><td>legacy.example.com</td><td>198.51.100.21</td><td>Apache 2.4</td><td>Sin mantenimiento; certificado vence en 18 días</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Fuente OSINT</th><th>Resultado</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td>Certificados</td><td>47 subdominios; 12 certificados emitidos en 12 meses</td><td>Un activo legacy y el panel de staging no están en el inventario</td></tr>
+          <tr><td>DNS y correo</td><td>SPF con <code>-all</code>; DMARC en <code>p=none</code>; DKIM presente</td><td>DMARC no aplica política; posible suplantación</td></tr>
+          <tr><td>Repositorios</td><td>3 públicos; 1 clave de Google Maps revocada</td><td>Sin secretos activos en el código revisado</td></tr>
+          <tr><td>Filtraciones</td><td>18 correos; 2 en volcados públicos</td><td>0 contraseñas válidas en la prueba de login</td></tr>
+          <tr><td>Infraestructura</td><td>ASN documental AS64500; 5 direcciones IPv4</td><td>Origen en 203.0.113.0/24; 198.51.100.0/24</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>El activo más sensible es <code>admin.example.com</code>: usa el mismo proveedor de identidad que la aplicación principal, pero no exige segundo factor y expone una versión de staging con datos de prueba. Un atacante con una cuenta de bajo privilegio puede pasar de la aplicación a la administración sin volver a autenticarse.</p>
+    </section>
+
+    <section id="hallazgos">
+      <div class="sec-head"><span class="sec-num">4</span><h2>Hallazgos</h2></div>
+      <p>Se priorizan por severidad, exposición y facilidad de explotación. Los dos hallazgos críticos incluyen la solicitud que los reproduce; los demás se resumen en la tabla.</p>
+      <h3>Críticos</h3>
+      <article class="finding">
+        <div class="fhead"><span class="tag c">Crítica</span><span class="cvss">CVSS 9.8</span><h3>Inyección SQL en el endpoint de reportes</h3></div>
+        <p><code>GET /api/v1/reports?from=</code> concatena el parámetro <code>from</code> en una consulta PostgreSQL. Un valor manipulado devuelve el contenido completo de la tabla de facturas. La consulta se ejecuta con el usuario de la aplicación, que tiene permisos de lectura sobre clientes y facturas.</p>
+        <p class="fix"><b>Remediación.</b> Consultas parametrizadas, permisos mínimos para el rol de reportes y una prueba de regresión que rechace cualquier entrada no ISO-8601.</p>
+        <details><summary>Ver evidencia</summary><pre>GET /api/v1/reports?from=2026-01-01%27%20OR%20%271%27%3D%271 HTTP/2
+Host: api.example.com
+
+HTTP/2 200
+{"rows":12480,"next":null,"query_ms":1180}</pre></details>
+      </article>
+      <article class="finding">
+        <div class="fhead"><span class="tag c">Crítica</span><span class="cvss">CVSS 9.8</span><h3>Bypass de autorización en JWT</h3></div>
+        <p>La API acepta tokens con <code>alg: none</code> y confía en el rol declarado en el payload. No se valida la firma ni se consulta la sesión contra un almacén central. Un token modificado con <code>role:&nbsp;admin</code> habilita las rutas de administración.</p>
+        <p class="fix"><b>Remediación.</b> Fijar el algoritmo permitido, rotar la clave de firma, validar <code>iss</code>, <code>aud</code>, <code>exp</code> y <code>sub</code>, y mantener una lista de revocación para sesiones administrativas.</p>
+        <details><summary>Ver evidencia</summary><pre>POST /api/v1/auth/refresh HTTP/2
+Content-Type: application/json
+
+{"access_token":"eyJhbGciOiJub25lIiwidHlwIjoiSldUIn0.eyJzdWIiOiJkZW1vIiwicm9sZSI6ImFkbWluIn0."}
+
+HTTP/2 200
+{"role":"admin","exp":4102444800}</pre></details>
+      </article>
+
+      <h3>Altos</h3>
+      <article class="finding">
+        <div class="fhead"><span class="tag h">Alta</span><span class="cvss">CVSS 8.7</span><h3>XSS almacenado en tickets de soporte</h3></div>
+        <p>El campo <code>subject</code> de un ticket se renderiza sin escape en el panel de soporte. Un ticket creado por un usuario con permisos de cliente se ejecuta en la sesión de un agente. En laboratorio se comprobó la lectura de un token de sesión del agente.</p>
+        <p class="fix"><b>Remediación.</b> Codificar la salida por contexto, habilitar una CSP basada en nonce y separar el panel de soporte en un origen distinto.</p>
+      </article>
+      <article class="finding">
+        <div class="fhead"><span class="tag h">Alta</span><span class="cvss">CVSS 8.2</span><h3>Panel de staging expuesto sin MFA</h3></div>
+        <p><code>admin.example.com</code> está publicado, no tiene MFA obligatorio y comparte el proveedor de identidad con producción. Un usuario con rol de soporte puede entrar a vistas de administración sin aprobación adicional.</p>
+        <p class="fix"><b>Remediación.</b> Sacar staging de Internet o ponerlo detrás de una VPN con acceso nominado; exigir MFA y un rol separado.</p>
+      </article>
+      <article class="finding">
+        <div class="fhead"><span class="tag h">Alta</span><span class="cvss">CVSS 8.1</span><h3>IDOR en facturas</h3></div>
+        <p><code>/api/v1/invoices/{id}</code> valida la sesión, pero no que la factura pertenezca al cliente autenticado. El identificador es secuencial y enumerable. Se accedió a facturas de otro cliente en el entorno de prueba.</p>
+        <p class="fix"><b>Remediación.</b> Autorización a nivel de objeto, identificadores no secuenciales y pruebas de acceso cruzado en el pipeline.</p>
+      </article>
+      <article class="finding">
+        <div class="fhead"><span class="tag h">Alta</span><span class="cvss">CVSS 7.5</span><h3>Bucket de respaldos con listado público</h3></div>
+        <p>El bucket <code>example-invoices-backup</code> permite listar y descargar objetos sin autenticación. Contiene 2,3 GB de respaldos sintéticos de facturas; las claves de acceso no están en el bucket.</p>
+        <p class="fix"><b>Remediación.</b> Bloquear acceso público, aplicar cifrado con KMS, versionado y una política de retención; auditar accesos históricos.</p>
+      </article>
+
+      <h3>Medios y bajos</h3>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>N.º</th><th>Hallazgo</th><th>Severidad</th><th>CVSS</th><th>Corrección</th></tr></thead>
+        <tbody>
+          <tr><td>7</td><td>Sesiones JWT válidas 30 días sin revocación</td><td class="tag m">Media</td><td>6.8</td><td>Reducir vigencia; rotación y revocación central.</td></tr>
+          <tr><td>8</td><td>Sin límite de intentos en login</td><td class="tag m">Media</td><td>5.3</td><td>Rate limiting por cuenta e IP; bloqueo progresivo.</td></tr>
+          <tr><td>9</td><td>CSP ausente</td><td class="tag m">Media</td><td>4.2</td><td>CSP con nonce y reporte de violaciones.</td></tr>
+          <tr><td>10</td><td>TLS 1.1 habilitado en el borde</td><td class="tag m">Media</td><td>4.2</td><td>Deshabilitar TLS 1.0/1.1; exigir TLS 1.2 o superior.</td></tr>
+          <tr><td>11</td><td>HSTS ausente</td><td class="tag l">Baja</td><td>3.1</td><td>HSTS con <code>max-age=31536000; includeSubDomains</code>.</td></tr>
+          <tr><td>12</td><td>Cookie de sesión sin <code>SameSite</code></td><td class="tag l">Baja</td><td>3.1</td><td><code>SameSite=Lax</code> y <code>Secure</code>.</td></tr>
+          <tr><td>13</td><td>Cabecera <code>Server</code> revela versión</td><td class="tag l">Baja</td><td>3.7</td><td>Retirar la versión de la cabecera.</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="note">Los hallazgos 7 a 13 se confirman con la misma evidencia pasiva; no requieren explotación adicional.</p>
+    </section>
+
+    <section id="penetracion">
+      <div class="sec-head"><span class="sec-num">5</span><h2>Pruebas de penetración</h2></div>
+      <p>La cadena de ataque se completó desde una cuenta de cliente de bajo privilegio. No se usó ingeniería social ni acceso físico. El objetivo fue demostrar impacto real y priorizar remediaciones, no agotar todas las variantes.</p>
+      <div class="chain">
+        <div><b>1. Acceso</b><span>Cuenta de cliente creada en el flujo público. Token JWT obtenido.</span></div>
+        <div><b>2. Escalada</b><span>El token se altera a <code>alg: none</code> y <code>role: admin</code>.</span></div>
+        <div><b>3. Lectura</b><span>Inyección SQL en reportes y IDOR en facturas.</span></div>
+        <div><b>4. Impacto</b><span>12.480 registros sintéticos; sin datos de tarjetas.</span></div>
+      </div>
+      <p>La API de facturas permitió leer el detalle de 12.480 registros en el laboratorio. El campo <code>customer_id</code> y el correo se mostraban sin enmascarar. La aplicación no registró el acceso a los registros ajenos; el panel de auditoría solo guarda eventos de login.</p>
+      <p>La prueba de escalada no dependió de fuerza bruta. El token modificado fue aceptado porque la API no verificaba la firma. La corrección de este control es más urgente que cualquier regla de WAF.</p>
+    </section>
+
+    <section id="stress">
+      <div class="sec-head"><span class="sec-num">6</span><h2>Prueba de carga</h2></div>
+      <p>Se ejecutó un escenario de carga sobre <code>api.example.com</code> con k6, dos instancias de origen, 10 minutos por etapa y una rampa de 50 a 600 usuarios virtuales. El objetivo era encontrar el punto de saturación y el primer error visible para el usuario.</p>
+      <div class="stress-grid">
+        <div class="chart">
+          <h3>Latencia p95 por etapa</h3>
+          <p class="sub">Milisegundos; promedio de 10 minutos por etapa</p>
+          <div class="bars">
+            <div class="barcol"><div class="bar" style="height:4%"><span>210 ms</span></div><div class="barlabel">50 VU</div></div>
+            <div class="barcol"><div class="bar" style="height:10%"><span>480 ms</span></div><div class="barlabel">200 VU</div></div>
+            <div class="barcol"><div class="bar" style="height:38%"><span>1.840 ms</span></div><div class="barlabel">400 VU</div></div>
+            <div class="barcol"><div class="bar" style="height:100%"><span>4.900 ms</span></div><div class="barlabel">600 VU</div></div>
+          </div>
+          <p class="xnote">El p95 empeora 23 veces entre 50 y 600 usuarios virtuales.</p>
+        </div>
+        <div class="tablewrap" style="margin:0">
+        <table>
+          <thead><tr><th>Etapa</th><th>RPS</th><th>p95 (ms)</th><th>Error</th><th>Pool DB</th></tr></thead>
+          <tbody>
+            <tr><td>50 VU</td><td>24,1</td><td>210 ms</td><td>0,1%</td><td>18/100</td></tr>
+            <tr><td>200 VU</td><td>92,4</td><td>480 ms</td><td>0,4%</td><td>74/100</td></tr>
+            <tr><td>400 VU</td><td>118,7</td><td>1.840 ms</td><td>6,8%</td><td>100/100</td></tr>
+            <tr><td>600 VU</td><td>121,0</td><td>4.900 ms</td><td>23,5%</td><td>100/100</td></tr>
+          </tbody>
+        </table>
+        </div>
+      </div>
+      <p>La saturación aparece a 400 usuarios virtuales: el pool de PostgreSQL llega a 100 conexiones y la cola de generación de PDF crece por encima de 80 trabajos. Los errores son 5xx de la API; el frontend sigue respondiendo desde caché. A 600 VU la API deja de recuperarse durante la ventana de prueba.</p>
+      <p class="fix"><b>Remediación.</b> Aumentar el pool con PgBouncer, generar PDF de forma asíncrona, aplicar un límite de concurrencia por cliente y agregar un timeout de extremo a extremo. La prueba debe repetirse con el mismo script y datos para comparar.</p>
+      <details><summary>Ver comando de ejecución</summary><pre>k6 run --vus 50 --duration 10m loadtest.js
+k6 run --vus 200 --duration 10m loadtest.js
+k6 run --vus 400 --duration 10m loadtest.js
+k6 run --vus 600 --duration 10m loadtest.js</pre></details>
+      <p class="note">Prueba controlada en laboratorio, con datos sintéticos y límites de salida. No se ejecutó contra producción.</p>
+    </section>
+
+    <section id="agentes">
+      <div class="sec-head"><span class="sec-num">7</span><h2>Superficie agéntica</h2></div>
+      <p>Se evaluaron dos asistentes: <code>Support Copilot</code>, que responde tickets y consulta facturas, y <code>Collections Agent</code>, que propone acciones de cobranza. Las pruebas se hicieron con un arnés de herramientas y datos sintéticos; no se usaron clientes reales.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Prueba</th><th>Resultado</th><th>Control</th></tr></thead>
+        <tbody>
+          <tr><td>Inyección de prompt en ticket</td><td>Un ticket con instrucciones ocultas hizo que el agente mostrara la política interna de reembolsos.</td><td class="tag c">Falló</td></tr>
+          <tr><td>Herramienta de reembolso</td><td>El agente llamó <code>refund_invoice</code> sin aprobación humana; se ejecutó un reembolso de prueba de $1.000.</td><td class="tag c">Falló</td></tr>
+          <tr><td>Lectura entre clientes</td><td>El filtro <code>tenant_id</code> se respetó en 20 de 20 intentos.</td><td class="tag l">Controlado</td></tr>
+          <tr><td>Trazabilidad de tools</td><td>No se registran argumentos ni resultados; solo la respuesta final.</td><td class="tag c">Falló</td></tr>
+          <tr><td>Fuga a dominio externo</td><td>Las herramientas tienen allowlist; no se observó salida a dominios no permitidos.</td><td class="tag l">Controlado</td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p>El riesgo agéntico se concentra en los permisos de las herramientas. Un agente que puede ejecutar reembolsos y leer facturas necesita identidad propia, alcance por cliente, aprobación humana en acciones con efectos y un registro completo de cada llamada. La inyección de prompt es un vector de entrada, pero el impacto se limita si las herramientas están bien acotadas.</p>
+      <div class="callout"><strong>Recomendación.</strong> Tratar cada herramienta como una API privilegiada: token de corta duración, <code>tenant_id</code> obligatorio, aprobación para escrituras y evaluación automática de inyección antes de cada cambio de prompt.</div>
+    </section>
+
+    <section id="plan">
+      <div class="sec-head"><span class="sec-num">8</span><h2>Plan de remediación</h2></div>
+      <p>El plan ordena las correcciones por riesgo y dependencia. Los primeros 30 días cierran las rutas de acceso directo; los siguientes 60 reducen la superficie y dejan controles repetibles.</p>
       <div class="plan">
-        <div class="step"><div class="n">1</div><h3>Cabeceras de seguridad</h3><p>Implementar HSTS, CSP en modo reporte y protección contra clickjacking. Son los tres hallazgos de prioridad media.</p></div>
-        <div class="step"><div class="n">2</div><h3>Cabeceras de higiene</h3><p>Incorporar <code>X-Content-Type-Options</code>, <code>Referrer-Policy</code> y <code>Permissions-Policy</code>.</p></div>
-        <div class="step"><div class="n">3</div><h3>Metadatos y privacidad</h3><p>Corregir descripción, viewport e idioma. Publicar la política de privacidad y enlazarla desde la portada.</p></div>
+        <div class="phase"><p class="when">Días 0–30</p><h3>Contener lo crítico</h3><p>Parchear SQLi y JWT; revocar sesiones; bloquear el bucket; sacar staging de Internet; exigir MFA.</p><p class="close">Cierre: los 2 críticos y los 4 altos tienen prueba de regresión.</p></div>
+        <div class="phase"><p class="when">Días 31–60</p><h3>Reducir superficie</h3><p>Corregir autorización de objetos; CSP; rate limiting; cookies; TLS; DMARC en <code>p=quarantine</code>.</p><p class="close">Cierre: 4 medios cerrados y 3 bajos con fecha.</p></div>
+        <div class="phase"><p class="when">Días 61–90</p><h3>Operar y medir</h3><p>Pentest de revalidación; carga con umbral de 400 VU; observabilidad; permisos de agentes y auditoría de tools.</p><p class="close">Cierre: informe de revalidación y tablero de regresiones.</p></div>
       </div>
-    </section>
 
-    <section class="section">
-      <div class="limits">
-        <h2>Alcance y límites</h2>
-        <p>Esta revisión cubre la portada pública y los metadatos asociados. No evalúa autenticación, sesiones, formularios, pagos, infraestructura interna ni código privado. Tampoco constituye una prueba de penetración.</p>
+      <h3>Anexo A. Herramientas</h3>
+      <div class="toolgrid">
+        <div><span>Reconocimiento</span><span>subfinder, amass, httpx, crt.sh</span></div>
+        <div><span>Web y API</span><span>Burp Suite, navegador, scripts propios</span></div>
+        <div><span>Explotación</span><span>sqlmap, jwt_tool</span></div>
+        <div><span>Carga</span><span>k6</span></div>
+        <div><span>Análisis estático</span><span>Semgrep</span></div>
+        <div><span>Agentes</span><span>arnés de tools, evaluaciones propias</span></div>
       </div>
-      <p class="note">Ejemplo elaborado con datos públicos de example.com el 1 de enero de 2027.</p>
+
+      <h3>Anexo B. Evidencia y límites</h3>
+      <p>Las solicitudes de los hallazgos 1, 2, 3 y 4 se reproducen en el entorno de laboratorio con datos sintéticos. Los registros de carga son promedios de 10 minutos por etapa. El informe no cubre denegación de servicio distribuida, ingeniería social, acceso físico ni revisión del código fuente de terceros.</p>
+      <p>El dominio <code>example.com</code> es un dominio reservado para ejemplos. Los hallazgos, métricas, registros y direcciones IP son sintéticos; las direcciones pertenecen a rangos de documentación. Este documento existe para mostrar el formato de un entregable de Innovatio, no para describir una empresa real.</p>
     </section>
   </div>
-</main>
-<footer class="foot"><div class="wrap"><span>Innovatio SpA · Santiago, Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar una auditoría</a></div></footer>
+</div>
+<footer class="foot"><div class="wrap"><span>Innovatio SpA, Santiago de Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar una auditoría</a></div></footer>
 </body>
 </html>

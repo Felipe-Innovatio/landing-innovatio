@@ -49,6 +49,7 @@ td:first-child{width:34px;color:var(--muted)}
 .phase h3{font-family:var(--display);font-size:1.25rem;line-height:1.05;letter-spacing:-.02em;color:var(--teal);margin:0 0 8px}
 .phase p{font-size:14px;margin:0 0 10px;color:#3f4d50}
 .phase .close{font-size:12.5px;color:var(--muted);border-top:1px solid var(--line);padding-top:10px;margin:0}
+pre{background:var(--teal-deep);color:#E9F2F3;border-radius:10px;padding:16px 18px;font-family:Consolas,"Liberation Mono",monospace;font-size:12px;line-height:1.5;overflow-x:auto;white-space:pre-wrap;margin:12px 0 0}
 code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--teal-soft);color:var(--teal-deep);padding:2px 5px;border-radius:4px}
 .note{background:var(--teal-soft);border-radius:12px;padding:22px 24px;font-size:14px;color:#2d464c;margin-top:10px}
 .note strong{color:var(--teal-deep)}
@@ -62,7 +63,7 @@ code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background
 <div class="wrap">
   <header class="top"><a class="logo" href="https://www.innovatio-it.com/">innovatio<span>*</span></a><span class="kind">Diagnóstico de sistema</span><a class="back" href="https://www.innovatio-it.com/demos">Volver a informes</a></header>
   <article class="sheet">
-    <div class="mast"><span>Innovatio SpA</span><span>Revisión técnica · 1 de enero de 2027</span></div>
+    <div class="mast"><span>Innovatio SpA</span><span>Datos al 30 dic 2026. Revisión: 1 ene 2027</span></div>
     <h1>Diagnóstico del pipeline de monitoreo de precios</h1>
     <p class="dek">Revisión del repositorio y de las salidas del sistema al 30 de diciembre de 2026.</p>
     <section class="band">
@@ -78,6 +79,27 @@ code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background
       <p>Se identificaron cinco riesgos; dos se clasifican como críticos. No existe un historial de ejecuciones y la ejecución no está programada. Sin historial no es posible comparar períodos; sin ejecución programada, la continuidad depende de intervención humana.</p>
     </section>
 
+
+    <section class="block">
+      <h2>Estado verificado</h2>
+      <p>El repositorio tiene 1.523 líneas en nueve scripts. La suite de verificación pasa y confirma la integridad del dataset, la compilación de los scripts y la consistencia del informe. No hay pruebas unitarias por scraper ni un archivo de dependencias reproducible.</p>
+      <pre>datos e informe OK: 42 modelos, 152 ofertas, 8 canales
+OK  integridad de datos e informe
+OK  scripts compilan
+
+VERIFY OK</pre>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Comprobación</th><th>Resultado</th><th>Alcance</th></tr></thead>
+        <tbody>
+          <tr><td>Dataset</td><td>42 modelos, 152 ofertas, 8 canales</td><td>Integridad y conteos</td></tr>
+          <tr><td>Informe</td><td>HTML, Markdown y CSV consistentes</td><td>Salida generada</td></tr>
+          <tr><td>Compilación</td><td>Los nueve scripts compilan</td><td>Sintaxis</td></tr>
+          <tr><td>Historial</td><td>0 ejecuciones guardadas</td><td>Sin historial</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
     <section class="block">
       <h2>Mapa del sistema</h2>
       <div class="figure">
@@ -87,7 +109,7 @@ code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background
           <path d="M20 34 L820 34" stroke="#A84836" stroke-width="1" stroke-dasharray="5 5"/>
           <rect x="20" y="76" width="175" height="86" rx="8" fill="#DCE9EC" stroke="#0F4C5C" stroke-width="1.2"/>
           <text x="34" y="102" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F4C5C">retail.py</text>
-          <text x="34" y="122" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" fill="#3f4d50">Cinco retail y tiendas</text>
+          <text x="34" y="122" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" fill="#3f4d50">Cinco cadenas de retail</text>
           <text x="34" y="140" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" fill="#3f4d50">oficiales</text>
           <rect x="235" y="76" width="185" height="86" rx="8" fill="#DCE9EC" stroke="#0F4C5C" stroke-width="1.2"/>
           <text x="249" y="102" font-family="Bricolage Grotesque, Arial, sans-serif" font-size="16" font-weight="700" fill="#0F4C5C">build_dataset.py</text>
@@ -107,7 +129,7 @@ code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background
           <text x="20" y="230" font-family="Hanken Grotesk, Arial, sans-serif" font-size="12" fill="#8E5C1E" font-weight="700">Sin historial: cada ejecución reemplaza los archivos de salida</text>
           <text x="20" y="270" font-family="Consolas, monospace" font-size="12" fill="#5C696C">Comando de verificación: bash verify/run_all.sh</text>
         </svg>
-        <p class="figcap">Figura 1. El pipeline tiene cuatro etapas. La ejecución y el historial son los dos procesos ausentes.</p>
+        <p class="figcap">Figura 1. Flujo principal. <code>score.py</code> y <code>build_reputation.py</code> alimentan las etapas de análisis; la ejecución y el historial son los dos procesos ausentes.</p>
       </div>
     </section>
 
@@ -127,6 +149,21 @@ code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background
       </div>
     </section>
 
+
+    <section class="block">
+      <h2>Deuda técnica</h2>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Frente</th><th>Evidencia</th><th>Corrección</th></tr></thead>
+        <tbody>
+          <tr><td>Reproducibilidad</td><td>No hay <code>requirements.txt</code>, lockfile ni contenedor. El entorno depende de la máquina.</td><td>Publicar un <code>pyproject.toml</code> con versiones fijas y una imagen de ejecución.</td></tr>
+          <tr><td>Cobertura</td><td>La verificación valida integridad, pero no hay pruebas unitarias por scraper.</td><td>Fixtures por tienda y una prueba que falle si un scraper devuelve cero productos.</td></tr>
+          <tr><td>Tamaño</td><td>1.523 líneas en nueve scripts; <code>make_report.py</code> concentra presentación y reglas.</td><td>Separar render de scoring y mover reglas a <code>score.py</code>.</td></tr>
+          <tr><td>Observabilidad</td><td>No hay logs estructurados ni duración por etapa.</td><td>Log JSON por ejecución con tiempos, conteos y errores por tienda.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
     <section class="block">
       <h2>Plan de 90 días</h2>
       <div class="plan">
@@ -136,10 +173,25 @@ code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background
       </div>
     </section>
 
+
+    <section class="block">
+      <h2>Automatización agéntica</h2>
+      <p>El sistema es un candidato para un agente operativo, con permisos por fase. La primera etapa no debe escribir en el repositorio; el valor está en ejecutar, comparar y resumir.</p>
+      <div class="tablewrap">
+      <table>
+        <thead><tr><th>Fase</th><th>Tarea</th><th>Permiso</th><th>Criterio de cierre</th></tr></thead>
+        <tbody>
+          <tr><td>Semanas 1–4</td><td>Ejecutar la verificación semanal y resumir cambios contra la corrida anterior.</td><td>Solo lectura</td><td>Informe con diff, alertas y enlace a la corrida.</td></tr>
+          <tr><td>Semanas 5–8</td><td>Proponer cambios de scraper y pruebas cuando una tienda cambie.</td><td>Borrador de PR</td><td>PR con fixture y aprobación humana.</td></tr>
+          <tr><td>Semanas 9–12</td><td>Emitir alertas de precio y informe mensual.</td><td>Escritura en datos, no en código</td><td>Aprobación para cambios de umbral y registro de cada acción.</td></tr>
+        </tbody>
+      </table>
+      </div>
+    </section>
     <div class="note"><strong>Alcance.</strong> Revisión del repositorio propio y de sus salidas al 30 de diciembre de 2026. El documento no contiene datos privados de terceros.</div>
     <p style="font-size:13px;color:var(--muted);margin-top:20px">Ejemplo elaborado con datos internos del proyecto de monitoreo de precios.</p>
   </article>
 </div>
-<footer class="foot"><div class="wrap"><span>Innovatio SpA · Santiago, Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar un diagnóstico</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Innovatio SpA, Santiago de Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar un diagnóstico</a></div></footer>
 </body>
 </html>

@@ -5,24 +5,24 @@ import Link from "next/link";
 export const metadata: Metadata = {
   title: "Informes de ejemplo",
   description:
-    "Cuatro entregables de Innovatio hechos con datos reales: auditoría web, monitoreo mensual, precios de cafeteras y diagnóstico de sistema.",
+    "Cuatro entregables de ejemplo de Innovatio: auditoría integral, monitoreo mensual, precios de cafeteras y diagnóstico de sistema.",
   alternates: { canonical: "/demos" },
 };
 
 const demos = [
   {
-    title: "Auditoría de superficie web",
-    subject: "example.com, 1 de enero de 2027",
+    title: "Auditoría integral de seguridad",
+    subject: "example.com, caso de demostración",
     description:
-      "Revisión pasiva de la portada: cabeceras HTTP, metadatos, diez hallazgos priorizados y plan de corrección.",
+      "Caso de demostración: OSINT, 13 hallazgos, penetración, stress y evaluación de agentes. Índice de madurez 58/100.",
     href: "/demos/auditoria",
     preview: "/demos/previews/auditoria.png",
   },
   {
     title: "Monitoreo mensual",
-    subject: "example.com, 1 de enero de 2027",
+    subject: "example.com, diciembre de 2026",
     description:
-      "Primera medición del sitio: índice orientativo, hallazgos abiertos y comparación programada para febrero.",
+      "Caso de demostración: 30 días, 6 endpoints y 43 checks. 99,97% de disponibilidad, un incidente y 13 hallazgos abiertos.",
     href: "/demos/monitoreo",
     preview: "/demos/previews/monitoreo.png",
   },
@@ -30,7 +30,7 @@ const demos = [
     title: "Cafeteras superautomáticas en Chile",
     subject: "Nota de mercado, 30 de diciembre de 2026",
     description:
-      "42 modelos, 152 ofertas y 8 canales. Rangos de precio, dispersión entre tiendas y casos de hasta 50% de diferencia.",
+      "42 modelos, 152 ofertas y 8 canales. Rangos, segmentos, dispersión de hasta 99% y anexo con los 42 modelos.",
     href: "/demos/precios",
     preview: "/demos/previews/precios.png",
   },
@@ -38,7 +38,7 @@ const demos = [
     title: "Pipeline de monitoreo de precios",
     subject: "Diagnóstico de sistema, 1 de enero de 2027",
     description:
-      "Estado del pipeline, cinco riesgos priorizados y un plan de 90 días para incorporar historial y ejecución programada.",
+      "Estado verificado, deuda técnica, cinco riesgos y plan de 90 días con automatización agéntica.",
     href: "/demos/diagnostico",
     preview: "/demos/previews/diagnostico.png",
   },
@@ -55,18 +55,18 @@ export default function DemosPage() {
               Informes de ejemplo
             </h1>
             <p className="mt-7 text-[18px] leading-relaxed text-[#CFE2E6] max-w-[58ch]">
-              Cuatro entregables hechos con datos reales: dos informes sobre un dominio
-              público, una nota de precios y un diagnóstico de sistema propio. Cada uno
-              abre su informe completo.
+              Cuatro entregables de ejemplo: dos casos de demostración sobre un dominio
+              de laboratorio, una nota con precios públicos y un diagnóstico de un sistema
+              propio. Cada uno abre su informe completo.
             </p>
           </div>
           <nav aria-label="Contenido" className="hidden md:block border-t border-white/25 pt-5">
-            <p className="text-[13px] text-[#A9CBD1]">Contenido</p>
+            <p className="text-[13px] text-[#C7DDE1]">Contenido</p>
             <ol className="mt-4 text-[16px] leading-snug">
               {demos.map((demo, i) => (
                 <li key={demo.href} className="py-3 border-b border-white/15 last:border-0">
                   <Link href={demo.href} className="hover:text-[#9BD0D9] transition-colors">
-                    <span className="text-[#A9CBD1] mr-3">{i + 1}</span>
+                    <span className="text-[#C7DDE1] mr-3">{i + 1}</span>
                     {demo.title}
                   </Link>
                 </li>
@@ -82,7 +82,7 @@ export default function DemosPage() {
             <Link
               key={demo.href}
               href={demo.href}
-              className={`group flex flex-col gap-7 md:items-center md:gap-12 ${
+              className={`group flex flex-col gap-7 md:items-start md:gap-12 ${
                 index % 2 === 1 ? "md:flex-row-reverse" : "md:flex-row"
               }`}
             >
@@ -107,7 +107,7 @@ export default function DemosPage() {
                 <p className="mt-4 text-[16px] leading-relaxed text-[var(--muted)] max-w-[52ch]">
                   {demo.description}
                 </p>
-                <p className="mt-6 text-[15px] font-semibold text-[var(--accent)]">
+                <p className="mt-6 text-[15px] font-semibold text-[var(--accent)] underline underline-offset-4">
                   Ver informe
                 </p>
               </div>

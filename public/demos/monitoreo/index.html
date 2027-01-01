@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monitoreo mensual · example.com | Innovatio</title>
-<meta name="description" content="Primera medición de example.com: línea base de monitoreo, 65/100 y 10 hallazgos abiertos.">
+<title>Monitoreo mensual, example.com | Innovatio</title>
+<meta name="description" content="Caso de demostración: monitoreo de diciembre de 2026 para example.com. Disponibilidad, rendimiento, seguridad, cambios y hallazgos abiertos.">
 <link rel="canonical" href="https://www.innovatio-it.com/demos/monitoreo">
 <meta name="robots" content="noindex, follow">
 <style>
 @font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/bricolage-latin.woff2") format("woff2")}
 @font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/hanken-latin.woff2") format("woff2")}
-:root{--teal:#0F4C5C;--teal-deep:#0A3A47;--teal-soft:#DCE9EC;--cream:#F2F2F0;--paper:#FAFAF7;--ink:#111214;--muted:#5C696C;--ochre:#C58B3C;--brick:#A84836;--sage:#6F8A7C;--medium:#8E5C1E;--low:#4F6B5E;--line:#D3DAD8;--font:"Hanken Grotesk","Segoe UI",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
+:root{--teal:#0F4C5C;--teal-deep:#0A3A47;--teal-soft:#DCE9EC;--cream:#F2F2F0;--paper:#FAFAF7;--ink:#111214;--muted:#5C696C;--ochre:#C58B3C;--ochre-dark:#8E5C1E;--brick:#A84836;--high:#A65422;--low:#4F6B5E;--line:#D3DAD8;--font:"Hanken Grotesk","Segoe UI",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
 *{box-sizing:border-box}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
 a{color:inherit;text-decoration:none}
@@ -19,38 +19,55 @@ a{color:inherit;text-decoration:none}
 .logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--teal)}
 .logo span{color:var(--ochre)}
 .back{font-size:14px;color:var(--muted)}.back:hover{color:var(--teal)}
-.hero{background:var(--teal);color:var(--cream);border-radius:16px;padding:36px 38px 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.hero{background:var(--teal);color:var(--cream);border-radius:16px;padding:34px 36px 32px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
 .hero .kind{font-size:14px;color:#BFD6DA;margin:0 0 10px}
-h1{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6vw,5.8rem);line-height:.88;letter-spacing:-.06em;margin:0;max-width:12ch}
-.subject{font-family:var(--display);font-size:1.45rem;color:#F2F2F0;margin:22px 0 2px;letter-spacing:-.02em}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6vw,5.6rem);line-height:.88;letter-spacing:-.06em;margin:0;max-width:12ch}
+.subject{font-family:var(--display);font-size:1.45rem;color:#F2F2F0;margin:20px 0 2px;letter-spacing:-.02em}
 .date{font-size:14px;color:#BFD6DA;margin:0}
-.hero-note{font-size:15px;line-height:1.5;color:#D7E6E9;max-width:34ch;padding-left:24px;border-left:1px solid rgba(242,242,240,.28)}
+.hero-note{font-size:14.5px;line-height:1.5;color:#D7E6E9;max-width:35ch;padding-left:24px;border-left:1px solid rgba(242,242,240,.28)}
 .layout{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start;padding:38px 0 54px}
-.side{background:var(--teal-deep);color:var(--cream);border-radius:12px;padding:24px;position:sticky;top:24px}
+.side{background:var(--teal-deep);color:var(--cream);border-radius:12px;padding:24px;position:sticky;top:24px;min-width:0}
 .side .label{font-size:13px;color:#C2DADF;margin:0 0 18px}
 .side .figure{border-top:1px solid rgba(242,242,240,.18);padding:14px 0}
 .side .figure:first-of-type{border-top:0;padding-top:0}
-.side .figure b{display:block;font-family:var(--display);font-size:2.2rem;line-height:1;letter-spacing:-.05em}
+.side .figure b{display:block;font-family:var(--display);font-size:2.15rem;line-height:1;letter-spacing:-.05em}
 .side .figure span{display:block;font-size:13px;color:#C2DADF;margin-top:5px}
-.side .review{font-family:var(--display);font-size:2.5rem;line-height:1;letter-spacing:-.05em;margin:0 0 4px}
+.side .review{font-family:var(--display);font-size:2.5rem;line-height:1;letter-spacing:-.05em;margin:0 0 4px;color:var(--ochre)}
 .side .review-sub{font-size:13px;color:#C2DADF;margin:0 0 20px}
+.side-foot{margin:28px 0 0;padding-top:16px;border-top:1px solid rgba(242,242,240,.18);font-size:12.5px;line-height:1.4;color:#C2DADF}
+main{min-width:0}
 main h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1;letter-spacing:-.04em;color:var(--teal);margin:0 0 12px}
-main p{margin:0 0 14px;max-width:74ch}
+main p{margin:0 0 14px;max-width:76ch}
 .lead{font-size:17px;line-height:1.6}
-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;margin:8px 0 26px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;margin:10px 0 24px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 thead th{background:var(--teal);color:var(--cream);font-weight:600;font-size:12.5px;text-align:left;padding:11px 10px}
 td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
 tbody tr:last-child td{border-bottom:0}
-td:first-child{width:32px;color:var(--muted)}
-.sev{font-weight:700;font-size:11.5px;white-space:nowrap}.sev.m{color:var(--medium)}.sev.b{color:var(--low)}
+td:first-child{color:var(--muted)}
+.sev{font-weight:700;font-size:11.5px;white-space:nowrap}.sev.c{color:var(--brick)}.sev.h{color:var(--high)}.sev.m{color:var(--ochre-dark)}.sev.l{color:var(--low)}
+.status{font-size:12px;font-weight:600}.status.ok{color:var(--low)}.status.warn{color:var(--ochre-dark)}.status.bad{color:var(--brick)}
 .box{background:var(--teal-soft);border-radius:12px;padding:24px 26px;margin:30px 0 0}
 .box h2{font-size:1.5rem;margin-bottom:8px}.box p{margin:0;color:#2d464c}
-.note{font-size:13px;color:var(--muted);margin-top:26px}
-.side-foot{margin:28px 0 0;padding-top:16px;border-top:1px solid rgba(242,242,240,.18);font-size:12.5px;line-height:1.4;color:#C2DADF}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+.section{padding-top:10px}
+.section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;border-bottom:1px solid var(--line);padding-bottom:8px;margin:34px 0 14px}
+.table-wrap{max-width:100%}
+.section-head h2{margin:0}
+.section-head span{font-size:12px;color:var(--muted);white-space:nowrap}
+.strip{display:grid;grid-template-columns:repeat(31,1fr);gap:3px;margin:8px 0 6px}
+.strip i{display:block;height:28px;border-radius:3px;background:var(--teal)}
+.strip i.warn{background:var(--ochre)}
+.strip i.bad{background:var(--brick)}
+.striplabels{display:flex;justify-content:space-between;font-size:11px;color:var(--muted);margin-bottom:14px}
+.incident{display:grid;grid-template-columns:110px 1fr;gap:16px;border-top:1px solid var(--line);padding:13px 0;font-size:13.5px}
+.incident:first-of-type{border-top:0}
+.incident b{color:var(--teal);font-family:var(--display);font-size:1.1rem;line-height:1.1}
+.incident span{color:var(--muted)}
 .foot{background:var(--teal);color:#C7DBDE;padding:26px 0;font-size:13px}
 .foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
 .foot a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:880px){.hero{grid-template-columns:1fr;padding:28px 24px}.hero-note{padding:16px 0 0;border-left:0;border-top:1px solid rgba(242,242,240,.28);max-width:100%}.layout{grid-template-columns:1fr;padding-top:24px}.side{position:static}.side .figure{display:inline-block;width:32%;border-top:0;padding:0 10px 0 0;vertical-align:top}.side .figure b{font-size:1.8rem}.side .figure span{font-size:12px}}
+@media(max-width:880px){.hero{grid-template-columns:1fr;padding:28px 24px}.hero-note{padding:16px 0 0;border-left:0;border-top:1px solid rgba(242,242,240,.28);max-width:100%}.layout{grid-template-columns:1fr;padding-top:24px}.side{position:static}.side .figure{display:inline-block;width:32%;border-top:0;padding:0 10px 0 0;vertical-align:top}.side .figure b{font-size:1.7rem}.side .figure span{font-size:12px}h1{font-size:clamp(2.8rem,13vw,4.4rem)}.strip{grid-template-columns:repeat(16,1fr)}}
+@media(max-width:560px){.side .figure{width:48%}.incident{grid-template-columns:1fr;gap:2px}.section-head{display:block}.section-head span{display:block;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -59,55 +76,105 @@ td:first-child{width:32px;color:var(--muted)}
   <section class="hero">
     <div>
       <p class="kind">Monitoreo mensual</p>
-      <h1>Informe de enero</h1>
+      <h1>Informe de diciembre</h1>
       <p class="subject">example.com</p>
-      <p class="date">1 de enero de 2027</p>
+      <p class="date">Periodo: 1 al 31 de diciembre de 2026</p>
     </div>
-    <p class="hero-note">Primera medición de la portada pública. Este informe establece la línea base para las comparaciones mensuales.</p>
+    <p class="hero-note">Primera medición del dominio. Línea base para las comparaciones mensuales. Caso de demostración con datos sintéticos.</p>
   </section>
   <div class="layout">
     <aside class="side">
-      <p class="label">Revisión</p>
+      <p class="label">Ciclo</p>
       <p class="review">01</p>
-      <p class="review-sub">Enero de 2027</p>
-      <div class="figure"><b>65/100</b><span>Índice orientativo</span></div>
-      <div class="figure"><b>10</b><span>Hallazgos abiertos</span></div>
-      <div class="figure"><b>3</b><span>De prioridad media</span></div>
-      <div class="figure"><b>0</b><span>Hallazgos cerrados</span></div>
-      <p class="side-foot">Medición pasiva<br>Portada pública, sin autenticación</p>
+      <p class="review-sub">Diciembre de 2026</p>
+      <div class="figure"><b>99,97%</b><span>Disponibilidad</span></div>
+      <div class="figure"><b>412 ms</b><span>p95 ponderado</span></div>
+      <div class="figure"><b>43</b><span>Checks por ciclo</span></div>
+      <div class="figure"><b>13</b><span>Hallazgos abiertos</span></div>
+      <div class="figure"><b>0</b><span>Resueltos este mes</span></div>
+      <p class="side-foot">Ventana: 1–31 dic 2026<br>Frecuencia: cada 5 minutos<br>6 endpoints públicos</p>
     </aside>
     <main>
       <h2>Resumen</h2>
-      <p class="lead">El 1 de enero de 2027 se realizó la primera medición de example.com sobre la portada pública, mediante una solicitud GET sin autenticación. El sitio respondió con HTTP 200 sobre HTTPS y obtuvo un índice orientativo de 65/100.</p>
-      <p>Se registraron diez hallazgos abiertos: tres de prioridad media y siete de prioridad baja. No se registraron hallazgos críticos. Los tres hallazgos de prioridad media corresponden a cabeceras de seguridad; los siete restantes corresponden a cabeceras de higiene, metadatos, accesibilidad y privacidad.</p>
+      <p class="lead">Durante diciembre se ejecutaron 43 verificaciones por ciclo, cada cinco minutos, sobre seis endpoints de example.com: 383.904 mediciones. La disponibilidad global fue 99,97% y el p95 de latencia quedó en 412 ms.</p>
+      <p>Se registró un incidente de 12 minutos el 18 de diciembre por errores 503 en la API durante un despliegue. Los 13 hallazgos de seguridad del informe de auditoría siguen abiertos: 2 críticos, 4 altos, 4 medios y 3 bajos. No hubo cierres en el periodo.</p>
 
-      <h2>Hallazgos abiertos</h2>
+      <div class="section-head"><h2>Disponibilidad</h2><span>6 endpoints, diciembre 2026</span></div>
+      <div class="table-wrap" style="overflow-x:auto">
       <table>
-        <thead><tr><th>N.º</th><th>Prioridad</th><th>Hallazgo</th><th>Frente</th></tr></thead>
+        <thead><tr><th>Endpoint</th><th>Disponibilidad</th><th>p95</th><th>Error</th><th>Estado</th></tr></thead>
         <tbody>
-          <tr><td>1</td><td class="sev m">Media</td><td>HSTS ausente</td><td>Cabeceras de seguridad</td></tr>
-          <tr><td>2</td><td class="sev m">Media</td><td>CSP ausente</td><td>Cabeceras de seguridad</td></tr>
-          <tr><td>3</td><td class="sev m">Media</td><td>Protección contra clickjacking ausente</td><td>Cabeceras de seguridad</td></tr>
-          <tr><td>4</td><td class="sev b">Baja</td><td>X-Content-Type-Options ausente</td><td>Cabeceras de higiene</td></tr>
-          <tr><td>5</td><td class="sev b">Baja</td><td>Referrer-Policy ausente</td><td>Cabeceras de higiene</td></tr>
-          <tr><td>6</td><td class="sev b">Baja</td><td>Permissions-Policy ausente</td><td>Cabeceras de higiene</td></tr>
-          <tr><td>7</td><td class="sev b">Baja</td><td>Meta descripción ausente</td><td>Metadatos y accesibilidad</td></tr>
-          <tr><td>8</td><td class="sev b">Baja</td><td>Meta viewport ausente</td><td>Metadatos y accesibilidad</td></tr>
-          <tr><td>9</td><td class="sev b">Baja</td><td>Idioma sin declarar</td><td>Metadatos y accesibilidad</td></tr>
-          <tr><td>10</td><td class="sev b">Baja</td><td>Sin enlace a política de privacidad</td><td>Privacidad</td></tr>
+          <tr><td>www.example.com</td><td>99,99%</td><td>224 ms</td><td>0,1%</td><td class="status ok">Operativo</td></tr>
+          <tr><td>app.example.com</td><td>99,98%</td><td>412 ms</td><td>0,3%</td><td class="status ok">Operativo</td></tr>
+          <tr><td>api.example.com</td><td>99,92%</td><td>680 ms</td><td>1,8%</td><td class="status warn">Con incidente</td></tr>
+          <tr><td>admin.example.com</td><td>99,97%</td><td>590 ms</td><td>0,7%</td><td class="status ok">Operativo</td></tr>
+          <tr><td>sso.example.com</td><td>100,00%</td><td>310 ms</td><td>0,0%</td><td class="status ok">Operativo</td></tr>
+          <tr><td>legacy.example.com</td><td>99,84%</td><td>1.240 ms</td><td>4,2%</td><td class="status bad">Degradado</td></tr>
+        </tbody>
+      </table>
+      </div>
+
+      <div class="section-head"><h2>Línea de tiempo</h2><span>Un bloque por día</span></div>
+      <div class="strip">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="bad"></i><i></i><i></i>
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <div class="striplabels"><span>1 dic</span><span>18 dic: incidente API</span><span>31 dic</span></div>
+      <p class="note">Petróleo: operación normal. Rojo: incidente con error 503. La caída duró 12 minutos y no afectó al sitio público ni al inicio de sesión. legacy.example.com presenta degradación crónica de latencia; no se registró como incidente porque su disponibilidad se mantuvo sobre 99,8%.</p>
+
+      <div class="section-head"><h2>Incidentes</h2><span>1 incidente</span></div>
+      <div class="incident"><b>18 dic<br>03:14</b><div><strong>API con errores 503 durante 12 minutos.</strong> El despliegue de la versión 2.18 agotó el pool de conexiones de PostgreSQL. Se revirtió el despliegue y el servicio se recuperó a las 03:26. No se registró pérdida de datos. <span>Duración: 12 min. Impacto: 0,03% del mes.</span></div></div>
+
+      <div class="section-head"><h2>Cambios del mes</h2><span>3 despliegues</span></div>
+      <table>
+        <thead><tr><th>Fecha</th><th>Cambio</th><th>Efecto</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>5 dic</td><td>Nuevo endpoint <code>/api/v1/reports</code></td><td>Reportes salen del frontend; sin impacto de latencia</td><td class="status ok">OK</td></tr>
+          <tr><td>18 dic</td><td>Despliegue API 2.18</td><td>Incidente 503; rollback a 2.17</td><td class="status bad">Revertido</td></tr>
+          <tr><td>24 dic</td><td>Certificado wildcard</td><td>Renovación automática; nueva fecha 14 mar 2027</td><td class="status ok">OK</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-head"><h2>Seguridad</h2><span>13 hallazgos abiertos</span></div>
+      <table>
+        <thead><tr><th>N.º</th><th>Hallazgo</th><th>Severidad</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td>Inyección SQL en reportes</td><td class="sev c">Crítica</td><td>Abierto</td></tr>
+          <tr><td>2</td><td>Bypass JWT</td><td class="sev c">Crítica</td><td>Abierto</td></tr>
+          <tr><td>3</td><td>XSS almacenado en soporte</td><td class="sev h">Alta</td><td>Abierto</td></tr>
+          <tr><td>4</td><td>IDOR en facturas</td><td class="sev h">Alta</td><td>Abierto</td></tr>
+          <tr><td>5</td><td>Staging expuesto sin MFA</td><td class="sev h">Alta</td><td>Abierto</td></tr>
+          <tr><td>6</td><td>Bucket de respaldos público</td><td class="sev h">Alta</td><td>Abierto</td></tr>
+          <tr><td>7</td><td>JWT de 30 días sin revocación</td><td class="sev m">Media</td><td>Abierto</td></tr>
+          <tr><td>8</td><td>Sin límite de intentos en login</td><td class="sev m">Media</td><td>Abierto</td></tr>
+          <tr><td>9</td><td>CSP ausente</td><td class="sev m">Media</td><td>Abierto</td></tr>
+          <tr><td>10</td><td>TLS 1.1 habilitado</td><td class="sev m">Media</td><td>Abierto</td></tr>
+          <tr><td>11</td><td>HSTS ausente</td><td class="sev l">Baja</td><td>Abierto</td></tr>
+          <tr><td>12</td><td>Cookie sin SameSite</td><td class="sev l">Baja</td><td>Abierto</td></tr>
+          <tr><td>13</td><td>Cabecera Server con versión</td><td class="sev l">Baja</td><td>Abierto</td></tr>
+        </tbody>
+      </table>
+
+      <div class="section-head"><h2>Correo y DNS</h2><span>5 controles</span></div>
+      <table>
+        <thead><tr><th>Control</th><th>Resultado</th><th>Lectura</th></tr></thead>
+        <tbody>
+          <tr><td>SPF</td><td class="status ok">Correcto</td><td><code>v=spf1 include:_spf.example.com -all</code></td></tr>
+          <tr><td>DKIM</td><td class="status ok">Correcto</td><td>Clave publicada; selector <code>s1</code></td></tr>
+          <tr><td>DMARC</td><td class="status warn">Parcial</td><td><code>p=none</code>; no aplica política</td></tr>
+          <tr><td>CAA</td><td class="status warn">Ausente</td><td>Sin restricción de autoridades</td></tr>
+          <tr><td>DNSSEC</td><td class="status warn">Ausente</td><td>Sin firma en la zona</td></tr>
         </tbody>
       </table>
 
       <h2>Próxima revisión</h2>
-      <p>La próxima medición está programada para el 1 de febrero de 2027. Se repetirá la misma solicitud y se compararán los diez hallazgos, las cabeceras HTTP, las cookies y los metadatos de la portada. El informe de febrero comparará los hallazgos y señalará cuáles permanecen abiertos, cuáles se cerraron y si aparecieron nuevos.</p>
-      <div class="box">
-        <h2>Línea base</h2>
-        <p>Esta es la primera medición del sitio. La comparación mensual requiere al menos dos mediciones consecutivas con el mismo método y alcance.</p>
-      </div>
-      <p class="note">Ejemplo elaborado con datos públicos de example.com el 1 de enero de 2027.</p>
+      <p>La próxima medición está programada para el 31 de enero de 2027. Se repetirán los 43 checks y se compararán disponibilidad, latencia, incidentes, certificados, cambios y los 13 hallazgos. El informe de enero indicará qué se cerró y qué sigue abierto.</p>
+      <div class="box"><h2>Línea base</h2><p>Este es el primer ciclo del dominio. La comparación mensual requiere al menos dos periodos consecutivos con el mismo método y cobertura.</p></div>
+      <p class="note">Caso de demostración con datos sintéticos sobre el dominio reservado example.com. No contiene datos de un cliente real.</p>
     </main>
   </div>
 </div>
-<footer class="foot"><div class="wrap"><span>Innovatio SpA · Santiago, Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar monitoreo</a></div></footer>
+<footer class="foot"><div class="wrap"><span>Innovatio SpA, Santiago de Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar monitoreo</a></div></footer>
 </body>
 </html>
