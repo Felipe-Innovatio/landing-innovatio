@@ -3,88 +3,156 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cafeteras superautomáticas en Chile · nota de mercado | Innovatio-IT</title>
-<meta name="description" content="42 modelos, 152 ofertas y 8 canales de cafeteras superautomáticas en Chile. Precios públicos al 30 de diciembre de 2026.">
+<title>Precios de cafeteras superautomáticas en Chile | Innovatio</title>
+<meta name="description" content="42 modelos, 152 ofertas y 8 canales de cafeteras superautomáticas en Chile. Datos públicos al 30 de diciembre de 2026.">
 <link rel="canonical" href="https://www.innovatio-it.com/demos/precios">
 <meta name="robots" content="noindex, follow">
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/bricolage-latin.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/hanken-latin.woff2") format("woff2")}
+:root{--teal:#0F4C5C;--teal-deep:#0A3A47;--teal-soft:#DCE9EC;--cream:#F2F2F0;--paper:#FAFAF7;--ink:#111214;--muted:#5C696C;--ochre:#9B6424;--ochre-light:#C58B3C;--ochre-deep:#7A4B14;--brick:#A84836;--sage:#6F8A7C;--line:#D3DAD8;--font:"Hanken Grotesk","Segoe UI",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:#e7e2d6;color:#191816;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5}
-a{color:#191816}
-.page{width:min(1120px,calc(100% - 28px));margin:26px auto;background:#fbfaf5;border:1px solid #bdb7a8;padding:34px 42px 30px}
-.mast{display:flex;justify-content:space-between;gap:20px;border-bottom:2px solid #191816;padding-bottom:8px;font-size:11px;letter-spacing:.05em;text-transform:uppercase}
-h1{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:clamp(2.6rem,6vw,4.9rem);line-height:.98;letter-spacing:-.035em;margin:30px 0 12px;max-width:18ch}
-.deck{font-family:Georgia,"Times New Roman",serif;font-size:clamp(1.15rem,2vw,1.5rem);line-height:1.35;color:#38342d;max-width:66ch;margin:0 0 24px}
-.byline{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:#666;border-top:1px solid #c9c3b5;border-bottom:1px solid #c9c3b5;padding:8px 0;margin-bottom:28px}
-.byline b{color:#191816;font-weight:400}
-h2{font-family:Georgia,"Times New Roman",serif;font-weight:400;font-size:1.75rem;line-height:1.05;letter-spacing:-.02em;margin:34px 0 10px}
-p{margin:0 0 13px;max-width:75ch}
-.chart{margin:16px 0 8px;border-top:1px solid #191816;border-bottom:1px solid #191816;padding:12px 0 6px}
-.scale{display:grid;grid-template-columns:210px 1fr 188px;align-items:center;font-size:10px;color:#666;padding:0 0 6px}
-.scale .marks{display:flex;justify-content:space-between}
-.row{display:grid;grid-template-columns:210px 1fr 188px;gap:0;align-items:center;min-height:56px;border-top:1px solid #ded9cc}
-.row:first-of-type{border-top:0}
-.name b{display:block;font-size:14px;line-height:1.15;font-weight:700}
-.name span{display:block;font-size:11px;color:#666;margin-top:2px}
-.track{position:relative;height:30px;margin:0 10px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 1px),rgba(25,24,22,.10) calc(20% - 1px),rgba(25,24,22,.10) 20%)}
-.range{position:absolute;top:13px;left:var(--a);width:calc(var(--b) - var(--a));height:5px;background:#191816}
-.range::before,.range::after{content:"";position:absolute;top:-4px;width:1px;height:13px;background:#191816}
-.range::before{left:0}.range::after{right:0}
-.med{position:absolute;top:9px;left:var(--m);width:13px;height:13px;margin-left:-6.5px;border-radius:50%;background:#a8271c;border:2px solid #fbfaf5}
-.vals{text-align:right;font-size:12px;line-height:1.25;color:#3d3932}
-.vals b{display:block;color:#191816;font-weight:700}
-.legend{display:flex;gap:20px;flex-wrap:wrap;font-size:11px;color:#666;margin:6px 0 0}
-.legend i{display:inline-block;width:16px;height:4px;background:#191816;margin-right:5px;vertical-align:middle}.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;background:#a8271c;margin-right:5px;vertical-align:middle}
-.two{display:grid;grid-template-columns:1.1fr .9fr;gap:34px;margin:26px 0 0}
-.two h2{margin-top:0}
-.two p{font-size:14.5px}
-.facts{margin:0;padding:0;list-style:none;border-top:1px solid #191816}
-.facts li{border-bottom:1px solid #d5cfc2;padding:10px 0;font-size:13.5px}
-.facts strong{font-weight:700}
-.method{margin-top:30px;background:#f1ede3;border-left:3px solid #191816;padding:14px 16px;font-size:12.5px;color:#4a463e}
-.method b{color:#191816}
-.foot{border-top:1px solid #191816;margin-top:28px;padding-top:9px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11px;color:#666}
-@media(max-width:820px){.page{padding:26px 20px}.scale{display:none}.row{grid-template-columns:1fr 1fr;gap:4px 12px;padding:10px 0}.name{grid-column:1}.vals{grid-column:2;grid-row:1 / span 2;text-align:right}.track{grid-column:1 / span 2;margin:0}.two{grid-template-columns:1fr;gap:12px}h1{font-size:3rem}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.cover{background:var(--ochre);color:var(--cream);padding:28px 0 52px}
+.cover-top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:22px}
+.logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--cream)}
+.logo span{color:var(--cream)}
+.cover-top .kind{font-size:14px;color:#FFFFFF}
+.cover-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:46px;align-items:end;padding-top:44px}
+.cover h1{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6.6vw,6.8rem);line-height:.88;letter-spacing:-.06em;margin:0;max-width:12ch}
+.cover .dek{font-size:18px;line-height:1.45;color:#FFFFFF;max-width:50ch;margin:24px 0 0}
+.cover .date{font-size:14px;color:#FFFFFF;margin:18px 0 0}
+.mini{background:var(--cream);color:var(--ink);border-radius:12px;padding:24px 24px 22px}
+.mini .label{font-size:13px;color:var(--muted);margin:0 0 8px}
+.mini h2{font-family:var(--display);font-size:1.35rem;line-height:1.05;letter-spacing:-.02em;margin:0 0 4px;color:var(--teal)}
+.mini .model{font-size:13px;color:var(--muted);margin:0 0 20px}
+.mini .big{font-family:var(--display);font-weight:700;font-size:clamp(1.7rem,3vw,2.35rem);line-height:1;letter-spacing:-.04em;color:var(--teal);margin:0 0 8px}
+.mini .small{font-size:13px;color:var(--muted);margin:0}
+.mini .track{position:relative;height:26px;margin:20px 0 6px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(25% - 1px),rgba(15,76,92,.11) calc(25% - 1px),rgba(15,76,92,.11) 25%)}
+.mini .bar{position:absolute;top:11px;left:48%;width:24%;height:5px;background:var(--teal);border-radius:2px}
+.mini .dot{position:absolute;top:7px;left:49.6%;width:13px;height:13px;border-radius:50%;background:var(--ochre-light);border:2px solid var(--cream);margin-left:-6.5px}
+.mini .ends{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+main{padding:54px 0 0}
+.intro{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:start;padding-bottom:40px}
+h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.5rem);line-height:1;letter-spacing:-.04em;color:var(--teal);margin:0 0 12px}
+p{margin:0 0 14px;max-width:74ch}
+.intro p{font-size:16.5px;line-height:1.6}
+.chart{background:#fff;border:1px solid var(--line);border-radius:12px;padding:22px 22px 14px;margin:6px 0 18px}
+.scale{display:grid;grid-template-columns:200px 1fr 180px;gap:0;font-size:11px;color:var(--muted);padding-bottom:8px}
+.scale .marks{display:flex;justify-content:space-between;padding:0 10px}
+.row{display:grid;grid-template-columns:200px 1fr 180px;gap:0;align-items:center;min-height:58px;border-top:1px solid var(--line)}
+.name b{display:block;font-size:14px;font-weight:700;line-height:1.15}
+.name span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px}
+.track{position:relative;height:30px;margin:0 10px;background:repeating-linear-gradient(90deg,transparent 0,transparent calc(20% - 1px),rgba(15,76,92,.09) calc(20% - 1px),rgba(15,76,92,.09) 20%)}
+.bar{position:absolute;top:12px;left:var(--a);width:calc(var(--b) - var(--a));height:6px;background:var(--teal);border-radius:3px}
+.bar::before,.bar::after{content:"";position:absolute;top:-4px;width:1px;height:14px;background:var(--teal)}
+.bar::before{left:0}.bar::after{right:0}
+.med{position:absolute;top:8px;left:var(--m);width:14px;height:14px;margin-left:-7px;border-radius:50%;background:var(--ochre-light);border:2px solid #fff}
+.vals{text-align:right;font-size:12px;line-height:1.3;color:var(--muted)}
+.vals b{display:block;font-size:13px;color:var(--ink)}
+.legend{display:flex;gap:18px;flex-wrap:wrap;font-size:12px;color:var(--muted);margin:4px 0 0}
+.legend i{display:inline-block;width:16px;height:5px;background:var(--teal);border-radius:2px;margin-right:5px;vertical-align:middle}
+.legend b{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--ochre-light);margin-right:5px;vertical-align:middle}
+.data{display:grid;grid-template-columns:1.05fr .95fr;gap:24px;align-items:start;padding-bottom:38px}
+.cases{background:var(--teal-soft);border-radius:12px;padding:24px 26px}
+.cases h2{font-size:1.55rem;margin-bottom:10px}
+.cases ul{margin:0;padding:0;list-style:none}
+.cases li{padding:12px 0;border-top:1px solid rgba(15,76,92,.16);font-size:14px;line-height:1.45;color:#2d464c}
+.cases li:first-child{border-top:0;padding-top:0}
+.cases strong{color:var(--teal-deep)}
+.method{padding-bottom:40px}
+.method-box{background:#fff;border:1px solid var(--line);border-radius:12px;padding:24px 26px}
+.method-box p{font-size:14px;color:#3e4e51;margin:0}
+code{font-family:Consolas,"Liberation Mono",monospace;font-size:.92em;background:var(--teal-soft);color:var(--teal-deep);padding:2px 5px;border-radius:4px}
+.note{font-size:13px;color:var(--muted);margin-top:22px}
+.foot{background:var(--teal);color:#C7DBDE;padding:26px 0;font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:880px){.cover-grid,.intro,.data{grid-template-columns:1fr;gap:28px}.cover-grid>*{min-width:0}.cover h1{font-size:clamp(2.2rem,10vw,3.4rem);max-width:100%;overflow-wrap:break-word}.chart{padding:16px 14px 10px}.scale{display:none}.row{grid-template-columns:1fr 1fr;gap:4px 12px;padding:10px 0}.name{grid-column:1}.vals{grid-column:2;grid-row:1 / span 2;text-align:right}.track{grid-column:1 / span 2;margin:0}.mini{max-width:390px}}
 </style>
 </head>
 <body>
-<article class="page">
-  <header class="mast"><span>Innovatio-IT</span><span>Nota de mercado · 1 de enero de 2027</span></header>
-  <h1>Cafeteras superautomáticas en Chile</h1>
-  <p class="deck">42 modelos con stock, 152 ofertas y 8 canales. Los precios públicos del 30 de diciembre de 2026 muestran que el mismo modelo puede costar hasta 50% más según la tienda.</p>
-  <div class="byline"><span><b>Fuente:</b> fichas públicas y JSON-LD de Falabella, París, Ripley, Hites, Líder y tiendas oficiales.</span><span><b>Captura:</b> 30 dic 2026, 18:00 CLT</span></div>
-
-  <h2>Rango de precio por modelo</h2>
-  <div class="chart">
-    <div class="scale"><span>Modelo</span><span class="marks"><span>$0</span><span>$250k</span><span>$500k</span><span>$750k</span><span>$1,0M</span><span>$1,25M</span></span><span style="text-align:right">Mínimo – máximo</span></div>
-    <div class="row"><div class="name"><b>Philips Serie 1200</b><span>EP1224/00</span></div><div class="track"><i class="range" style="--a:19.2%;--b:24%"></i><b class="med" style="--m:20.8%"></b></div><div class="vals"><b>$239.990 – $299.990</b>mediana $259.990</div></div>
-    <div class="row"><div class="name"><b>Krups Coffee Crush</b><span>compacta</span></div><div class="track"><i class="range" style="--a:20%;--b:26.4%"></i><b class="med" style="--m:23.2%"></b></div><div class="vals"><b>$249.990 – $329.990</b>mediana $289.990</div></div>
-    <div class="row"><div class="name"><b>Philips Serie 3300</b><span>EP3341/30</span></div><div class="track"><i class="range" style="--a:32%;--b:44%"></i><b class="med" style="--m:33.6%"></b></div><div class="vals"><b>$399.990 – $549.990</b>mediana $419.990</div></div>
-    <div class="row"><div class="name"><b>De'Longhi Magnifica Start</b><span>ECAM220</span></div><div class="track"><i class="range" style="--a:40%;--b:56%"></i><b class="med" style="--m:48%"></b></div><div class="vals"><b>$499.990 – $699.990</b>mediana $599.990</div></div>
-    <div class="row"><div class="name"><b>Philips Serie 5500</b><span>EP5547/90</span></div><div class="track"><i class="range" style="--a:48%;--b:72%"></i><b class="med" style="--m:49.6%"></b></div><div class="vals"><b>$599.990 – $899.990</b>mediana $619.990</div></div>
-    <div class="row"><div class="name"><b>De'Longhi Rivelia</b><span>tope de gama</span></div><div class="track"><i class="range" style="--a:92%;--b:96%"></i><b class="med" style="--m:96%"></b></div><div class="vals"><b>$1.149.990 – $1.199.990</b>mediana $1.199.990</div></div>
+<header class="cover">
+  <div class="wrap">
+    <div class="cover-top"><span class="logo">innovatio<span>*</span></span><span class="kind">Nota de mercado</span></div>
+    <div class="cover-grid">
+      <div>
+        <h1>Cafeteras superautomáticas en Chile</h1>
+        <p class="dek">42 modelos con stock, 152 ofertas y 8 canales de venta. El precio del mismo modelo varía hasta 50% entre tiendas.</p>
+        <p class="date">Precios públicos capturados el 30 de diciembre de 2026</p>
+      </div>
+      <aside class="mini">
+        <p class="label">Mayor dispersión observada</p>
+        <h2>Philips Serie 5500</h2>
+        <p class="model">EP5547/90</p>
+        <p class="big">$599.990 – $899.990</p>
+        <p class="small">Siete ofertas con stock. Mediana: $619.990.</p>
+        <div class="track"><i class="bar"></i><b class="dot"></b></div>
+        <div class="ends"><span>Mínimo</span><span>Máximo</span></div>
+      </aside>
+    </div>
   </div>
-  <div class="legend"><span><i></i>precio mínimo y máximo observados</span><span><b></b>mediana de las ofertas</span><span>solo modelos con stock</span></div>
-
-  <div class="two">
-    <section>
-      <h2>Lo que dicen los datos</h2>
-      <p>El rango completo de la categoría va de <strong>$239.990</strong> (Philips Serie 1200 EP1224/00 en Falabella) a <strong>$3.899.990</strong> (Bosch empotrable). La mediana entre modelos es <strong>$534.990</strong>.</p>
-      <p>La dispersión mediana entre tiendas para un mismo modelo es <strong>11,5%</strong>; el promedio sube a <strong>18%</strong> por casos extremos. Falabella tiene el precio más bajo en <strong>19 de los 29</strong> modelos que se venden en dos o más tiendas.</p>
-      <p>El caso más amplio es la Philips Serie 5500 EP5547/90: <strong>$599.990</strong> en Falabella y Hites contra <strong>$899.990</strong> en Falabella y Ripley. La diferencia es de 50% entre ofertas con stock.</p>
+</header>
+<main>
+  <div class="wrap">
+    <section class="intro">
+      <div>
+        <h2>Resumen</h2>
+        <p>El 30 de diciembre de 2026 se capturaron 152 ofertas con stock de 42 modelos de cafeteras superautomáticas en ocho canales de venta en Chile. El rango de precios va de $239.990 a $3.899.990 y la mediana entre modelos es $534.990.</p>
+        <p>La dispersión mediana entre tiendas para un mismo modelo es 11,5%, con un promedio de 18%. Falabella registra el precio mínimo en 19 de los 29 modelos disponibles en dos o más tiendas.</p>
+      </div>
+      <div>
+        <h2>Hallazgo principal</h2>
+        <p>La Philips Serie 5500 EP5547/90 tiene el rango más amplio de la muestra: $599.990 en Falabella y Hites, y $899.990 en dos publicaciones de Falabella y Ripley. La diferencia entre ofertas con stock es de 50%.</p>
+        <p>El caso opuesto es la De'Longhi Rivelia: un rango de $50.000 entre tiendas, equivalente a 4,3%.</p>
+      </div>
     </section>
-    <aside>
-      <h2>Casos para revisar</h2>
-      <ul class="facts">
-        <li><strong>Thomas SupremaKaffee TH-175DEML:</strong> $350.990 en París, vendido por el marketplace Moxi, contra $699.990 en el mismo modelo. Revisar garantía y facturación antes de tomarlo como referencia.</li>
-        <li><strong>Philips Serie 3300 EP3341/30:</strong> 10 ofertas entre $399.990 y $549.990. La mediana está en $419.990, cerca del mínimo.</li>
-        <li><strong>De'Longhi Rivelia:</strong> rango estrecho, entre $1.149.990 y $1.199.990. En esta categoría la diferencia entre tiendas pesa menos que la marca.</li>
-      </ul>
-    </aside>
-  </div>
 
-  <div class="method"><b>Cómo se armó.</b> Se leyeron fichas públicas y JSON-LD de cada tienda; se emparejaron por marca y modelo y se excluyeron productos agotados. Se separó marketplace de tienda directa. El detalle por modelo y tienda está en <code>informe/ranking_superautos.csv</code> del proyecto. Datos capturados el 30 de diciembre de 2026, 18:00 CLT.</div>
-  <footer class="foot"><span>Ejemplo real con precios públicos. No hay datos de clientes.</span><span>Innovatio-IT · Santiago, Chile</span></footer>
-</article>
+    <section>
+      <h2>Rango de precio por modelo</h2>
+      <div class="chart">
+        <div class="scale"><span>Modelo</span><span class="marks"><span>$0</span><span>$250k</span><span>$500k</span><span>$750k</span><span>$1,0M</span><span>$1,25M</span></span><span style="text-align:right">Mínimo y máximo</span></div>
+        <div class="row"><div class="name"><b>Philips Serie 1200</b><span>EP1224/00</span></div><div class="track"><i class="bar" style="--a:19.2%;--b:24%"></i><b class="med" style="--m:20.8%"></b></div><div class="vals"><b>$239.990 – $299.990</b>Mediana $259.990</div></div>
+        <div class="row"><div class="name"><b>Krups Coffee Crush</b><span>Compacta</span></div><div class="track"><i class="bar" style="--a:20%;--b:26.4%"></i><b class="med" style="--m:23.2%"></b></div><div class="vals"><b>$249.990 – $329.990</b>Mediana $289.990</div></div>
+        <div class="row"><div class="name"><b>Philips Serie 3300</b><span>EP3341/30</span></div><div class="track"><i class="bar" style="--a:32%;--b:44%"></i><b class="med" style="--m:33.6%"></b></div><div class="vals"><b>$399.990 – $549.990</b>Mediana $419.990</div></div>
+        <div class="row"><div class="name"><b>De'Longhi Magnifica Start</b><span>ECAM220</span></div><div class="track"><i class="bar" style="--a:40%;--b:56%"></i><b class="med" style="--m:48%"></b></div><div class="vals"><b>$499.990 – $699.990</b>Mediana $599.990</div></div>
+        <div class="row"><div class="name"><b>Philips Serie 5500</b><span>EP5547/90</span></div><div class="track"><i class="bar" style="--a:48%;--b:72%"></i><b class="med" style="--m:49.6%"></b></div><div class="vals"><b>$599.990 – $899.990</b>Mediana $619.990</div></div>
+        <div class="row"><div class="name"><b>De'Longhi Rivelia</b><span>Gama alta</span></div><div class="track"><i class="bar" style="--a:92%;--b:96%"></i><b class="med" style="--m:96%"></b></div><div class="vals"><b>$1.149.990 – $1.199.990</b>Mediana $1.199.990</div></div>
+      </div>
+      <div class="legend"><span><i></i>Precio mínimo y máximo observados</span><span><b></b>Mediana de las ofertas</span><span>Solo modelos con stock</span></div>
+      <p class="note">El gráfico muestra seis modelos de los 42. El detalle completo por modelo y tienda está en <code>informe/ranking_superautos.csv</code>.</p>
+    </section>
+
+    <section class="data" style="margin-top:38px">
+      <div>
+        <h2>Casos para revisar</h2>
+        <p>Además de la Philips Serie 5500, la muestra incluye diferencias que conviene verificar antes de usar el precio mínimo como referencia.</p>
+        <p>La Thomas SupremaKaffee TH-175DEML se encontró a $350.990 en París, comercializada por el marketplace Moxi, frente a $699.990 para el mismo modelo. Antes de tomar ese valor, se debe confirmar garantía y facturación.</p>
+        <p>La Philips Serie 3300 EP3341/30 tiene diez ofertas entre $399.990 y $549.990; su mediana, $419.990, está cerca del mínimo. La De'Longhi Magnifica Start ECAM220 tiene nueve ofertas entre $499.990 y $699.990.</p>
+      </div>
+      <aside class="cases">
+        <h2>Datos de la medición</h2>
+        <ul>
+          <li><strong>42 modelos</strong> con stock y <strong>152 ofertas</strong> válidas.</li>
+          <li><strong>8 canales:</strong> Falabella, París, Ripley, Hites, Líder, De'Longhi, Kitchen-it y Thomas.</li>
+          <li><strong>Mediana entre modelos:</strong> $534.990.</li>
+          <li><strong>Dispersión mediana:</strong> 11,5%. <strong>Promedio:</strong> 18%.</li>
+          <li><strong>Falabella</strong> tiene el mínimo en 19 de 29 modelos multitenda.</li>
+        </ul>
+      </aside>
+    </section>
+
+    <section class="method">
+      <h2>Metodología</h2>
+      <div class="method-box">
+        <p>Se leyeron fichas públicas y datos JSON-LD de cada tienda. Los productos se emparejaron por marca y modelo; se excluyeron las ofertas sin stock. Se separaron las ofertas de marketplace de las de tienda directa. La captura se realizó el 30 de diciembre de 2026 a las 18:00 CLT. El detalle por modelo y tienda está en <code>informe/ranking_superautos.csv</code>.</p>
+      </div>
+      <p class="note">Ejemplo elaborado con precios públicos de retail chileno. No contiene datos de clientes.</p>
+    </section>
+  </div>
+</main>
+<footer class="foot"><div class="wrap"><span>Innovatio SpA · Santiago, Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar un informe de precios</a></div></footer>
 </body>
 </html>

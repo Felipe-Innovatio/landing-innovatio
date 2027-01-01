@@ -3,75 +3,111 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Monitoreo mensual · example.com | Innovatio-IT</title>
-<meta name="description" content="Primer informe de monitoreo de example.com: línea base, 10 hallazgos abiertos.">
+<title>Monitoreo mensual · example.com | Innovatio</title>
+<meta name="description" content="Primera medición de example.com: línea base de monitoreo, 65/100 y 10 hallazgos abiertos.">
 <link rel="canonical" href="https://www.innovatio-it.com/demos/monitoreo">
 <meta name="robots" content="noindex, follow">
 <style>
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/bricolage-latin.woff2") format("woff2")}
+@font-face{font-family:"Hanken Grotesk";font-style:normal;font-weight:400 800;font-display:swap;src:url("/demos/fonts/hanken-latin.woff2") format("woff2")}
+:root{--teal:#0F4C5C;--teal-deep:#0A3A47;--teal-soft:#DCE9EC;--cream:#F2F2F0;--paper:#FAFAF7;--ink:#111214;--muted:#5C696C;--ochre:#C58B3C;--brick:#A84836;--sage:#6F8A7C;--medium:#8E5C1E;--low:#4F6B5E;--line:#D3DAD8;--font:"Hanken Grotesk","Segoe UI",Arial,sans-serif;--display:"Bricolage Grotesque","Hanken Grotesk",sans-serif}
 *{box-sizing:border-box}
-body{margin:0;background:#e6e5e0;color:#151515;font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.55}
-a{color:#151515}
-.mail{width:min(780px,calc(100% - 28px));margin:28px auto;background:#fff;border:1px solid #c4c2b9}
-.mail-head{padding:26px 34px 20px;border-bottom:1px solid #151515}
-.brandline{display:flex;justify-content:space-between;gap:20px;font-size:11px;letter-spacing:.05em;text-transform:uppercase;color:#555}
-h1{font-size:clamp(1.8rem,4vw,2.6rem);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:24px 0 0}
-.fields{padding:20px 34px 6px;border-bottom:1px solid #d5d2c9;font-size:13.5px}
-.fields div{display:grid;grid-template-columns:70px 1fr;gap:10px;padding:4px 0}
-.fields dt{color:#666}.fields dd{margin:0}
-.body{padding:26px 34px 30px}
-.body p{margin:0 0 14px;max-width:70ch}
-h2{font-size:16px;line-height:1.2;margin:28px 0 10px;letter-spacing:0}
-table{width:100%;border-collapse:collapse;font-size:13px;margin:10px 0 22px}
-th{text-align:left;font-size:10px;letter-spacing:.05em;text-transform:uppercase;color:#555;border-bottom:2px solid #151515;padding:7px 8px 7px 0}
-td{border-bottom:1px solid #d8d5cc;padding:9px 8px 9px 0;vertical-align:top}
-td.num{width:36px;color:#777;font-family:Consolas,"Liberation Mono",monospace}
-.pri{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.03em}.pri.m{color:#a8271c}.pri.b{color:#5b5953}
-.callout{background:#f4f3ee;border-left:3px solid #151515;padding:14px 16px;margin:20px 0}
-.callout strong{font-weight:700}
-.sign{margin-top:26px;padding-top:18px;border-top:1px solid #151515;font-size:13px;color:#444}
-.foot{padding:14px 34px;border-top:1px solid #d5d2c9;font-size:11px;color:#666;display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
-@media(max-width:560px){.mail-head,.fields,.body,.foot{padding-left:20px;padding-right:20px}.fields div{grid-template-columns:60px 1fr}}
+body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--font);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:24px 0}
+.logo{font-family:var(--display);font-weight:800;font-size:24px;letter-spacing:-.04em;color:var(--teal)}
+.logo span{color:var(--ochre)}
+.back{font-size:14px;color:var(--muted)}.back:hover{color:var(--teal)}
+.hero{background:var(--teal);color:var(--cream);border-radius:16px;padding:36px 38px 34px;display:grid;grid-template-columns:1.2fr .8fr;gap:28px;align-items:end}
+.hero .kind{font-size:14px;color:#BFD6DA;margin:0 0 10px}
+h1{font-family:var(--display);font-weight:700;font-size:clamp(3rem,6vw,5.8rem);line-height:.88;letter-spacing:-.06em;margin:0;max-width:12ch}
+.subject{font-family:var(--display);font-size:1.45rem;color:#F2F2F0;margin:22px 0 2px;letter-spacing:-.02em}
+.date{font-size:14px;color:#BFD6DA;margin:0}
+.hero-note{font-size:15px;line-height:1.5;color:#D7E6E9;max-width:34ch;padding-left:24px;border-left:1px solid rgba(242,242,240,.28)}
+.layout{display:grid;grid-template-columns:260px 1fr;gap:34px;align-items:start;padding:38px 0 54px}
+.side{background:var(--teal-deep);color:var(--cream);border-radius:12px;padding:24px;position:sticky;top:24px}
+.side .label{font-size:13px;color:#C2DADF;margin:0 0 18px}
+.side .figure{border-top:1px solid rgba(242,242,240,.18);padding:14px 0}
+.side .figure:first-of-type{border-top:0;padding-top:0}
+.side .figure b{display:block;font-family:var(--display);font-size:2.2rem;line-height:1;letter-spacing:-.05em}
+.side .figure span{display:block;font-size:13px;color:#C2DADF;margin-top:5px}
+.side .review{font-family:var(--display);font-size:2.5rem;line-height:1;letter-spacing:-.05em;margin:0 0 4px}
+.side .review-sub{font-size:13px;color:#C2DADF;margin:0 0 20px}
+main h2{font-family:var(--display);font-size:clamp(1.8rem,3vw,2.4rem);line-height:1;letter-spacing:-.04em;color:var(--teal);margin:0 0 12px}
+main p{margin:0 0 14px;max-width:74ch}
+.lead{font-size:17px;line-height:1.6}
+table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.4;margin:8px 0 26px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+thead th{background:var(--teal);color:var(--cream);font-weight:600;font-size:12.5px;text-align:left;padding:11px 10px}
+td{padding:11px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+tbody tr:last-child td{border-bottom:0}
+td:first-child{width:32px;color:var(--muted)}
+.sev{font-weight:700;font-size:11.5px;white-space:nowrap}.sev.m{color:var(--medium)}.sev.b{color:var(--low)}
+.box{background:var(--teal-soft);border-radius:12px;padding:24px 26px;margin:30px 0 0}
+.box h2{font-size:1.5rem;margin-bottom:8px}.box p{margin:0;color:#2d464c}
+.note{font-size:13px;color:var(--muted);margin-top:26px}
+.side-foot{margin:28px 0 0;padding-top:16px;border-top:1px solid rgba(242,242,240,.18);font-size:12.5px;line-height:1.4;color:#C2DADF}
+.foot{background:var(--teal);color:#C7DBDE;padding:26px 0;font-size:13px}
+.foot .wrap{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+.foot a{color:var(--cream);text-decoration:underline;text-underline-offset:3px}
+@media(max-width:880px){.hero{grid-template-columns:1fr;padding:28px 24px}.hero-note{padding:16px 0 0;border-left:0;border-top:1px solid rgba(242,242,240,.28);max-width:100%}.layout{grid-template-columns:1fr;padding-top:24px}.side{position:static}.side .figure{display:inline-block;width:32%;border-top:0;padding:0 10px 0 0;vertical-align:top}.side .figure b{font-size:1.8rem}.side .figure span{font-size:12px}}
 </style>
 </head>
 <body>
-<section class="mail">
-  <header class="mail-head">
-    <div class="brandline"><span>Innovatio-IT</span><span>Monitoreo mensual</span></div>
-    <h1>Informe de enero: línea base de example.com</h1>
-  </header>
-  <dl class="fields">
-    <div><dt>De</dt><dd>Innovatio-IT &lt;contacto@innovatio-it.com&gt;</dd></div>
-    <div><dt>Para</dt><dd>Equipo de example.com</dd></div>
-    <div><dt>Asunto</dt><dd>Monitoreo mensual de example.com — enero 2027</dd></div>
-    <div><dt>Fecha</dt><dd>1 de enero de 2027</dd></div>
-  </dl>
-  <div class="body">
-    <p>Hola:</p>
-    <p>Este es el primer informe de monitoreo de example.com. Se revisó la portada pública con una solicitud GET, sin autenticación, el 1 de enero de 2027. Esta lectura queda como línea base: en febrero se repite la misma petición y se compara hallazgo por hallazgo.</p>
-    <p>El índice orientativo queda en <strong>65/100</strong>. Hay <strong>10 hallazgos abiertos</strong>: 3 de prioridad media y 7 de prioridad baja. No hay hallazgos críticos.</p>
-    <h2>Hallazgos abiertos</h2>
-    <table>
-      <thead><tr><th>#</th><th>Prioridad</th><th>Hallazgo</th><th>Frente</th></tr></thead>
-      <tbody>
-        <tr><td class="num">1</td><td class="pri m">Media</td><td>HSTS ausente</td><td>Cabeceras de seguridad</td></tr>
-        <tr><td class="num">2</td><td class="pri m">Media</td><td>CSP ausente</td><td>Cabeceras de seguridad</td></tr>
-        <tr><td class="num">3</td><td class="pri m">Media</td><td>Clickjacking sin control</td><td>Cabeceras de seguridad</td></tr>
-        <tr><td class="num">4</td><td class="pri b">Baja</td><td>X-Content-Type-Options ausente</td><td>Cabeceras de higiene</td></tr>
-        <tr><td class="num">5</td><td class="pri b">Baja</td><td>Referrer-Policy ausente</td><td>Cabeceras de higiene</td></tr>
-        <tr><td class="num">6</td><td class="pri b">Baja</td><td>Permissions-Policy ausente</td><td>Cabeceras de higiene</td></tr>
-        <tr><td class="num">7</td><td class="pri b">Baja</td><td>Meta descripción ausente</td><td>Metadatos y accesibilidad</td></tr>
-        <tr><td class="num">8</td><td class="pri b">Baja</td><td>Meta viewport ausente</td><td>Metadatos y accesibilidad</td></tr>
-        <tr><td class="num">9</td><td class="pri b">Baja</td><td>Idioma sin declarar</td><td>Metadatos y accesibilidad</td></tr>
-        <tr><td class="num">10</td><td class="pri b">Baja</td><td>Sin enlace a privacidad</td><td>Privacidad</td></tr>
-      </tbody>
-    </table>
-    <h2>Qué se compara en la próxima revisión</h2>
-    <p>El 1 de febrero de 2027 se repite la misma solicitud y se revisan los 10 hallazgos: cuáles siguen abiertos, cuáles se cerraron y si apareció alguno nuevo. También se comparan las cabeceras HTTP, las cookies y los metadatos de la portada.</p>
-    <div class="callout"><strong>Por qué solo hay una revisión:</strong> esta es la foto inicial. Todavía no existe un cambio contra el cual comparar. El valor del monitoreo aparece desde la segunda lectura.</div>
-    <p>Si quieres que revisemos un sitio propio con este mismo formato, responde a este correo o escríbenos por el formulario del sitio.</p>
-    <div class="sign">Innovatio-IT<br>Santiago, Chile<br>contacto@innovatio-it.com</div>
+<div class="wrap">
+  <header class="top"><a class="logo" href="https://www.innovatio-it.com/">innovatio<span>*</span></a><a class="back" href="https://www.innovatio-it.com/demos">Volver a informes</a></header>
+  <section class="hero">
+    <div>
+      <p class="kind">Monitoreo mensual</p>
+      <h1>Informe de enero</h1>
+      <p class="subject">example.com</p>
+      <p class="date">1 de enero de 2027</p>
+    </div>
+    <p class="hero-note">Primera medición de la portada pública. Este informe establece la línea base para las comparaciones mensuales.</p>
+  </section>
+  <div class="layout">
+    <aside class="side">
+      <p class="label">Revisión</p>
+      <p class="review">01</p>
+      <p class="review-sub">Enero de 2027</p>
+      <div class="figure"><b>65/100</b><span>Índice orientativo</span></div>
+      <div class="figure"><b>10</b><span>Hallazgos abiertos</span></div>
+      <div class="figure"><b>3</b><span>De prioridad media</span></div>
+      <div class="figure"><b>0</b><span>Hallazgos cerrados</span></div>
+      <p class="side-foot">Medición pasiva<br>Portada pública, sin autenticación</p>
+    </aside>
+    <main>
+      <h2>Resumen</h2>
+      <p class="lead">El 1 de enero de 2027 se realizó la primera medición de example.com sobre la portada pública, mediante una solicitud GET sin autenticación. El sitio respondió con HTTP 200 sobre HTTPS y obtuvo un índice orientativo de 65/100.</p>
+      <p>Se registraron diez hallazgos abiertos: tres de prioridad media y siete de prioridad baja. No se registraron hallazgos críticos. Los tres hallazgos de prioridad media corresponden a cabeceras de seguridad; los siete restantes corresponden a cabeceras de higiene, metadatos, accesibilidad y privacidad.</p>
+
+      <h2>Hallazgos abiertos</h2>
+      <table>
+        <thead><tr><th>N.º</th><th>Prioridad</th><th>Hallazgo</th><th>Frente</th></tr></thead>
+        <tbody>
+          <tr><td>1</td><td class="sev m">Media</td><td>HSTS ausente</td><td>Cabeceras de seguridad</td></tr>
+          <tr><td>2</td><td class="sev m">Media</td><td>CSP ausente</td><td>Cabeceras de seguridad</td></tr>
+          <tr><td>3</td><td class="sev m">Media</td><td>Protección contra clickjacking ausente</td><td>Cabeceras de seguridad</td></tr>
+          <tr><td>4</td><td class="sev b">Baja</td><td>X-Content-Type-Options ausente</td><td>Cabeceras de higiene</td></tr>
+          <tr><td>5</td><td class="sev b">Baja</td><td>Referrer-Policy ausente</td><td>Cabeceras de higiene</td></tr>
+          <tr><td>6</td><td class="sev b">Baja</td><td>Permissions-Policy ausente</td><td>Cabeceras de higiene</td></tr>
+          <tr><td>7</td><td class="sev b">Baja</td><td>Meta descripción ausente</td><td>Metadatos y accesibilidad</td></tr>
+          <tr><td>8</td><td class="sev b">Baja</td><td>Meta viewport ausente</td><td>Metadatos y accesibilidad</td></tr>
+          <tr><td>9</td><td class="sev b">Baja</td><td>Idioma sin declarar</td><td>Metadatos y accesibilidad</td></tr>
+          <tr><td>10</td><td class="sev b">Baja</td><td>Sin enlace a política de privacidad</td><td>Privacidad</td></tr>
+        </tbody>
+      </table>
+
+      <h2>Próxima revisión</h2>
+      <p>La próxima medición está programada para el 1 de febrero de 2027. Se repetirá la misma solicitud y se compararán los diez hallazgos, las cabeceras HTTP, las cookies y los metadatos de la portada. El informe de febrero comparará los hallazgos y señalará cuáles permanecen abiertos, cuáles se cerraron y si aparecieron nuevos.</p>
+      <div class="box">
+        <h2>Línea base</h2>
+        <p>Esta es la primera medición del sitio. La comparación mensual requiere al menos dos mediciones consecutivas con el mismo método y alcance.</p>
+      </div>
+      <p class="note">Ejemplo elaborado con datos públicos de example.com el 1 de enero de 2027.</p>
+    </main>
   </div>
-  <footer class="foot"><span>Ejemplo real: datos públicos de example.com al 1 de enero de 2027.</span><span>No es un cliente.</span></footer>
-</section>
+</div>
+<footer class="foot"><div class="wrap"><span>Innovatio SpA · Santiago, Chile</span><a href="https://www.innovatio-it.com/contacto">Solicitar monitoreo</a></div></footer>
 </body>
 </html>
