@@ -6,6 +6,7 @@ const navLinks = [
   { label: "Nosotros", href: "/nosotros" },
   { label: "Precios", href: "/precios" },
   { label: "Blog", href: "/blog" },
+  { label: "Demos", href: "/demos" },
   { label: "Contacto", href: "/contacto" },
 ];
 

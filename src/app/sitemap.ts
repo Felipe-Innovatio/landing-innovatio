@@ -24,6 +24,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/precios", changeFrequency: "monthly", priority: 0.8 },
     { path: "/contacto", changeFrequency: "monthly", priority: 0.8 },
     { path: "/blog", changeFrequency: "monthly", priority: 0.9 },
+    { path: "/demos", changeFrequency: "monthly", priority: 0.7 },
+    { path: "/demos/auditoria", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/demos/monitoreo", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/demos/precios", changeFrequency: "monthly", priority: 0.5 },
+    { path: "/demos/diagnostico", changeFrequency: "monthly", priority: 0.5 },
     { path: "/privacidad", changeFrequency: "monthly", priority: 0.5 },
   ];
 
