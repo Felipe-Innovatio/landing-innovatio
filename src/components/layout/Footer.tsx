@@ -6,7 +6,6 @@ const navLinks = [
   { label: "Nosotros", href: "/nosotros" },
   { label: "Precios", href: "/precios" },
   { label: "Blog", href: "/blog" },
-  { label: "Informe", href: "/informes/tiendas-tcg" },
   { label: "Contacto", href: "/contacto" },
 ];
 

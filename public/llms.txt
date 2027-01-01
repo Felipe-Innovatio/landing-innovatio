@@ -70,7 +70,6 @@ React, Next.js, TypeScript, Node.js, Python, AWS, Google Cloud, Docker, Kubernet
 - [Servicios](https://www.innovatio-it.com/servicios)
 - [Precios](https://www.innovatio-it.com/precios)
 - [Nosotros](https://www.innovatio-it.com/nosotros)
-- [Informe de seguridad web en 55 tiendas TCG](https://www.innovatio-it.com/informes/tiendas-tcg)
 - [Blog](https://www.innovatio-it.com/blog)
 - [Contacto](https://www.innovatio-it.com/contacto)
 - Email: contacto@innovatio-it.com
