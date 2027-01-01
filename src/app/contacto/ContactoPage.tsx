@@ -12,13 +12,13 @@ export default function ContactoPage() {
                 className="display font-extrabold"
                 style={{ fontSize: "clamp(42px, 6vw, 84px)", color: "var(--foreground)" }}
               >
-                Hablemos.
+                Hablemos
               </h1>
             </ScrollReveal>
             <ScrollReveal delay={100}>
               <p className="mt-6 text-base md:text-lg leading-relaxed max-w-md" style={{ color: "var(--muted)" }}>
-                Cuéntanos qué necesitas. Te respondemos en menos de 24 horas
-                con una propuesta escrita. Usamos tus datos solo para responderte.
+                Cuéntanos qué necesitas. Te respondemos en menos de 24 horas hábiles.
+                Usamos tus datos solo para responderte.
               </p>
               <div className="mt-8 flex flex-col gap-3">
                 <a

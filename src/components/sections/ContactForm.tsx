@@ -78,10 +78,10 @@ export default function ContactForm() {
           </svg>
         </span>
         <p className="display text-2xl font-bold mb-2" style={{ color: "var(--foreground)" }}>
-          ¡Mensaje recibido!
+          Mensaje enviado
         </p>
         <p className="text-[15px]" style={{ color: "var(--muted)" }}>
-          Te respondemos en menos de 24 horas.
+          Te respondemos en menos de 24 horas hábiles.
         </p>
       </div>
     );

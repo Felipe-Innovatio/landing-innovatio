@@ -35,7 +35,7 @@ export default function BlogContent() {
             className="display font-extrabold"
             style={{ fontSize: "clamp(42px, 7vw, 96px)", color: "var(--foreground)" }}
           >
-            Blog.
+            Blog
           </h1>
         </ScrollReveal>
         <ScrollReveal delay={100}>

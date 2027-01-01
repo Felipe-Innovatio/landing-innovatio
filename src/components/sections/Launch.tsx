@@ -36,19 +36,19 @@ export default function Launch() {
               className="display font-bold"
               style={{ fontSize: "clamp(32px, 4.5vw, 56px)" }}
             >
-              Enero de 2027:
+              Tres proyectos
               <br />
-              tres cupos de apertura.
+              en enero de 2027.
             </h2>
             <p
               className="mt-5 text-[15.5px] leading-relaxed max-w-md"
               style={{ color: "rgba(242,242,240,0.75)" }}
             >
-              Si tienes un proyecto para enero, reservamos tres cupos. La
-              propuesta y el alcance se cierran antes del 31.
+              Si tienes un proyecto para enero, tomamos tres. La propuesta y el
+              alcance se cierran antes del 31.
             </p>
             <Link href="/contacto" className="pill-light mt-8">
-              Reservar un cupo
+              Pedir una propuesta
             </Link>
             <p className="mt-4 text-[13.5px]" style={{ color: "rgba(242,242,240,0.65)" }}>
               Pesos chilenos, sin IVA. 50% al inicio y 50% al entregar.

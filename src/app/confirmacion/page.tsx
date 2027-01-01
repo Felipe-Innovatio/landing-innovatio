@@ -24,7 +24,7 @@ export default function ConfirmacionPage() {
           className="display font-extrabold mb-5"
           style={{ fontSize: "clamp(36px, 5.5vw, 72px)", color: "var(--foreground)" }}
         >
-          Recibido.
+          Recibido
         </h1>
         <p className="text-base md:text-lg leading-relaxed max-w-md mx-auto mb-3" style={{ color: "var(--muted)" }}>
           Recibimos tu mensaje. Te respondemos antes de 24 horas hábiles con los

@@ -3,7 +3,7 @@ import ServiceDetail from "@/components/sections/ServiceDetail";
 
 export const metadata: Metadata = {
   title: "Hosting e infraestructura en la nube",
-  description: "Infraestructura cloud gestionada con AWS, GCP, Docker y Kubernetes. Desde $150.000 CLP/mes. Escalado automático, respaldos y monitoreo 24/7.",
+  description: "Infraestructura cloud gestionada con AWS, GCP, Docker y Kubernetes. Desde $150.000 CLP/mes. Escalado automático, respaldos y monitoreo con alertas.",
   keywords: "hosting cloud Chile, infraestructura AWS, Kubernetes Docker, servidores gestionados",
   alternates: { canonical: "/servicios/hosting" },
 };
@@ -21,10 +21,10 @@ export default function HostingPage() {
         features={[
           "Infraestructura como código",
           "Escalado automático",
-          "Respaldos y monitoreo 24/7",
+          "Respaldos y monitoreo con alertas",
           "SSL y CDN",
           "Optimización de costos",
-          "Alertas en tiempo real",
+          "Alertas cuando algo falla",
         ]}
         price="desde $150.000/mes"
         priceNote="+ IVA"

@@ -79,7 +79,7 @@ export default function PrivacidadPage() {
 
         <div className="card p-6 mt-12">
           <p className="text-[14px]" style={{ color: "var(--muted)" }}>
-            ¿Tienes preguntas sobre el tratamiento de tus datos?{" "}
+            ¿Tiene preguntas sobre el tratamiento de sus datos?{" "}
             <a
               href="mailto:contacto@innovatio-it.com"
               className="underline underline-offset-2 font-medium"
