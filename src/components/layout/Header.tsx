@@ -9,6 +9,7 @@ const navLinks = [
   { label: "Nosotros", href: "/nosotros" },
   { label: "Precios", href: "/precios" },
   { label: "Blog", href: "/blog" },
+  { label: "Auditoría", href: "/herramientas/auditoria" },
 ];
 
 export default function Header() {
