@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Diagnóstico de sistema · plantilla | Innovatio-IT</title>
-  <meta name="description" content="Plantilla de diagnóstico de sistema de Innovatio-IT: riesgos, plan y métricas.">
+  <title>Diagnóstico de sistema · pipeline | Innovatio-IT</title>
+  <meta name="description" content="Diagnóstico real de un pipeline propio de monitoreo de precios: 5 riesgos.">
   <link rel="canonical" href="https://www.innovatio-it.com/demos/diagnostico">
   <meta name="robots" content="noindex, follow">
   <style>
@@ -319,51 +319,45 @@ td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px;
 </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <span>Plantilla · sin datos de cliente</span>
-    <span>Formato de entregable · no es un informe real</span>
-  </div>
-
+<div class="demo-bar"><span>Caso interno · pipeline de precios</span><span>Revisión real de un sistema propio · sin cliente</span></div>
   <header class="top">
     <a class="brand" href="https://www.innovatio-it.com/">Innovatio<span>-IT</span></a>
     <a class="back" href="https://www.innovatio-it.com/demos/">← Volver a demos</a>
   </header>
-
   <main class="container">
     <section class="hero">
       <div>
         <p class="kicker">Diagnóstico de sistema</p>
-        <h1>Diagnóstico</h1>
-        <p class="lead">Riesgos, dependencias y un plan de trabajo para un sistema que ya está en operación. El foco es qué puede fallar y qué conviene arreglar primero.</p>
+        <h1>Pipeline de monitoreo de precios</h1>
+        <p class="lead">Un sistema que produce un informe reproducible, pero hoy corre a mano y guarda una sola foto. El riesgo está en la operación, no en el parseo.</p>
       </div>
       <dl class="hero-meta">
-        <dt>Tipo</dt><dd>Diagnóstico de sistema</dd>
-        <dt>Cliente</dt><dd>[Nombre del cliente]</dd>
-        <dt>Contexto</dt><dd>[equipo, usuarios y países]</dd>
-        <dt>Informe</dt><dd>[fecha de entrega]</dd>
-        <dt>Alcance</dt><dd>[código, infraestructura y operación revisados]</dd>
+        <dt>Sistema</dt><dd>cafeteras-precios-cl · Python + datos JSON</dd>
+        <dt>Contexto</dt><dd>42 modelos · 152 ofertas · 8 canales</dd>
+        <dt>Fecha</dt><dd>1 ene 2027</dd>
+        <dt>Alcance</dt><dd>Revisión de scripts, datos y operación. Sin pruebas intrusivas.</dd>
       </dl>
     </section>
 
     <section class="stats" aria-label="Resumen del diagnóstico">
-      <div class="stat"><div class="num">[n]</div><div class="label">Riesgos priorizados</div></div>
-      <div class="stat"><div class="num">[n]</div><div class="label">Críticos</div></div>
-      <div class="stat"><div class="num">[n]%</div><div class="label">Soporte manual</div></div>
-      <div class="stat"><div class="num">[n]</div><div class="label">Días al plan</div></div>
+      <div class="stat"><div class="num">5</div><div class="label">Riesgos priorizados</div></div>
+      <div class="stat"><div class="num">2</div><div class="label">Críticos</div></div>
+      <div class="stat"><div class="num">0</div><div class="label">Historial guardado</div></div>
+      <div class="stat"><div class="num">90</div><div class="label">Días al plan</div></div>
     </section>
 
     <div class="grid-2">
       <section>
-        <h2>Resumen ejecutivo</h2>
-        <p style="margin-top:12px">[Qué hace el sistema, qué funciona y qué supuestos no están probados.]</p>
-        <p>[Los frentes principales y por qué importan.]</p>
-        <div class="callout">[Conclusión: qué atacar primero y qué se puede descartar.]</div>
+        <h2>Resumen</h2>
+        <p style="margin-top:12px">El pipeline scrappea retail, clasifica modelos, arma un informe y verifica integridad. La salida es buena y reproducible. La operación es manual y depende de scrapers frágiles.</p>
+        <p>Los dos críticos son la falta de historial y la falta de ejecución programada. Sin historial no se ve evolución; sin schedule los datos envejecen sin aviso.</p>
+        <div class="callout">No hay que reescribir el pipeline. Hay que ponerle reloj, historial y alertas.</div>
       </section>
       <aside class="card soft">
         <p class="kicker" style="margin-bottom:8px">Metas de cierre</p>
-        <h3>[Meta 1]</h3><p class="small" style="margin:4px 0 12px">[Condición de aceptación.]</p>
-        <h3>[Meta 2]</h3><p class="small" style="margin:4px 0 12px">[Condición de aceptación.]</p>
-        <h3>[Meta 3]</h3><p class="small" style="margin:0">[Condición de aceptación.]</p>
+        <h3>Historial por fecha</h3><p class="small" style="margin:4px 0 12px">Cada corrida guarda una foto y se puede comparar.</p>
+        <h3>Corrida automática</h3><p class="small" style="margin:4px 0 12px">Semanal, con aviso si falla.</p>
+        <h3>Alerta de cambio</h3><p class="small" style="margin:0">Aviso cuando un precio se mueve más de un umbral.</p>
       </aside>
     </div>
 
@@ -372,35 +366,39 @@ td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px;
       <div class="table-wrap"><table>
         <thead><tr><th>Área</th><th>Riesgo</th><th>Por qué importa</th><th>Prioridad</th><th class="num">Esfuerzo</th></tr></thead>
         <tbody>
-          <tr><td>[Área]</td><td><strong>[Riesgo 1]</strong><span class="sub">[Evidencia o condición observada.]</span></td><td>[Impacto concreto.]</td><td><span class="badge">[Prioridad]</span></td><td class="num">[esfuerzo]</td></tr>
-          <tr><td>[Área]</td><td><strong>[Riesgo 2]</strong><span class="sub">[Evidencia o condición observada.]</span></td><td>[Impacto concreto.]</td><td><span class="badge">[Prioridad]</span></td><td class="num">[esfuerzo]</td></tr>
-          <tr><td>[Área]</td><td><strong>[Riesgo 3]</strong><span class="sub">[Evidencia o condición observada.]</span></td><td>[Impacto concreto.]</td><td><span class="badge">[Prioridad]</span></td><td class="num">[esfuerzo]</td></tr>
-          <tr><td>[Área]</td><td><strong>[Riesgo 4]</strong><span class="sub">[Evidencia o condición observada.]</span></td><td>[Impacto concreto.]</td><td><span class="badge">[Prioridad]</span></td><td class="num">[esfuerzo]</td></tr>
-          <tr><td>[Área]</td><td><strong>[Riesgo 5]</strong><span class="sub">[Evidencia o condición observada.]</span></td><td>[Impacto concreto.]</td><td><span class="badge">[Prioridad]</span></td><td class="num">[esfuerzo]</td></tr>
+          <tr><td>Datos</td><td><strong>Sin historial</strong><span class="sub"><span class="mono">data/history/</span> no existe; hoy es una foto.</span></td><td>No se puede ver evolución ni comparar Cyber o Black Friday.</td><td><span class="badge alto">Crítico</span></td><td class="num">1 semana</td></tr>
+          <tr><td>Operación</td><td><strong>Ejecución manual</strong><span class="sub">Los scripts se corren a mano; no hay cron ni aviso de falla.</span></td><td>Si nadie corre el pipeline, el informe queda viejo sin señal.</td><td><span class="badge alto">Crítico</span></td><td class="num">3 días</td></tr>
+          <tr><td>Fuentes</td><td><strong>Scrapers frágiles</strong><span class="sub">WAF, HTML y JSON-LD cambian; Líder pide navegador.</span></td><td>Una tienda puede dejar de entregar datos sin que se note.</td><td><span class="badge medio">Medio</span></td><td class="num">1 semana</td></tr>
+          <tr><td>Alertas</td><td><strong>Sin notificación de cambios</strong><span class="sub">El informe se genera, pero nadie recibe un aviso.</span></td><td>El valor del monitoreo es reaccionar el mismo día.</td><td><span class="badge medio">Medio</span></td><td class="num">3 días</td></tr>
+          <tr><td>Calidad</td><td><strong>Disponibilidad sin validar en Falabella y París</strong><span class="sub">El listado no marca agotado; el stock se infiere.</span></td><td>Un precio sin stock puede distorsionar el mínimo.</td><td><span class="badge medio">Medio</span></td><td class="num">1 semana</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <section class="section">
-      <div class="section-head"><h2>Plan</h2><span class="small">Un frente por bloque, con condición de cierre</span></div>
+      <div class="section-head"><h2>Plan de 90 días</h2><span class="small">Un frente por bloque, con condición de cierre</span></div>
       <div class="timeline">
-        <div class="timeline-item"><div class="timeline-date">DÍAS 0–30</div><div><h3>[Bloque 1]</h3><p>[Acciones y condición de cierre.]</p></div></div>
-        <div class="timeline-item"><div class="timeline-date">DÍAS 31–60</div><div><h3>[Bloque 2]</h3><p>[Acciones y condición de cierre.]</p></div></div>
-        <div class="timeline-item"><div class="timeline-date">DÍAS 61–90</div><div><h3>[Bloque 3]</h3><p>[Acciones y condición de cierre.]</p></div></div>
+        <div class="timeline-item"><div class="timeline-date">DÍAS 0–30</div><div><h3>Reloj e historial</h3><p>Guardar cada corrida en <span class="mono">data/history/</span> y programar la ejecución semanal con aviso de falla.</p></div></div>
+        <div class="timeline-item"><div class="timeline-date">DÍAS 31–60</div><div><h3>Alertas y disponibilidad</h3><p>Umbral de cambio de precio; validar stock en fichas de Falabella y París; separar marketplace.</p></div></div>
+        <div class="timeline-item"><div class="timeline-date">DÍAS 61–90</div><div><h3>Pruebas y cobertura</h3><p>Tests de parseo con fixtures; monitoreo de scrapers caídos; evaluar ABC.cl y La Polar.</p></div></div>
       </div>
     </section>
 
     <div class="grid-2 section">
-      <section class="card"><h3>Qué se descartó</h3><ul class="list" style="margin-top:10px"><li>[Opción descartada y motivo]</li><li>[Opción descartada y motivo]</li><li>[Opción descartada y motivo]</li></ul></section>
-      <section class="card soft"><h3>Qué medir cada mes</h3><ul class="list" style="margin-top:10px"><li>[Métrica 1]</li><li>[Métrica 2]</li><li>[Métrica 3]</li><li>[Métrica 4]</li></ul></section>
+      <section class="card"><h3>Qué se descartó</h3><ul class="list" style="margin-top:10px"><li>Reescribir el pipeline: el parseo funciona.</li><li>Base de datos: JSON por fecha alcanza para el volumen.</li><li>Más tiendas antes de tener historial: suma ruido sin comparación.</li></ul></section>
+      <section class="card soft"><h3>Qué medir cada mes</h3><ul class="list" style="margin-top:10px"><li>Corridas exitosas: 4 de 4.</li><li>Modelos con stock: 42.</li><li>Scrapers caídos: 0.</li><li>Hallazgos de stock sin validar: 0.</li></ul></section>
     </div>
 
-    <div class="callout warn" style="margin-top:20px"><strong>Plantilla.</strong> Los campos entre corchetes se completan con la evidencia del cliente. No hay clientes, cifras ni hallazgos inventados.</div>
+    <div class="callout warn" style="margin-top:20px"><strong>Caso interno.</strong> Es un sistema propio, revisado con datos del repositorio al 30 de diciembre de 2026. No es un cliente; no hay datos privados.</div>
   </main>
+  <footer class="foot">
+    <span>Innovatio-IT · Santiago, Chile</span>
+    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres un diagnóstico de tu sistema?</a></span>
+  </footer>
 
   <footer class="foot">
     <span>Innovatio-IT · Santiago, Chile</span>
-    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres un diagnóstico real?</a></span>
+    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres un diagnóstico de tu sistema?</a></span>
   </footer>
 </body>
 </html>

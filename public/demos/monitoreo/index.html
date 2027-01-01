@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Monitoreo mensual · plantilla | Innovatio-IT</title>
-  <meta name="description" content="Plantilla de informe mensual de monitoreo de Innovatio-IT: cambios, pendientes y decisiones.">
+  <title>Monitoreo mensual · example.com | Innovatio-IT</title>
+  <meta name="description" content="Línea base real de monitoreo sobre example.com: 65/100 y 10 hallazgos.">
   <link rel="canonical" href="https://www.innovatio-it.com/demos/monitoreo">
   <meta name="robots" content="noindex, follow">
   <style>
@@ -319,76 +319,74 @@ td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px;
 </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <span>Plantilla · sin datos de cliente</span>
-    <span>Formato de entregable · no es un informe real</span>
-  </div>
-
+<div class="demo-bar"><span>Ejemplo real · example.com</span><span>Línea base · primera revisión</span></div>
   <header class="top">
     <a class="brand" href="https://www.innovatio-it.com/">Innovatio<span>-IT</span></a>
     <a class="back" href="https://www.innovatio-it.com/demos/">← Volver a demos</a>
   </header>
-
   <main class="container">
     <section class="hero">
       <div>
         <p class="kicker">Monitoreo mensual</p>
         <h1>Informe mensual</h1>
-        <p class="lead">Qué cambió desde la revisión anterior, qué sigue abierto y qué conviene hacer este mes.</p>
+        <p class="lead">Primera lectura de example.com. Queda como línea base para comparar qué cambia en los próximos meses.</p>
       </div>
       <dl class="hero-meta">
-        <dt>Tipo</dt><dd>Monitoreo mensual</dd>
-        <dt>Cliente</dt><dd>[Nombre del cliente]</dd>
-        <dt>Período</dt><dd>[mes y año]</dd>
-        <dt>Revisión</dt><dd>[número de revisión]</dd>
-        <dt>Fuente</dt><dd>[páginas y fuentes revisadas]</dd>
+        <dt>Sitio</dt><dd>https://example.com</dd>
+        <dt>Período</dt><dd>enero 2027</dd>
+        <dt>Revisión</dt><dd>1 · línea base</dd>
+        <dt>Fuente</dt><dd>Una petición GET a la portada, sin autenticación.</dd>
       </dl>
     </section>
 
     <section class="stats" aria-label="Resumen del monitoreo">
-      <div class="stat"><div class="num">[n]</div><div class="label">Hallazgos abiertos</div></div>
-      <div class="stat"><div class="num">[n]</div><div class="label">Nuevos este mes</div></div>
-      <div class="stat"><div class="num">[n]</div><div class="label">Cerrados</div></div>
-      <div class="stat"><div class="num">[n]</div><div class="label">Requieren decisión</div></div>
+      <div class="stat"><div class="num">65<span style="font-size:1rem;color:var(--muted)">/100</span></div><div class="label">Índice orientativo</div></div>
+      <div class="stat"><div class="num">10</div><div class="label">Hallazgos abiertos</div></div>
+      <div class="stat"><div class="num">0</div><div class="label">Cerrados</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Prioridad media</div></div>
     </section>
 
     <div class="grid-2">
       <section>
-        <h2>Cambios del mes</h2>
-        <p style="margin-top:12px">[Qué cambió respecto de la revisión anterior y qué sigue igual.]</p>
-        <div class="callout">[Lectura principal del mes.]</div>
+        <h2>Qué hay en esta lectura</h2>
+        <p style="margin-top:12px">example.com no tiene formularios, cookies ni rastreadores. Toda la línea base está en cabeceras de seguridad, metadatos y accesibilidad.</p>
+        <div class="callout">Sin hallazgos críticos. Tres medias y siete bajas.</div>
       </section>
       <aside class="card soft">
-        <p class="kicker" style="margin-bottom:8px">Siguiente paso</p>
-        <h3>[Acción de la semana]</h3>
-        <p class="small" style="margin-top:8px">[Responsable y condición de cierre.]</p>
+        <p class="kicker" style="margin-bottom:8px">Siguiente revisión</p>
+        <h3>[fecha del próximo mes]</h3>
+        <p class="small" style="margin-top:8px">Se repite la misma petición y se compara hallazgo por hallazgo.</p>
       </aside>
     </div>
 
     <section class="section">
-      <div class="section-head"><h2>Estado por frente</h2><span class="small">[n] frentes revisados</span></div>
+      <div class="section-head"><h2>Estado por frente</h2><span class="small">4 frentes</span></div>
       <div class="table-wrap"><table>
-        <thead><tr><th>Frente</th><th>Estado anterior</th><th>Estado actual</th><th>Lectura</th></tr></thead>
+        <thead><tr><th>Frente</th><th>Estado</th><th>Hallazgos</th><th>Lectura</th></tr></thead>
         <tbody>
-          <tr><td>[Frente 1]</td><td>[estado]</td><td>[estado]</td><td>[qué significa]</td></tr>
-          <tr><td>[Frente 2]</td><td>[estado]</td><td>[estado]</td><td>[qué significa]</td></tr>
-          <tr><td>[Frente 3]</td><td>[estado]</td><td>[estado]</td><td>[qué significa]</td></tr>
-          <tr><td>[Frente 4]</td><td>[estado]</td><td>[estado]</td><td>[qué significa]</td></tr>
+          <tr><td>Cabeceras de seguridad</td><td><span class="badge medio">3 medios</span></td><td>HSTS, CSP y clickjacking.</td><td>Primero HSTS y CSP en report-only.</td></tr>
+          <tr><td>Cabeceras de higiene</td><td><span class="badge">3 bajos</span></td><td>X-Content-Type-Options, Referrer-Policy y Permissions-Policy.</td><td>Cambios de una línea en el servidor.</td></tr>
+          <tr><td>Metadatos y accesibilidad</td><td><span class="badge">3 bajos</span></td><td>Meta descripción, viewport y lang.</td><td>Agregar en la plantilla HTML.</td></tr>
+          <tr><td>Privacidad</td><td><span class="badge">1 bajo</span></td><td>Sin enlace a política en la portada.</td><td>Enlazarla desde el pie.</td></tr>
         </tbody>
       </table></div>
     </section>
 
     <div class="grid-2 section">
-      <section class="card"><h3>Pendientes</h3><ol class="list" style="margin-top:10px"><li>[Pendiente 1]</li><li>[Pendiente 2]</li><li>[Pendiente 3]</li></ol></section>
-      <section class="card soft"><h3>Decisiones</h3><ul class="list" style="margin-top:10px"><li>[Decisión 1]</li><li>[Decisión 2]</li><li>[Decisión 3]</li></ul></section>
+      <section class="card"><h3>Cambios del mes</h3><p style="margin-top:10px">Primera revisión: todavía no hay comparación. Los 10 hallazgos quedan como línea base.</p></section>
+      <section class="card soft"><h3>Qué se compara el próximo mes</h3><ul class="list" style="margin-top:10px"><li>Hallazgos nuevos, cerrados y reabiertos.</li><li>Cambio de índice orientativo.</li><li>Cambio en cabeceras, cookies y metadatos.</li></ul></section>
     </div>
 
-    <div class="callout warn" style="margin-top:20px"><strong>Plantilla.</strong> Los campos entre corchetes se completan con la línea base y la revisión del cliente. No hay clientes, cifras ni hallazgos inventados.</div>
+    <div class="callout warn" style="margin-top:20px"><strong>Ejemplo real.</strong> La lectura se hizo sobre example.com el 1 de enero de 2027. No es un cliente; no hay datos privados.</div>
   </main>
+  <footer class="foot">
+    <span>Innovatio-IT · Santiago, Chile</span>
+    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres monitorear tu sitio?</a></span>
+  </footer>
 
   <footer class="foot">
     <span>Innovatio-IT · Santiago, Chile</span>
-    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres el monitoreo de tu sitio?</a></span>
+    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres monitorear tu sitio?</a></span>
   </footer>
 </body>
 </html>

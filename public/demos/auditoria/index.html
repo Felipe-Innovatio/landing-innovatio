@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Auditoría web · plantilla | Innovatio-IT</title>
-  <meta name="description" content="Plantilla de informe de auditoría web de Innovatio-IT: alcance, hallazgos, prioridad y plan.">
+  <title>Auditoría web · example.com | Innovatio-IT</title>
+  <meta name="description" content="Auditoría real de example.com: 10 hallazgos, 0 críticos, cabeceras y metadatos.">
   <link rel="canonical" href="https://www.innovatio-it.com/demos/auditoria">
   <meta name="robots" content="noindex, follow">
   <style>
@@ -319,97 +319,87 @@ td .sub { display: block; color: var(--muted); font-size: 12px; margin-top: 2px;
 </style>
 </head>
 <body>
-  <div class="demo-bar">
-    <span>Plantilla · sin datos de cliente</span>
-    <span>Formato de entregable · no es un informe real</span>
-  </div>
-
+<div class="demo-bar"><span>Ejemplo real · example.com</span><span>Datos medidos el 1 ene 2027 · sin cliente</span></div>
   <header class="top">
     <a class="brand" href="https://www.innovatio-it.com/">Innovatio<span>-IT</span></a>
     <a class="back" href="https://www.innovatio-it.com/demos/">← Volver a demos</a>
   </header>
-
   <main class="container">
     <section class="hero">
       <div>
         <p class="kicker">Auditoría web</p>
-        <h1>Informe de auditoría</h1>
-        <p class="lead">Alcance, hallazgos con evidencia, prioridad y plan. Los campos entre corchetes se completan con el sitio y el alcance del cliente.</p>
+        <h1>Auditoría de example.com</h1>
+        <p class="lead">Una revisión pasiva de un dominio público para ejemplos. Es la salida real de la herramienta: 10 hallazgos, ninguno de prioridad alta.</p>
       </div>
       <dl class="hero-meta">
-        <dt>Tipo</dt><dd>Auditoría web</dd>
-        <dt>Cliente</dt><dd>[Nombre del cliente]</dd>
-        <dt>Sitio</dt><dd>[URL del sitio]</dd>
-        <dt>Fecha</dt><dd>[fecha de entrega]</dd>
-        <dt>Alcance</dt><dd>[páginas y límites acordados]</dd>
+        <dt>Sitio</dt><dd>https://example.com</dd>
+        <dt>Fecha</dt><dd>1 ene 2027</dd>
+        <dt>Respuesta</dt><dd>HTTP 200 · HTTPS</dd>
+        <dt>Alcance</dt><dd>Una petición GET a la portada. Sin autenticación ni pruebas intrusivas.</dd>
       </dl>
     </section>
 
     <section class="stats" aria-label="Resumen de la auditoría">
-      <div class="stat"><div class="num">—</div><div class="label">Índice orientativo</div></div>
-      <div class="stat"><div class="num">[n]</div><div class="label">Hallazgos</div></div>
-      <div class="stat"><div class="num">[n]</div><div class="label">Prioridad alta</div></div>
-      <div class="stat"><div class="num">[h]</div><div class="label">Esfuerzo estimado</div></div>
+      <div class="stat"><div class="num">65<span style="font-size:1rem;color:var(--muted)">/100</span></div><div class="label">Índice orientativo</div></div>
+      <div class="stat"><div class="num">10</div><div class="label">Hallazgos</div></div>
+      <div class="stat"><div class="num">3</div><div class="label">Prioridad media</div></div>
+      <div class="stat"><div class="num">7</div><div class="label">Prioridad baja</div></div>
     </section>
 
     <div class="grid-2">
       <section>
-        <h2>Resumen ejecutivo</h2>
-        <p style="margin-top:12px">[Qué se revisó, qué se encontró y qué decisión conviene tomar.]</p>
-        <p>[Contexto: si el sitio funciona, qué parte está en riesgo y qué no hace falta rehacer.]</p>
-        <div class="callout">[Conclusión principal, en una frase.]</div>
+        <h2>Resumen</h2>
+        <p style="margin-top:12px">example.com es la página de ejemplo de IANA. No tiene formularios, cookies ni rastreadores. Los problemas están en cabeceras, metadatos y accesibilidad.</p>
+        <p>No envía HSTS, CSP ni protección contra clickjacking; tampoco declara idioma, viewport ni meta descripción. Ninguna es una falla crítica, pero las tres cabeceras explican la mayor parte del puntaje.</p>
+        <div class="callout">El sitio funciona. Lo que falta es perímetro de cabeceras y metadatos básicos.</div>
       </section>
-
       <aside class="card soft">
-        <p class="kicker" style="margin-bottom:8px">Prioridad inmediata</p>
-        <h3>Semana 1</h3>
+        <p class="kicker" style="margin-bottom:8px">Orden sugerido</p>
+        <h3>Primero las 3 medias</h3>
         <ol class="list" style="margin-top:10px">
-          <li>[Acción 1]</li>
-          <li>[Acción 2]</li>
-          <li>[Acción 3]</li>
+          <li>HSTS con <span class="mono">max-age=31536000</span>.</li>
+          <li>CSP en modo <span class="mono">report-only</span>.</li>
+          <li><span class="mono">X-Frame-Options: DENY</span> o <span class="mono">frame-ancestors</span>.</li>
         </ol>
-        <p class="small" style="margin-top:14px">[Nota de alcance o dependencia.]</p>
+        <p class="small" style="margin-top:14px">Después: metadatos, idioma, viewport y enlace a privacidad.</p>
       </aside>
     </div>
 
     <section class="section">
-      <div class="section-head">
-        <h2>Hallazgos prioritarios</h2>
-        <span class="small">[n] de [n] · ordenados por riesgo</span>
-      </div>
+      <div class="section-head"><h2>Hallazgos</h2><span class="small">10 de 10 · ordenados por severidad</span></div>
       <div class="table-wrap"><table>
-        <thead><tr><th>Severidad</th><th>Hallazgo y evidencia</th><th>Qué hacer</th><th class="num">Esfuerzo</th></tr></thead>
+        <thead><tr><th>Severidad</th><th>Hallazgo</th><th>Evidencia</th><th>Qué hacer</th></tr></thead>
         <tbody>
-          <tr><td><span class="badge">[Severidad]</span></td><td><strong>[Hallazgo 1]</strong><span class="sub">[Evidencia observable y reproducible.]</span></td><td>[Acción concreta]</td><td class="num">[h]</td></tr>
-          <tr><td><span class="badge">[Severidad]</span></td><td><strong>[Hallazgo 2]</strong><span class="sub">[Evidencia observable y reproducible.]</span></td><td>[Acción concreta]</td><td class="num">[h]</td></tr>
-          <tr><td><span class="badge">[Severidad]</span></td><td><strong>[Hallazgo 3]</strong><span class="sub">[Evidencia observable y reproducible.]</span></td><td>[Acción concreta]</td><td class="num">[h]</td></tr>
-          <tr><td><span class="badge">[Severidad]</span></td><td><strong>[Hallazgo 4]</strong><span class="sub">[Evidencia observable y reproducible.]</span></td><td>[Acción concreta]</td><td class="num">[h]</td></tr>
-          <tr><td><span class="badge">[Severidad]</span></td><td><strong>[Hallazgo 5]</strong><span class="sub">[Evidencia observable y reproducible.]</span></td><td>[Acción concreta]</td><td class="num">[h]</td></tr>
+          <tr><td><span class="badge medio">Medio</span></td><td><strong>HSTS ausente</strong></td><td>No se encontró <span class="mono">Strict-Transport-Security</span>.</td><td>Enviar <span class="mono">Strict-Transport-Security: max-age=31536000; includeSubDomains</span> tras confirmar HTTPS.</td></tr>
+          <tr><td><span class="badge medio">Medio</span></td><td><strong>CSP ausente</strong></td><td>Falta <span class="mono">content-security-policy</span>.</td><td>Definir una CSP con los orígenes necesarios; empezar en <span class="mono">Report-Only</span>.</td></tr>
+          <tr><td><span class="badge medio">Medio</span></td><td><strong>Clickjacking sin protección</strong></td><td>Falta <span class="mono">x-frame-options</span> y no hay <span class="mono">frame-ancestors</span>.</td><td>Enviar <span class="mono">X-Frame-Options: DENY</span> o <span class="mono">frame-ancestors 'self'</span>.</td></tr>
+          <tr><td><span class="badge">Bajo</span></td><td><strong>X-Content-Type-Options ausente</strong></td><td>Falta <span class="mono">x-content-type-options</span>.</td><td>Enviar <span class="mono">X-Content-Type-Options: nosniff</span>.</td></tr>
+          <tr><td><span class="badge">Bajo</span></td><td><strong>Referrer-Policy ausente</strong></td><td>Falta <span class="mono">referrer-policy</span>.</td><td>Enviar <span class="mono">Referrer-Policy: strict-origin-when-cross-origin</span>.</td></tr>
+          <tr><td><span class="badge">Bajo</span></td><td><strong>Permissions-Policy ausente</strong></td><td>Falta <span class="mono">permissions-policy</span>.</td><td>Deshabilitar cámara, micrófono, ubicación y capacidades que no se usan.</td></tr>
+          <tr><td><span class="badge">Bajo</span></td><td><strong>Falta meta descripción</strong></td><td>No hay <span class="mono">meta name="description"</span>.</td><td>Agregar una descripción de 120–160 caracteres.</td></tr>
+          <tr><td><span class="badge">Bajo</span></td><td><strong>Falta meta viewport</strong></td><td>No está la etiqueta <span class="mono">viewport</span>.</td><td>Agregar <span class="mono">&lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;</span>.</td></tr>
+          <tr><td><span class="badge">Bajo</span></td><td><strong>Falta atributo lang</strong></td><td>El elemento <span class="mono">&lt;html&gt;</span> no declara idioma.</td><td>Agregar <span class="mono">lang="es-CL"</span> o el idioma que corresponda.</td></tr>
+          <tr><td><span class="badge">Bajo</span></td><td><strong>Sin enlace a privacidad</strong></td><td>No hay enlace visible en la portada.</td><td>Publicar la política y enlazarla desde el pie y cada formulario.</td></tr>
         </tbody>
       </table></div>
-      <p class="small" style="margin-top:10px">[Hallazgos menores o excluidos, con motivo.]</p>
-    </section>
-
-    <section class="section">
-      <div class="section-head"><h2>Plan</h2><span class="small">Esfuerzo total estimado: [h]</span></div>
-      <div class="timeline">
-        <div class="timeline-item"><div class="timeline-date">SEMANA 1</div><div><h3>[Bloque 1]</h3><p>[Acciones y condición de cierre.]</p></div></div>
-        <div class="timeline-item"><div class="timeline-date">SEMANA 2</div><div><h3>[Bloque 2]</h3><p>[Acciones y condición de cierre.]</p></div></div>
-        <div class="timeline-item"><div class="timeline-date">SEMANA 3</div><div><h3>[Bloque 3]</h3><p>[Acciones y condición de cierre.]</p></div></div>
-      </div>
+      <p class="small" style="margin-top:10px">La evidencia corresponde a la respuesta HTTP y al HTML de la portada el 1 de enero de 2027.</p>
     </section>
 
     <div class="grid-2 section">
-      <section class="card"><h3>Qué incluye</h3><ul class="list" style="margin-top:10px"><li>[Entregable 1]</li><li>[Entregable 2]</li><li>[Entregable 3]</li><li>[Revisión de cierre]</li></ul></section>
-      <section class="card"><h3>Qué no incluye</h3><ul class="list" style="margin-top:10px"><li>[Fuera de alcance 1]</li><li>[Fuera de alcance 2]</li><li>[Fuera de alcance 3]</li></ul></section>
+      <section class="card"><h3>Qué incluye</h3><ul class="list" style="margin-top:10px"><li>Revisión pasiva de la portada y páginas públicas enlazadas.</li><li>Evidencia reproducible por hallazgo.</li><li>Orden de corrección y revisión de cierre.</li></ul></section>
+      <section class="card"><h3>Qué no incluye</h3><ul class="list" style="margin-top:10px"><li>Pruebas intrusivas ni explotación.</li><li>Revisión de código privado o infraestructura interna.</li><li>Asesoría legal.</li></ul></section>
     </div>
 
-    <div class="callout warn" style="margin-top:22px"><strong>Plantilla.</strong> Los campos entre corchetes se completan con evidencia del sitio y el alcance acordado. No hay clientes, cifras ni hallazgos inventados.</div>
+    <div class="callout warn" style="margin-top:22px"><strong>Ejemplo real.</strong> Los datos vienen de una petición pública a example.com el 1 de enero de 2027. No es un cliente; no hay datos privados.</div>
   </main>
+  <footer class="foot">
+    <span>Innovatio-IT · Santiago, Chile</span>
+    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres una auditoría de tu sitio?</a></span>
+  </footer>
 
   <footer class="foot">
     <span>Innovatio-IT · Santiago, Chile</span>
-    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres el informe con tus datos?</a></span>
+    <span><a href="https://www.innovatio-it.com/contacto">¿Quieres una auditoría de tu sitio?</a></span>
   </footer>
 </body>
 </html>
