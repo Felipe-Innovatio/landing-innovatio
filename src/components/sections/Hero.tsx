@@ -10,7 +10,7 @@ export default function Hero() {
             className="display font-extrabold text-balance"
             style={{ fontSize: "clamp(38px, 5.8vw, 80px)", color: "var(--foreground)" }}
           >
-            El que cotiza
+            El que cotiza{" "}
             <br className="hidden md:inline" />
             es el que programa.
           </h1>

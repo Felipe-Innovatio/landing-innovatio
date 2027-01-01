@@ -26,17 +26,19 @@ const errorClass = "block mt-1.5 text-[13px] font-medium";
 
 export default function ContactForm() {
   const [serverError, setServerError] = useState<string | null>(null);
+  const [sent, setSent] = useState(false);
   const { execute: executeRecaptcha } = useRecaptcha(
     process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
   );
   const {
     register,
     handleSubmit,
-    formState: { errors, isSubmitting, isSubmitSuccessful },
+    formState: { errors, isSubmitting },
   } = useForm<FormData>({ resolver: zodResolver(schema) });
 
   async function onSubmit(data: FormData) {
     setServerError(null);
+    setSent(false);
 
     let token = "";
     try {
@@ -55,13 +57,15 @@ export default function ContactForm() {
       if (!res.ok) {
         const json = (await res.json()) as { error?: string };
         setServerError(json.error ?? "Error al enviar. Intenta de nuevo.");
+        return;
       }
+      setSent(true);
     } catch {
       setServerError("Error de red. Verifica tu conexión e intenta de nuevo.");
     }
   }
 
-  if (isSubmitSuccessful) {
+  if (sent) {
     return (
       <div className="card p-10 text-center">
         <span
