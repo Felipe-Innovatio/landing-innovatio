@@ -31,7 +31,7 @@ export default function MantenimientoPage() {
         priceNote="+ IVA"
         timeLabel="Modalidad"
         timeValue="Mensual"
-        ctaTitle="Tu sitio, al día."
+        ctaTitle="Que no te tumbe un plug-in."
         ctaText="Revisamos el estado del sitio y te proponemos el plan que corresponde."
         ctaButton="Pedir revisión"
       />

@@ -31,7 +31,7 @@ export default function ContenidoPage() {
         priceNote="+ IVA"
         timeLabel="Entrega"
         timeValue="2 a 5 días"
-        ctaTitle="Tu catálogo, listo para vender."
+        ctaTitle="Mándanos una foto y te mostramos el resultado."
         ctaText="Mándanos una foto real de un producto y te mostramos un antes/después antes de que decidas."
         ctaButton="Probar con un producto"
       />

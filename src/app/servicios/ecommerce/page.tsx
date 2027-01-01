@@ -32,7 +32,7 @@ export default function EcommercePage() {
         priceNote="+ IVA"
         timeLabel="Plazo"
         timeValue="2 a 6 semanas"
-        ctaTitle="Vende en todos tus canales."
+        ctaTitle="Te decimos qué conectar primero."
         ctaText="Cuéntanos cuántos productos tienes y dónde vendes hoy. Te decimos qué conviene conectar primero."
         ctaButton="Solicitar propuesta"
       />
