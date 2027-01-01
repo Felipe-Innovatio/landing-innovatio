@@ -16,8 +16,14 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Las páginas reales /servicios, /nosotros, /precios, /contacto se crearon en Fase 4.
-  // Los redirects ya no son necesarios porque ahora existen páginas independientes.
+  async rewrites() {
+    return [
+      { source: "/demos/auditoria", destination: "/demos/auditoria/index.html" },
+      { source: "/demos/monitoreo", destination: "/demos/monitoreo/index.html" },
+      { source: "/demos/precios", destination: "/demos/precios/index.html" },
+      { source: "/demos/diagnostico", destination: "/demos/diagnostico/index.html" },
+    ];
+  },
 };
 
 export default nextConfig;

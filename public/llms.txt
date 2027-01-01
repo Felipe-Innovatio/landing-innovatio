@@ -70,7 +70,7 @@ React, Next.js, TypeScript, Node.js, Python, AWS, Google Cloud, Docker, Kubernet
 - [Servicios](https://www.innovatio-it.com/servicios)
 - [Precios](https://www.innovatio-it.com/precios)
 - [Nosotros](https://www.innovatio-it.com/nosotros)
-- [Auditoría web exprés](https://www.innovatio-it.com/herramientas/auditoria)
+- [Plantillas de entregables](https://www.innovatio-it.com/demos)
 - [Blog](https://www.innovatio-it.com/blog)
 - [Contacto](https://www.innovatio-it.com/contacto)
 - Email: contacto@innovatio-it.com
