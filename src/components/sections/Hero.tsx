@@ -10,9 +10,9 @@ export default function Hero() {
             className="display font-extrabold text-balance"
             style={{ fontSize: "clamp(38px, 5.8vw, 80px)", color: "var(--foreground)" }}
           >
-            Un ingeniero senior{" "}
+            El que cotiza
             <br className="hidden md:inline" />
-            a cargo de tu tecnología.
+            es el que programa.
           </h1>
         </ScrollReveal>
 
@@ -21,8 +21,8 @@ export default function Hero() {
             className="mt-7 text-lg md:text-xl leading-relaxed max-w-xl"
             style={{ color: "var(--muted)" }}
           >
-            Desarrollo, servidores, seguridad e IA. La misma persona cotiza,
-            construye y responde. Propuesta en 24 horas.
+            Desarrollo, servidores, seguridad e IA. La misma persona que te
+            responde construye el sistema, y el código queda en tu repositorio.
           </p>
         </ScrollReveal>
 
