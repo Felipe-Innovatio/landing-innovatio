@@ -29,9 +29,9 @@ export default function Hero() {
         <ScrollReveal delay={220}>
           <div className="mt-10 flex flex-wrap items-center gap-4">
             <Link href="/contacto" className="pill">
-              Agendar 20 minutos
+              Cuéntanos tu proyecto
             </Link>
-            <Link href="/demos/auditoria" className="pill-ghost">
+            <Link href="/demos" className="pill-ghost">
               Ver un entregable
             </Link>
           </div>

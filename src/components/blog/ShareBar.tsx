@@ -4,11 +4,10 @@ import { useState } from "react";
 
 export default function ShareBar({ title }: { title: string }) {
   const [copied, setCopied] = useState(false);
-  const url = typeof window !== "undefined" ? window.location.href : "";
 
   const handleCopy = async () => {
     try {
-      await navigator.clipboard.writeText(url);
+      await navigator.clipboard.writeText(window.location.href);
       setCopied(true);
       setTimeout(() => setCopied(false), 2000);
     } catch {
@@ -18,11 +17,28 @@ export default function ShareBar({ title }: { title: string }) {
 
   const shareText = encodeURIComponent(`${title} — Innovatio-IT`);
 
+  const openShare = (href: string) => {
+    window.open(href, "_blank", "noopener,noreferrer");
+  };
+
+  const handleWhatsApp = () => {
+    const url = encodeURIComponent(window.location.href);
+    openShare(`https://wa.me/?text=${shareText}%20${url}`);
+  };
+
+  const handleLinkedIn = () => {
+    const url = encodeURIComponent(window.location.href);
+    openShare(`https://www.linkedin.com/sharing/share-offsite/?url=${url}`);
+  };
+
   const itemStyle = {
     background: "var(--surface)",
     border: "1px solid var(--line)",
     color: "var(--foreground)",
   };
+
+  const buttonClass =
+    "text-[13.5px] font-semibold px-4 py-2 rounded-full transition-transform duration-200 hover:-translate-y-0.5";
 
   return (
     <div className="flex flex-wrap items-center gap-2.5">
@@ -30,30 +46,29 @@ export default function ShareBar({ title }: { title: string }) {
         Compartir
       </span>
       <button
+        type="button"
         onClick={handleCopy}
-        className="text-[13.5px] font-semibold px-4 py-2 rounded-full transition-transform duration-200 hover:-translate-y-0.5"
+        className={buttonClass}
         style={{ ...itemStyle, cursor: "pointer" }}
       >
         {copied ? "¡Copiado!" : "Copiar link"}
       </button>
-      <a
-        href={`https://wa.me/?text=${shareText}%20${encodeURIComponent(url)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[13.5px] font-semibold px-4 py-2 rounded-full transition-transform duration-200 hover:-translate-y-0.5"
-        style={itemStyle}
+      <button
+        type="button"
+        onClick={handleWhatsApp}
+        className={buttonClass}
+        style={{ ...itemStyle, cursor: "pointer" }}
       >
         WhatsApp
-      </a>
-      <a
-        href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(url)}`}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="text-[13.5px] font-semibold px-4 py-2 rounded-full transition-transform duration-200 hover:-translate-y-0.5"
-        style={itemStyle}
+      </button>
+      <button
+        type="button"
+        onClick={handleLinkedIn}
+        className={buttonClass}
+        style={{ ...itemStyle, cursor: "pointer" }}
       >
         LinkedIn
-      </a>
+      </button>
     </div>
   );
 }

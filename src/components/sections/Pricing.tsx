@@ -520,7 +520,7 @@ export default function Pricing({ title = "Precios" }: { title?: string }) {
         </ScrollReveal>
 
         <ScrollReveal delay={80}>
-          <div className="flex flex-wrap gap-2 mb-10" role="tablist" aria-label="Seleccionar servicio">
+          <div className="flex gap-2 mb-10 overflow-x-auto pb-2 md:flex-wrap md:overflow-visible" role="tablist" aria-label="Seleccionar servicio">
             {services.map((s) => {
               const isActive = active === s.id;
               return (
@@ -529,7 +529,7 @@ export default function Pricing({ title = "Precios" }: { title?: string }) {
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActive(s.id)}
-                  className="text-[14px] font-semibold px-5 py-2.5 rounded-full transition-all duration-200"
+                  className="shrink-0 whitespace-nowrap text-[14px] font-semibold px-5 py-2.5 rounded-full transition-all duration-200"
                   style={{
                     background: isActive ? "var(--foreground)" : "var(--surface)",
                     color: isActive ? "var(--background)" : "var(--muted)",

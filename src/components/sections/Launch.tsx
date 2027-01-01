@@ -16,7 +16,7 @@ const offers = [
   },
   {
     name: "Auditoría de seguridad",
-    list: "$450.000",
+    list: "$300.000",
     price: "$300.000",
     detail: "Dependencias, accesos y configuraciones. Informe priorizado.",
   },
@@ -62,12 +62,14 @@ export default function Launch() {
               >
                 <h3 className="display text-xl md:text-2xl font-bold">{o.name}</h3>
                 <p className="mt-3 flex items-baseline gap-3">
-                  <span
-                    className="text-[15px] line-through"
-                    style={{ color: "rgba(242,242,240,0.7)" }}
-                  >
-                    {o.list}
-                  </span>
+                  {o.list !== o.price && (
+                    <span
+                      className="text-[15px] line-through"
+                      style={{ color: "rgba(242,242,240,0.7)" }}
+                    >
+                      {o.list}
+                    </span>
+                  )}
                   <span className="display text-2xl font-bold" style={{ color: "var(--accent-on-ink)" }}>
                     {o.price}
                   </span>

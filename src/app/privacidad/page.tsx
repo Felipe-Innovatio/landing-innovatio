@@ -14,7 +14,7 @@ const sections = [
   },
   {
     title: "2. Datos que recopilamos",
-    content: `A través del formulario de contacto recopilamos los siguientes datos personales: nombre completo, dirección de correo electrónico, servicio de interés y el mensaje que nos envía. Estos datos son proporcionados de forma voluntaria por el usuario. No recopilamos datos sensibles, bancarios ni de menores de edad. El acceso al sitio mediante el botón de WhatsApp puede implicar el tratamiento de su número de teléfono directamente por WhatsApp Inc., sujeto a sus propias políticas de privacidad.`,
+    content: `A través del formulario de contacto recopilamos los siguientes datos personales: nombre completo, dirección de correo electrónico, servicio de interés, sitio web, rango de presupuesto y el mensaje que nos envía. Estos datos son proporcionados de forma voluntaria por el usuario. No recopilamos datos sensibles, bancarios ni de menores de edad. El acceso al sitio mediante el botón de WhatsApp puede implicar el tratamiento de su número de teléfono directamente por WhatsApp Inc., sujeto a sus propias políticas de privacidad.`,
   },
   {
     title: "3. Finalidad del tratamiento",

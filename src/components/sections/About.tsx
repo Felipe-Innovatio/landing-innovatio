@@ -1,8 +1,7 @@
 import ScrollReveal from "@/components/ui/ScrollReveal";
 
 const stack = [
-  "React", "Next.js", "TypeScript", "Node.js", "Python", "AWS",
-  "Google Cloud", "Docker", "Kubernetes", "PostgreSQL", "OpenAI", "Anthropic",
+  "React", "Next.js", "TypeScript", "Python", "AWS", "Docker", "PostgreSQL",
 ];
 
 export default function About() {
