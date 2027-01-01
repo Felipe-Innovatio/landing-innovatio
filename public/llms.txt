@@ -69,7 +69,6 @@ React, Next.js, TypeScript, Node.js, Python, AWS, Google Cloud, Docker, Kubernet
 - Sitio web: [innovatio-it.com](https://www.innovatio-it.com)
 - [Servicios](https://www.innovatio-it.com/servicios)
 - [Precios](https://www.innovatio-it.com/precios)
-- [Demos](https://www.innovatio-it.com/demos)
 - [Nosotros](https://www.innovatio-it.com/nosotros)
 - [Blog](https://www.innovatio-it.com/blog)
 - [Contacto](https://www.innovatio-it.com/contacto)

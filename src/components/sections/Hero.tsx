@@ -31,34 +31,12 @@ export default function Hero() {
             <Link href="/contacto" className="pill">
               Cuéntanos tu proyecto
             </Link>
-            <Link href="/demos" className="pill-ghost">
-              Ver un entregable
+            <Link href="/servicios" className="pill-ghost">
+              Ver servicios
             </Link>
           </div>
         </ScrollReveal>
 
-        <div className="hidden xl:flex flex-col absolute right-0 bottom-16 w-[260px]">
-          <p className="text-[14px] font-semibold mb-3" style={{ color: "var(--foreground)" }}>
-            Entregables de ejemplo
-          </p>
-          <div className="flex flex-col gap-2 text-[14px]">
-            <Link href="/demos/auditoria" className="link-slide self-start" style={{ color: "var(--muted)" }}>
-              Auditoría web
-            </Link>
-            <Link href="/demos/monitoreo" className="link-slide self-start" style={{ color: "var(--muted)" }}>
-              Monitoreo mensual
-            </Link>
-            <Link href="/demos/precios" className="link-slide self-start" style={{ color: "var(--muted)" }}>
-              Monitoreo de precios
-            </Link>
-            <Link href="/demos/diagnostico" className="link-slide self-start" style={{ color: "var(--muted)" }}>
-              Diagnóstico de sistema
-            </Link>
-          </div>
-          <p className="mt-4 text-[12px]" style={{ color: "var(--muted)" }}>
-            Datos simulados.
-          </p>
-        </div>
       </div>
     </section>
   );

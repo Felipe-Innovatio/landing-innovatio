@@ -26,7 +26,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/precios", changeFrequency: "monthly", priority: 0.8 },
     { path: "/contacto", changeFrequency: "monthly", priority: 0.8 },
     { path: "/blog", changeFrequency: "monthly", priority: 0.9 },
-    { path: "/demos", changeFrequency: "monthly", priority: 0.7 },
   ];
 
   const blogPages: MetadataRoute.Sitemap = blogArticles.map((a) => ({
