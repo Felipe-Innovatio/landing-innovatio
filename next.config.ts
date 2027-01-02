@@ -17,12 +17,21 @@ const nextConfig: NextConfig = {
     ];
   },
   async rewrites() {
-    return [
-      { source: "/demos/auditoria", destination: "/demos/auditoria/index.html" },
-      { source: "/demos/monitoreo", destination: "/demos/monitoreo/index.html" },
-      { source: "/demos/precios", destination: "/demos/precios/index.html" },
-      { source: "/demos/diagnostico", destination: "/demos/diagnostico/index.html" },
-    ];
+    return {
+      beforeFiles: [
+        { source: "/", has: [{ type: "host", value: "demo.innovatio-it.com" }], destination: "/demos" },
+        { source: "/", has: [{ type: "host", value: "auditoria.innovatio-it.com" }], destination: "/demos/auditoria" },
+        { source: "/", has: [{ type: "host", value: "monitoreo.innovatio-it.com" }], destination: "/demos/monitoreo" },
+        { source: "/", has: [{ type: "host", value: "precios.innovatio-it.com" }], destination: "/demos/precios" },
+        { source: "/", has: [{ type: "host", value: "diagnostico.innovatio-it.com" }], destination: "/demos/diagnostico" },
+      ],
+      afterFiles: [
+        { source: "/demos/auditoria", destination: "/demos/auditoria/index.html" },
+        { source: "/demos/monitoreo", destination: "/demos/monitoreo/index.html" },
+        { source: "/demos/precios", destination: "/demos/precios/index.html" },
+        { source: "/demos/diagnostico", destination: "/demos/diagnostico/index.html" },
+      ],
+    };
   },
 };
 
